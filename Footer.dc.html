@@ -12,80 +12,87 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<footer style="font-family: 'Outfit', system-ui, sans-serif; background: #0E1433; color: #FFFFFF; border-top: 6px solid {{t.accent}}">
-<div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 28px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px">
-<div style="border: 1px solid {{t.accent}}; padding: 28px 24px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 12px">
-<span style="display: inline-block; font-weight: 800; font-size: 34px; line-height: 1; transform: skewX(-12deg)">AGF</span>
-<span style="width: 2px; height: 34px; background: {{t.accent}}"></span>
-<span style="font-size: 11px; letter-spacing: 0.3em; line-height: 1.45">{{t.lockTop}}<br>{{t.lockBottom}}</span>
+<footer style="font-family: 'Outfit', system-ui, sans-serif; background: #131A3F; color: #FFFFFF; padding: 0 24px">
+<div style="max-width: 1240px; margin: 0 auto; border-top: 1px solid {{t.accent}}; padding-top: 80px; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 32px">
+<div style="flex: 4 1 320px; min-width: 0; max-width: 392px; box-sizing: border-box; border: 1px solid {{t.accent}}; padding: 35px 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="display: inline-block; font-weight: 800; font-size: 44px; letter-spacing: -0.03em; line-height: 1; transform: skewX(-12deg)">AGF</span>
+<span style="width: 2px; height: 44px; background: {{t.accent}}"></span>
+<span style="font-size: 12px; letter-spacing: 0.3em; line-height: 1.45">{{t.lockTop}}<br>{{t.lockBottom}}</span>
 </div>
 <sc-for list="{{t.events}}" as="ev" hint-placeholder-count="2">
-<div style="display: flex; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.16)">
-<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="margin-top: 4px; flex: none"><path d="{{ev.mark}}" fill="{{ev.accent}}"></path></svg>
-<span style="display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.4">
-<strong style="font-weight: 600">{{ev.name}}</strong>
-<span style="color: #C9CFE4">{{ev.date}}</span>
-<span style="color: #C9CFE4">{{ev.venue}}</span>
-</span>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.18)">
+<span style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 32px; font-weight: 500; line-height: 1.2">{{ev.day}}</span><span style="font-size: 12px; font-weight: 500; letter-spacing: 0.06em">{{ev.month}}</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="{{ev.mark}}" fill="{{ev.accent}}"></path></svg>{{ev.name}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #C9CFE4">{{ev.venue}}</span>
 </div>
 </sc-for>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #FF869E">TECHNOLOGY SUMMIT</p>
-<a href="VisitPage.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Visit</a>
-<a href="AgendaPage.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Agenda</a>
-<a href="SpeakersPage.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Speakers</a>
-<a href="PartnersPage.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Partners</a>
-<a href="GetInvolvedPage.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Get Involved</a>
+<div style="flex: 2 1 150px; display: flex; flex-direction: column">
+<p style="margin: 0 0 20px; font-size: 16px">QUICK LINKS</p>
+<sc-for list="{{t.quick}}" as="l" hint-placeholder-count="4">
+<a href="{{l.href}}" style="padding: 11px 0; font-size: 14px; color: #C9CFE4; text-decoration: none; letter-spacing: 0.04em">{{l.label}}</a>
+</sc-for>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #FF9A33">FINANCE SUMMIT</p>
-<a href="FinanceVisit.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Visit</a>
-<a href="FinanceAgenda.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Agenda</a>
-<a href="FinanceSpeakers.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Speakers</a>
-<a href="FinancePartners.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Partners</a>
-<a href="FinanceGetInvolved.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px">Get Involved</a>
+<div style="flex: 2 1 150px; display: flex; flex-direction: column">
+<p style="margin: 0 0 20px; font-size: 16px">VISIT</p>
+<sc-for list="{{t.visit}}" as="l" hint-placeholder-count="4">
+<a href="{{l.href}}" style="padding: 11px 0; font-size: 14px; color: #C9CFE4; text-decoration: none; letter-spacing: 0.04em">{{l.label}}</a>
+</sc-for>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #58B5B0">CONTACT US</p>
-<a href="tel:+441252532800" style="color: #FFFFFF; text-decoration: none; font-size: 15px">+44 (0) 1252 532800</a>
-<a href="mailto:aerospaceglobalforum@farnborough.com" style="color: #FFFFFF; text-decoration: none; font-size: 15px; overflow-wrap: anywhere">aerospaceglobalforum@farnborough.com</a>
-<div style="display: flex; gap: 10px; margin-top: 4px">
-<a href="#" aria-label="LinkedIn" style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 700">in</a>
-<a href="#" aria-label="X" style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700">X</a>
-<a href="#" aria-label="Instagram" style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="4" stroke="currentColor" stroke-width="1.5" fill="none"></rect><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" fill="none"></circle></svg></a>
-<a href="#" aria-label="YouTube" style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 5l5 3-5 3Z" fill="currentColor"></path></svg></a>
+<div style="flex: 4 1 300px; min-width: 0; display: flex; flex-direction: column">
+<p style="margin: 0 0 20px; font-size: 16px">CONTACT US</p>
+<a href="tel:+441252532800" style="padding: 11px 0; font-size: 14px; color: #C9CFE4; text-decoration: none">+44 (0) 1252 532800</a>
+<a href="mailto:aerospaceglobalforum@farnborough.com" style="padding: 11px 0; font-size: 14px; color: #C9CFE4; text-decoration: none; overflow-wrap: anywhere">aerospaceglobalforum@farnborough.com</a>
+<div style="display: flex; gap: 10px; margin: 10px 0 18px">
+<a href="#" aria-label="LinkedIn" style="width: 44px; height: 44px; border: 1px solid {{t.accent}}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700">in</a>
+<a href="#" aria-label="X" style="width: 44px; height: 44px; border: 1px solid {{t.accent}}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700">X</a>
+<a href="#" aria-label="Instagram" style="width: 44px; height: 44px; border: 1px solid {{t.accent}}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="4" stroke="currentColor" stroke-width="1.5" fill="none"></rect><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" fill="none"></circle></svg></a>
 </div>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #C9CFE4">FOUNDING PARTNERS</span>
-<span style="font-size: 18px; font-weight: 700; letter-spacing: 0.06em">FARNBOROUGH <span style="font-weight: 400; font-size: 12px; letter-spacing: 0.2em">INTERNATIONAL</span></span>
-<span style="font-size: 22px; font-weight: 800; letter-spacing: 0.02em">ADS</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px">
-<a href="#" style="color: #C9CFE4">Cookies</a><a href="#" style="color: #C9CFE4">Privacy policy</a><a href="#" style="color: #C9CFE4">Terms &amp; conditions</a><a href="#" style="color: #C9CFE4">Sitemap</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px">
+<a href="#" style="padding: 6px 0; font-size: 12px; color: #C9CFE4; text-decoration: none; letter-spacing: 0.04em">COOKIES</a>
+<a href="#" style="padding: 6px 0; font-size: 12px; color: #C9CFE4; text-decoration: none; letter-spacing: 0.04em">PRIVACY POLICY</a>
+<a href="#" style="padding: 6px 0; font-size: 12px; color: #C9CFE4; text-decoration: none; letter-spacing: 0.04em">TERMS &amp; CONDITIONS</a>
+<a href="#" style="padding: 6px 0; font-size: 12px; color: #C9CFE4; text-decoration: none; letter-spacing: 0.04em">SITEMAP</a>
 </div>
 </div>
-<div style="border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #C9CFE4; letter-spacing: 0.04em">
+</div>
+<div style="padding: 50px 0 20px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 16px">FOUNDING PARTNERS</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 48px; min-height: 76px">
+<span style="font-size: 20px; font-weight: 700; letter-spacing: 0.06em">FARNBOROUGH <span style="font-weight: 400; font-size: 12px; letter-spacing: 0.2em">INTERNATIONAL</span></span>
+<span style="font-size: 26px; font-weight: 800; letter-spacing: 0.02em">ADS</span>
+</div>
+</div>
+<div style="border-top: 1px solid {{t.accent}}; padding: 25px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 12px; color: #C9CFE4; letter-spacing: 0.04em">
 <span>© 2027 AEROSPACE GLOBAL FORUM. ALL RIGHTS RESERVED.</span>
-<span>An event by Farnborough International Limited</span>
+<span>AN EVENT BY FARNBOROUGH INTERNATIONAL LIMITED</span>
 </div>
 </div>
 </footer>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["parent","tech","finance"],"default":"parent"},"$preview":{"width":1440,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["parent","tech","finance"],"default":"parent"},"$preview":{"width":1440,"height":680}}'>
 class Component extends DCLogic {
   renderVals() {
-    const tech = { name: 'AGF Technology Summit', date: 'w/c 24 May 2027 (TBC)', venue: 'Green Park, Reading, UK', accent: '#FF869E', mark: 'M7 1a6 6 0 1 0 0.01 0Z' };
-    const fin = { name: 'AGF Finance Summit', date: 'w/c 10 May 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)', accent: '#FF9A33', mark: 'M1 13L7 1.5L13 13Z' };
+    const tech = { name: 'AGF Technology Summit', day: 'w/c 24', month: 'MAY 2027 (TBC)', venue: 'Green Park, Reading, UK', accent: '#FF869E', mark: 'M7 1a6 6 0 1 0 0.01 0Z' };
+    const fin = { name: 'AGF Finance Summit', day: 'w/c 10', month: 'MAY 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)', accent: '#FF9A33', mark: 'M1 13L7 1.5L13 13Z' };
+    const visit = (v) => [
+      { label: 'REGISTER INTEREST', href: '#signup' },
+      { label: 'FAQ', href: v },
+      { label: 'GETTING HERE', href: v },
+      { label: 'CONTACT US', href: '#contact' }
+    ];
     const T = {
-      parent: { accent: '#58B5B0', lockTop: 'AEROSPACE', lockBottom: 'GLOBAL FORUM', events: [tech, fin] },
-      tech: { accent: '#FF869E', lockTop: 'TECHNOLOGY', lockBottom: 'SUMMIT', events: [tech] },
-      finance: { accent: '#FF9A33', lockTop: 'FINANCE', lockBottom: 'SUMMIT', events: [fin] }
+      parent: { accent: '#58B5B0', lockTop: 'AEROSPACE', lockBottom: 'GLOBAL FORUM', events: [tech, fin],
+        quick: [{ label: 'ABOUT AGF', href: 'Main.dc.html' }, { label: 'TECHNOLOGY SUMMIT', href: 'VisitPage.dc.html' }, { label: 'FINANCE SUMMIT', href: 'FinanceVisit.dc.html' }, { label: 'GET INVOLVED', href: 'GetInvolvedPage.dc.html' }],
+        visit: visit('VisitPage.dc.html') },
+      tech: { accent: '#FF869E', lockTop: 'TECHNOLOGY', lockBottom: 'SUMMIT', events: [tech],
+        quick: [{ label: 'VISIT', href: 'VisitPage.dc.html' }, { label: 'AGENDA', href: 'AgendaPage.dc.html' }, { label: 'SPEAKERS', href: 'SpeakersPage.dc.html' }, { label: 'PARTNERS', href: 'PartnersPage.dc.html' }],
+        visit: visit('VisitPage.dc.html') },
+      finance: { accent: '#FF9A33', lockTop: 'FINANCE', lockBottom: 'SUMMIT', events: [fin],
+        quick: [{ label: 'VISIT', href: 'FinanceVisit.dc.html' }, { label: 'AGENDA', href: 'FinanceAgenda.dc.html' }, { label: 'SPEAKERS', href: 'FinanceSpeakers.dc.html' }, { label: 'PARTNERS', href: 'FinancePartners.dc.html' }],
+        visit: visit('FinanceVisit.dc.html') }
     };
     return { t: T[this.props.summit ?? 'parent'] || T.parent };
   }

@@ -10,7 +10,8 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>body{margin:0}</style>
+<style>body{margin:0}
+.agf-in::placeholder{color:#FFFFFF;opacity:1;letter-spacing:0.06em}</style>
 </helmet>
 <div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
 <dc-import name="Header" summit="{{c.key}}" active="involved" hint-size="100%,200px"></dc-import>
@@ -62,20 +63,23 @@
 </div>
 </section>
 
-<section id="enquire" style="background: {{c.tint}}; padding: 88px 24px">
-<div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
-<h2 style="margin: 0; text-align: center; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Enquire to partner with us</h2>
-<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px 24px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Full name*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Email address*<input type="email" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Company*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">I’m interested in*
-<select style="height: 48px; padding: 0 12px; border: 1px solid #8A93B5; border-left: 6px solid {{c.accent}}; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #22336B">
+<section id="enquire" aria-labelledby="enq-h" style="background: #131A3F; color: #FFFFFF; padding: 72px 24px">
+<div style="max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<h2 id="enq-h" style="margin: 0; text-align: center; font-size: clamp(26px, 2.6vw, 32px); font-weight: 700; text-transform: uppercase">Enquire to partner with us</h2>
+<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">First name</span><input class="agf-in" type="text" placeholder="FIRST NAME*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Last name</span><input class="agf-in" type="text" placeholder="LAST NAME*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</span><input class="agf-in" type="email" placeholder="EMAIL*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Job title</span><input class="agf-in" type="text" placeholder="JOB TITLE*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Organisation</span><input class="agf-in" type="text" placeholder="ORGANISATION*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">I'm interested in</span>
+<select style="width: 100%; height: 52px; padding: 0 12px; box-sizing: border-box; border: 1px solid {{c.accent}}; border-left: 6px solid {{c.accent}}; background: #131A3F; color: #FFFFFF; font-family: inherit; font-size: 15px; letter-spacing: 0.06em">
 <sc-for list="{{c.ops}}" as="o" hint-placeholder-count="4"><option>{{o.t}}</option></sc-for>
-</select></label>
-<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Message<textarea rows="4" style="padding: 12px 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px; resize: vertical"></textarea></label>
-<label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.5; letter-spacing: 0.04em; color: #4A5578"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex: none">I HAVE READ AND UNDERSTOOD THE PRIVACY POLICY AND OPT-IN TO RECEIVE INFORMATION ABOUT AEROSPACE GLOBAL FORUM.</label>
-<div style="grid-column: 1 / -1; display: flex; justify-content: center"><button type="button" style="padding: 15px 48px; border: 0; background: #22336B; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; cursor: pointer">SEND ENQUIRY</button></div>
+</select>
+</label>
+<label style="grid-column: 1 / -1; display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message</span><textarea class="agf-in" rows="4" placeholder="MESSAGE" style="width: 100%; padding: 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; resize: vertical"></textarea></label>
+<label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.6; letter-spacing: 0.04em"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex: none; accent-color: {{c.accent}}">I HAVE READ AND UNDERSTOOD THE PRIVACY POLICY AND OPT-IN TO RECEIVE INFORMATION ABOUT AEROSPACE GLOBAL FORUM.</label>
+<div style="grid-column: 1 / -1; display: flex; justify-content: center"><button type="button" style="padding: 15px 56px; border: 0; background: {{c.accent}}; color: #131A3F; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; cursor: pointer">SUBMIT</button></div>
 </form>
 </div>
 </section>
