@@ -105,13 +105,6 @@
             </div>  
         </div> 
     </section>
-<dc-import name="SummitVenues" hint-size="100%,760px"></dc-import>
-
-
- 
-
-
-
 <section class="speaker-sec meet-team section-top-pad">
  <div  class="container-fluid big-container">
         <div class="row">
@@ -245,19 +238,27 @@
         </div>
     </div>
  </section>
+<dc-import name="SummitVenues" hint-size="100%,760px"></dc-import>
+
+
+ 
+
+
+
+
 
 
 
 
     
-        <dc-import name="SignupForm" hint-size="100%,520px"></dc-import>
-
+        
 </div>
+<dc-import name="EventSignup" follow="event" hint-size="100%,560px"></dc-import>
 <dc-import name="Footer" summit="parent" hint-size="100%,680px"></dc-import>
 <dc-import name="StagingScripts" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":4830}}'>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":4850}}'>
 class Component extends DCLogic {
   renderVals() {
     const summit = this.props.summit === 'finance' ? 'finance' : 'tech';

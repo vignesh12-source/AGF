@@ -24,7 +24,8 @@ Changes made to the staging markup, and nothing else:
     summit colour (navy line work unchanged);
   * every page uses the homepage footer and staging's favicon;
   * Contact Us is one common page in the parent AGF theme, shared by both
-    summits, with a Summit Venues section (SummitVenues component).
+    summits: How can we help?, Meet the Team, a Summit Venues section
+    (SummitVenues component) and the homepage sign-up form (EventSignup).
 
 Run:  python tools/clone-staging-pages.py
 """
@@ -176,7 +177,7 @@ TEMPLATE = HEAD.replace('{extra_css}', ICON_CSS) + """<!-- Cloned from {origin}/
 <div style="position: fixed; right: 0; top: 50%; margin-top: -170px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,340px"></dc-import></div>
 <div class="stg{stg_theme} {body_class}" style="background: transparent">
 {body}</div>
-<dc-import name="Footer" summit="parent" hint-size="100%,680px"></dc-import>
+{after}<dc-import name="Footer" summit="parent" hint-size="100%,680px"></dc-import>
 <dc-import name="StagingScripts" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
@@ -237,15 +238,25 @@ def theme_icons(body):
             out.write_text(svg.replace(ICON_ACCENT, colour), encoding='utf-8', newline='\n')
 
 
-def add_venues(body):
-    """Contact Us: the Summit Venues section follows the How can we help? contact cards."""
+def contact_layout(body):
+    """Contact Us: How can we help? -> Meet the Team -> Summit Venues. The staging
+    sign-up form gives way to the homepage form (EventSignup), placed after the
+    staging-styled content so staging's CSS leaves it exactly as on the homepage."""
+    body = body.replace('<dc-import name="SignupForm" hint-size="100%,520px"></dc-import>\n', '')
+    t = body.index('<section class="speaker-sec meet-team')
+    # The team section's own closing tag is the last </section> before the next section opens.
+    nxt = body.find('<section', t + 1)
+    t_end = body.rindex('</section>', t, nxt if nxt != -1 else len(body)) + len('</section>')
+    team = body[t:t_end]
+    body = body[:t] + body[t_end:]
     i = body.index('<section class="conatct-list">')
     end = body.index('</section>', i) + len('</section>')
-    return body[:end] + '\n<dc-import name="SummitVenues" hint-size="100%,760px"></dc-import>\n' + body[end:]
+    return (body[:end] + '\n' + team + '\n<dc-import name="SummitVenues" hint-size="100%,760px"></dc-import>\n'
+            + body[end:])
 
 
 HEIGHTS = {'get-involved': 5250, 'visit': 5830, 'agenda': 3890, 'speakers': 3670,
-           'sponsors-partners': 1920, 'register': 2040, 'contact-us': 4830}
+           'sponsors-partners': 1920, 'register': 2040, 'contact-us': 4850}
 
 
 def main():
@@ -259,11 +270,12 @@ def main():
         theme_icons(body)
         h = HEIGHTS[path]
         if fin:
-            vals = dict(title='Summit ' + label + ' page', header_summit='{{c.key}}', stg_theme=' stg-{{c.key}}',
+            vals = dict(title='Summit ' + label + ' page', header_summit='{{c.key}}', stg_theme=' stg-{{c.key}}', after='',
                         note='Only the theme colours differ per summit.')
         else:
-            body = add_venues(body)
+            body = contact_layout(body)
             vals = dict(title='AGF ' + label, header_summit='parent', stg_theme='',
+                        after='<dc-import name="EventSignup" follow="event" hint-size="100%,560px"></dc-import>\n',
                         note='One common page for the parent site and both summits, in the parent AGF theme.')
         (ROOT / (tpl + '.dc.html')).write_text(
             TEMPLATE.format(origin=ORIGIN, path=path, active=active, body_class=body_class,

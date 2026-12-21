@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<title>Sign up for event updates</title>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.agf-in::placeholder{color:#FFFFFF;opacity:1;letter-spacing:0.06em}
+.agf-sel{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2358B5B0' stroke-width='1.6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 16px center !important}
+.agf-sel.agf-sel-tech{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23FF869E' stroke-width='1.6'/%3E%3C/svg%3E") !important}
+.agf-sel.agf-sel-finance{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23FF9A33' stroke-width='1.6'/%3E%3C/svg%3E") !important}
+.agf-sel option{background:#221A42;color:#FFFFFF}
+</style>
+</helmet>
+<!-- The homepage Sign up for event updates form, shared by the homepage and Contact Us.
+     follow="event": the accent takes the theme colour of the Interested Event picked
+     (Technology Summit pink, Finance Summit orange; parent teal for Both or none). -->
+<section id="signup" aria-labelledby="signup-h" style="font-family: 'Outfit', system-ui, sans-serif; color: #FFFFFF; padding: 0 24px 100px">
+<div style="max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<h2 id="signup-h" style="margin: 0; text-align: center; font-size: clamp(26px, 2.6vw, 32px); font-weight: 700; text-transform: uppercase">Sign up for event updates</h2>
+<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">First name</span><input class="agf-in" type="text" placeholder="FIRST NAME*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{a}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Last name</span><input class="agf-in" type="text" placeholder="LAST NAME*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{a}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</span><input class="agf-in" type="email" placeholder="EMAIL*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{a}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Job title</span><input class="agf-in" type="text" placeholder="JOB TITLE*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{a}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Organisation</span><input class="agf-in" type="text" placeholder="ORGANISATION*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{a}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Interested Event</span>
+<select class="{{selClass}}" name="interested_event" required aria-label="Interested Event" value="{{pick}}" onChange="{{onPick}}" style="width: 100%; height: 52px; padding: 0 44px 0 16px; box-sizing: border-box; border: 1px solid {{a}}; border-radius: 0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; letter-spacing: 0.06em; cursor: pointer">
+<option value="" disabled>INTERESTED EVENT*</option>
+<option value="tech">TECHNOLOGY SUMMIT</option>
+<option value="finance">FINANCE SUMMIT</option>
+<option value="both">BOTH EVENTS</option>
+</select>
+</label>
+<label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.6; letter-spacing: 0.04em"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex: none; accent-color: {{a}}">I HAVE READ AND UNDERSTOOD THE PRIVACY POLICY AND OPT-IN TO RECEIVE INFORMATION ABOUT AEROSPACE GLOBAL FORUM.</label>
+<div style="grid-column: 1 / -1; display: flex; justify-content: center"><button type="button" style="padding: 15px 56px; border: 0; background: {{a}}; color: #131A3F; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; cursor: pointer">SUBMIT</button></div>
+</form>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"follow":{"editor":"enum","options":["none","event"],"default":"none"},"$preview":{"width":1440,"height":560}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pick: '' }; }
+  renderVals() {
+    const pick = this.state.pick;
+    const theme = this.props.follow === 'event' && (pick === 'tech' || pick === 'finance') ? pick : 'parent';
+    const A = { parent: '#58B5B0', tech: '#FF869E', finance: '#FF9A33' };
+    return {
+      pick,
+      onPick: (e) => this.setState({ pick: e.target.value }),
+      a: A[theme],
+      selClass: theme === 'parent' ? 'agf-sel' : `agf-sel agf-sel-${theme}`
+    };
+  }
+}
+</script>
+</body>
+</html>

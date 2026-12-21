@@ -30,7 +30,7 @@ body{margin:0}
 <div style="background: #57B6B2; position: relative">
 <div style="width: 91.6667%; margin: 0 auto; padding: 0 52px; box-sizing: border-box; min-height: 51px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 30px">
 <p style="margin: 0; padding: 10px 0; font-size: {{barFs}}; font-weight: 700; line-height: {{barLh}}; color: #0C2F6F; text-align: center">{{bar.text}}</p>
-<a href="{{bar.href}}" style="padding: 4px 10px; margin: 0 0 {{barGap}}; font-size: {{barBtnFs}}; font-weight: 400; line-height: {{barBtnLh}}; color: #0C2F6F; background: #FFFFFF; border: 0.8px solid #FFFFFF; text-decoration: none; white-space: nowrap">REGISTER NOW</a>
+<a href="{{bar.href}}" style="padding: 4px 10px; margin: 0 0 {{barGap}}; font-size: {{barBtnFs}}; font-weight: 400; line-height: {{barBtnLh}}; color: #0C2F6F; background: {{bar.btn}}; border: 0.8px solid {{bar.btn}}; text-decoration: none; white-space: nowrap">REGISTER NOW</a>
 </div>
 <button type="button" aria-label="Close message bar" onClick="{{hideBar}}" style="position: absolute; right: {{closeRight}}; top: {{closeTop}}; width: 40px; height: 40px; border: 0; padding: 0; background: transparent; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
 <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M1 1l13 13M14 1L1 14" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg>
@@ -125,8 +125,8 @@ class Component extends DCLogic {
     // Same sub-menu labels as the staging Technology Summit dropdown.
     const NAMES = [['involved', 'Get Involved'], ['visit', 'VISIT'], ['agenda', 'AGENDA'], ['speakers', 'SPEAKERS'], ['partners', 'Partners & Sponsors'], ['register', 'Register']];
     const BAR = [
-      { text: 'Register your interest for the AGF Technology Summit, w/c 24 May 2027, Reading', href: L.tech.visit },
-      { text: 'Register your interest for the AGF Finance Summit, w/c 10 May 2027, London', href: L.finance.visit }
+      { text: 'Register your interest for the AGF Technology Summit, w/c 24 May 2027, Reading', href: L.tech.visit, btn: T.tech.accent },
+      { text: 'Register your interest for the AGF Finance Summit, w/c 10 May 2027, London', href: L.finance.visit, btn: T.finance.accent }
     ];
     const summit = this.props.summit ?? 'parent';
     const active = this.props.active ?? 'home';
