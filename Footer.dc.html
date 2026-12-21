@@ -10,32 +10,43 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>body{margin:0}</style>
+<style>
+body{margin:0}
+/* Parent AGF logo: the staging footer logo as-is (logo-white_1-1.svg, includes "@ FARNBOROUGH / 20-24 JULY 2026"), staging sizes. */
+.agf-fl{align-self:flex-start;display:block;line-height:0}
+.agf-fl img{display:block;width:300px;max-width:100%;height:auto}
+@media (max-width:1199px){.agf-fl img{width:220px}}
+</style>
 </helmet>
 <footer style="font-family: 'Outfit', system-ui, sans-serif; background: #131A3F; color: #FFFFFF; padding: 0 24px">
 <div style="max-width: 1240px; margin: 0 auto; border-top: 1px solid {{t.accent}}; padding-top: 80px; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; gap: 40px 32px">
 <div style="flex: 4 1 320px; min-width: 0; max-width: 392px; box-sizing: border-box; border: 1px solid {{t.accent}}; padding: 35px 20px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{t.subLogos}}" hint-placeholder-val="{{true}}">
+<a class="agf-fl" href="Main.dc.html" aria-label="Aerospace Global Forum home">
+<img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/logo-white_1-1.svg" alt="">
+</a>
+</sc-if>
+<sc-if value="{{t.textLogo}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; align-items: center; gap: 14px">
 <span style="display: inline-block; font-weight: 800; font-size: 44px; letter-spacing: -0.03em; line-height: 1; transform: skewX(-12deg)">AGF</span>
 <span style="width: 2px; height: 44px; background: {{t.accent}}"></span>
 <span style="font-size: 12px; letter-spacing: 0.3em; line-height: 1.45">{{t.lockTop}}<br>{{t.lockBottom}}</span>
 </div>
-<sc-if value="{{t.subLogos}}" hint-placeholder-val="{{true}}">
-<div style="display: flex; flex-wrap: wrap; gap: 14px 28px; padding-top: 2px">
-<sc-for list="{{summitLogos}}" as="sl" hint-placeholder-count="2">
-<a href="{{sl.href}}" aria-label="{{sl.name}}" style="display: flex; align-items: center; gap: 9px; color: #FFFFFF; text-decoration: none">
-<span aria-hidden="true" style="display: inline-block; font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 1; transform: skewX(-12deg)">AGF</span>
-<span aria-hidden="true" style="width: 2px; height: 26px; background: {{sl.accent}}"></span>
-<span aria-hidden="true" style="font-size: 9px; letter-spacing: 0.28em; line-height: 1.45">{{sl.top}}<br>SUMMIT</span>
-</a>
-</sc-for>
-</div>
 </sc-if>
 <sc-for list="{{t.events}}" as="ev" hint-placeholder-count="2">
 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.18)">
+<sc-if value="{{t.subLogos}}" hint-placeholder-val="{{true}}">
+<a href="{{ev.href}}" aria-label="{{ev.name}}" style="align-self: flex-start; display: flex; align-items: center; gap: 9px; margin-bottom: 8px; color: #FFFFFF; text-decoration: none">
+<span aria-hidden="true" style="display: inline-block; font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 1; transform: skewX(-12deg)">AGF</span>
+<span aria-hidden="true" style="width: 2px; height: 26px; background: {{ev.accent}}"></span>
+<span aria-hidden="true" style="font-size: 9px; letter-spacing: 0.28em; line-height: 1.45">{{ev.top}}<br>SUMMIT</span>
+</a>
+</sc-if>
 <span style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 32px; font-weight: 500; line-height: 1.2">{{ev.day}}</span><span style="font-size: 12px; font-weight: 500; letter-spacing: 0.06em">{{ev.month}}</span></span>
+<sc-if value="{{t.eventNames}}" hint-placeholder-val="{{false}}">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="{{ev.mark}}" fill="{{ev.accent}}"></path></svg>{{ev.name}}</span>
+</sc-if>
 <span style="font-size: 14px; line-height: 1.5; color: #C9CFE4">{{ev.venue}}</span>
 </div>
 </sc-for>
@@ -86,8 +97,8 @@
 <script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["parent","tech","finance"],"default":"parent"},"$preview":{"width":1440,"height":680}}'>
 class Component extends DCLogic {
   renderVals() {
-    const tech = { name: 'AGF Technology Summit', day: 'w/c 24', month: 'MAY 2027 (TBC)', venue: 'Green Park, Reading, UK', accent: '#FF869E', mark: 'M7 1a6 6 0 1 0 0.01 0Z' };
-    const fin = { name: 'AGF Finance Summit', day: 'w/c 10', month: 'MAY 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)', accent: '#FF9A33', mark: 'M1 13L7 1.5L13 13Z' };
+    const tech = { name: 'AGF Technology Summit', top: 'TECHNOLOGY', href: 'VisitPage.dc.html', day: '24', month: 'MAY 2027 (TBC)', venue: 'Green Park, Reading, UK', accent: '#FF869E', mark: 'M7 1a6 6 0 1 0 0.01 0Z' };
+    const fin = { name: 'AGF Finance Summit', top: 'FINANCE', href: 'FinanceVisit.dc.html', day: '10', month: 'MAY 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)', accent: '#FF9A33', mark: 'M1 13L7 1.5L13 13Z' };
     const visit = (v) => [
       { label: 'REGISTER INTEREST', href: '#signup' },
       { label: 'FAQ', href: v },
@@ -98,19 +109,14 @@ class Component extends DCLogic {
       parent: { accent: '#58B5B0', lockTop: 'AEROSPACE', lockBottom: 'GLOBAL FORUM', subLogos: true, events: [tech, fin],
         quick: [{ label: 'ABOUT AGF', href: 'Main.dc.html' }, { label: 'TECHNOLOGY SUMMIT', href: 'VisitPage.dc.html' }, { label: 'FINANCE SUMMIT', href: 'FinanceVisit.dc.html' }, { label: 'GET INVOLVED', href: 'GetInvolvedPage.dc.html' }],
         visit: visit('VisitPage.dc.html') },
-      tech: { accent: '#FF869E', lockTop: 'TECHNOLOGY', lockBottom: 'SUMMIT', events: [tech],
+      tech: { accent: '#FF869E', lockTop: 'TECHNOLOGY', lockBottom: 'SUMMIT', textLogo: true, eventNames: true, events: [tech],
         quick: [{ label: 'VISIT', href: 'VisitPage.dc.html' }, { label: 'AGENDA', href: 'AgendaPage.dc.html' }, { label: 'SPEAKERS', href: 'SpeakersPage.dc.html' }, { label: 'PARTNERS', href: 'PartnersPage.dc.html' }],
         visit: visit('VisitPage.dc.html') },
-      finance: { accent: '#FF9A33', lockTop: 'FINANCE', lockBottom: 'SUMMIT', events: [fin],
+      finance: { accent: '#FF9A33', lockTop: 'FINANCE', lockBottom: 'SUMMIT', textLogo: true, eventNames: true, events: [fin],
         quick: [{ label: 'VISIT', href: 'FinanceVisit.dc.html' }, { label: 'AGENDA', href: 'FinanceAgenda.dc.html' }, { label: 'SPEAKERS', href: 'FinanceSpeakers.dc.html' }, { label: 'PARTNERS', href: 'FinancePartners.dc.html' }],
         visit: visit('FinanceVisit.dc.html') }
     };
-    // Summit logos shown under the parent AGF logo (same lockup as the header/theme sheet).
-    const summitLogos = [
-      { name: 'AGF Technology Summit', top: 'TECHNOLOGY', accent: '#FF869E', href: 'VisitPage.dc.html' },
-      { name: 'AGF Finance Summit', top: 'FINANCE', accent: '#FF9A33', href: 'FinanceVisit.dc.html' }
-    ];
-    return { t: T[this.props.summit ?? 'parent'] || T.parent, summitLogos };
+    return { t: T[this.props.summit ?? 'parent'] || T.parent };
   }
 }
 </script>

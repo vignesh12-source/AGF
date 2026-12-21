@@ -14,6 +14,12 @@
 body{margin:0}
 .agf-nav-a:hover,.agf-nav-a:focus-visible{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
 .agf-sub-a:hover,.agf-sub-a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+/* Staging header logo (AGF.svg, 321x73, includes "@ FARNBOROUGH / 20-24 JULY 2026"), same sizes as staging. */
+.agf-hl{flex:none;display:block;line-height:0}
+.agf-hl img{display:block;width:auto;height:70px;max-width:400px}
+@media (max-width:1199px){.agf-hl img{width:275px;height:auto}}
+@media (max-width:767px){.agf-hl img{width:230px}}
+@media (max-width:350px){.agf-hl img{width:200px}}
 </style>
 </helmet>
 <header style="font-family: 'Outfit', system-ui, sans-serif; color: #0C2F6F; position: relative; z-index: 40; letter-spacing: 0.3px; background: #FFFFFF; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18)" onMouseLeave="{{closeMenu}}">
@@ -31,15 +37,8 @@ body{margin:0}
 </sc-if>
 
 <div style="width: 91.6667%; margin: 0 auto; padding: 0 12px; box-sizing: border-box; min-height: {{rowH}}; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative">
-<a href="Main.dc.html" aria-label="Aerospace Global Forum home" style="display: flex; align-items: center; gap: {{lockGap}}; text-decoration: none; color: #0C2F6F">
-<span style="display: block; width: {{logoW}}; height: {{logoH}}; overflow: hidden; flex: none">
-<img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/AGF.svg" alt="" style="display: block; height: 100%; width: auto; max-width: none">
-</span>
-<span style="width: 1px; align-self: stretch; margin: {{ruleM}}; background: #0C2F6F"></span>
-<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 3px; font-weight: 500; color: #0C2F6F; line-height: 1.1">
-<span style="font-size: {{lockFs}}">@ READING &amp; LONDON</span>
-<span style="font-size: {{lockFs2}}; padding: 1px 3px; border: 1px solid #0C2F6F">MAY 2027</span>
-</span>
+<a class="agf-hl" href="Main.dc.html" aria-label="Aerospace Global Forum home">
+<img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/AGF.svg" alt="Aerospace Global Forum @ Farnborough, 20-24 July 2026">
 </a>
 
 <sc-if value="{{desktop}}" hint-placeholder-val="{{true}}">
@@ -162,9 +161,6 @@ class Component extends DCLogic {
       barFs: mob ? '9px' : '12px', barLh: mob ? '13.5px' : '18px', barBtnFs: mob ? '12px' : '14px', barBtnLh: mob ? '18px' : '21px', barGap: mob ? '10px' : '0',
       closeRight: mob ? '4px' : 'calc(4.1667% + 4px)', closeTop: '5px',
       rowH: mob ? '72px' : '104px',
-      logoH: mob ? '44px' : '70px', logoW: mob ? '108px' : '172px',
-      lockGap: mob ? '10px' : '16px', ruleM: mob ? '14px 0' : '17px 0',
-      lockFs: mob ? '10px' : '15px', lockFs2: mob ? '8px' : '11px',
       desktop: !mob, mobile: mob,
       aboutCurrent: onHome ? 'page' : undefined,
       aboutStyle: `${base}; color: ${onHome ? TEAL : NAVY}; text-decoration: ${onHome ? 'underline' : 'none'}; text-underline-offset: 6px; text-decoration-thickness: 1.5px`,

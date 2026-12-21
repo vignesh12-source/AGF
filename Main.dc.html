@@ -13,6 +13,8 @@
 <style>
 body{margin:0}
 .agf-in::placeholder{color:#FFFFFF;opacity:1;letter-spacing:0.06em}
+.agf-sel{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2358B5B0' stroke-width='1.6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 16px center !important}
+.agf-sel option{background:#221A42;color:#FFFFFF}
 @keyframes agfLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.agf-line{animation:none !important}}
 .agf-gi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -222,7 +224,7 @@ body{margin:0}
 <label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Job title</span><input class="agf-in" type="text" placeholder="JOB TITLE*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid #58B5B0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
 <label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Organisation</span><input class="agf-in" type="text" placeholder="ORGANISATION*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid #58B5B0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
 <label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Interested Event</span>
-<select name="interested_event" required aria-label="Interested Event" value="{{pick}}" onChange="{{onPick}}" style="width: 100%; height: 52px; padding: 0 12px; box-sizing: border-box; border: 1px solid #58B5B0; border-left: 6px solid {{pickColor}}; background: #221A42; color: #FFFFFF; font-family: inherit; font-size: 15px; letter-spacing: 0.06em">
+<select class="agf-sel" name="interested_event" required aria-label="Interested Event" value="{{pick}}" onChange="{{onPick}}" style="width: 100%; height: 52px; padding: 0 44px 0 16px; box-sizing: border-box; border: 1px solid #58B5B0; border-radius: 0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; letter-spacing: 0.06em; cursor: pointer">
 <option value="" disabled>INTERESTED EVENT*</option>
 <option value="tech">TECHNOLOGY SUMMIT</option>
 <option value="finance">FINANCE SUMMIT</option>
@@ -242,7 +244,6 @@ body{margin:0}
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { pick: '', spk: 0, tm: 0 }; }
   renderVals() {
-    const colors = { '': '#58B5B0', both: '#58B5B0', tech: '#FF869E', finance: '#FF9A33' };
     const S = [
       { ini: 'WW', img: 'https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/dr-william-willms.png', name: 'Dr. William Willms', role: 'Chief Financial Officer', org: 'Lufthansa Technik' },
       { ini: 'ED', img: 'https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/eric-dalbies.png', name: 'Eric Dalbiès', role: 'EVP, Strategy and Chief Technology Officer', org: 'Safran' },
@@ -295,7 +296,6 @@ class Component extends DCLogic {
       prevTm: () => this.setState({ tm: (this.state.tm + T.length - 1) % T.length }),
       nextTm: () => this.setState({ tm: (this.state.tm + 1) % T.length }),
       pick: this.state.pick,
-      pickColor: colors[this.state.pick],
       onPick: (e) => this.setState({ pick: e.target.value })
     };
   }
