@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header and megamenu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; position: relative; z-index: 40" onMouseLeave="{{closeMenu}}">
+
+<sc-if value="{{showBar}}" hint-placeholder-val="{{true}}">
+<div style="background: #58B5B0; color: #131A3F; padding: 8px 56px 8px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 32px; font-size: 14px; position: relative">
+<a href="{{techVisit}}" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: #131A3F; text-decoration: none; min-height: 36px">
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#FF869E" stroke="#131A3F" stroke-width="1.5"></circle></svg>
+<strong style="font-weight: 600">AGF Technology Summit</strong>
+<span>w/c 24 May 2027 · Reading</span>
+<span style="background: #131A3F; color: #FFFFFF; padding: 5px 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em">REGISTER INTEREST</span>
+</a>
+<a href="{{finVisit}}" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: #131A3F; text-decoration: none; min-height: 36px">
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13L7 1.5L13 13Z" fill="#FF9A33" stroke="#131A3F" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+<strong style="font-weight: 600">AGF Finance Summit</strong>
+<span>w/c 10 May 2027 · London</span>
+<span style="background: #131A3F; color: #FFFFFF; padding: 5px 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em">REGISTER INTEREST</span>
+</a>
+<button type="button" aria-label="Close message bar" onClick="{{hideBar}}" style="position: absolute; right: 8px; top: 8px; width: 40px; height: 40px; border: 0; background: transparent; color: #131A3F; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" fill="none"></path></svg>
+</button>
+</div>
+</sc-if>
+
+<div style="background: #FFFFFF; box-shadow: 0 1px 0 rgba(19, 26, 63, 0.12); position: relative">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="Main.dc.html" aria-label="Aerospace Global Forum home" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #22336B">
+<span style="display: inline-block; font-weight: 800; font-size: 40px; letter-spacing: -0.03em; line-height: 1; transform: skewX(-12deg); color: #22336B">AGF</span>
+<span style="width: 2px; height: 42px; background: {{t.rule}}"></span>
+<span style="display: flex; flex-direction: column; font-size: 12px; letter-spacing: 0.3em; line-height: 1.4; font-weight: 400; color: #22336B">
+<span>{{t.lockTop}}</span><span>{{t.lockBottom}}</span>
+</span>
+</a>
+
+<sc-if value="{{desktop}}" hint-placeholder-val="{{true}}">
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 2px">
+<a href="Main.dc.html" style="{{aboutStyle}}">About AGF</a>
+<button type="button" aria-expanded="{{techOpen}}" onClick="{{toggleTech}}" onMouseEnter="{{hoverTech}}" style="{{techStyle}}">
+AGF Technology Summit
+<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none"></path></svg>
+</button>
+<button type="button" aria-expanded="{{finOpen}}" onClick="{{toggleFin}}" onMouseEnter="{{hoverFin}}" style="{{finStyle}}">
+AGF Finance Summit
+<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none"></path></svg>
+</button>
+<a href="#contact" onMouseEnter="{{closeMenu}}" style="padding: 12px 14px; font-size: 15px; font-weight: 600; color: #22336B; text-decoration: none; border-bottom: 3px solid transparent">Contact</a>
+<a href="#register" onMouseEnter="{{closeMenu}}" style="margin-left: 10px; padding: 12px 22px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: {{t.btnBg}}; color: {{t.btnFg}}">REGISTER</a>
+</nav>
+</sc-if>
+
+<sc-if value="{{mobile}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="Open menu" aria-expanded="{{mobOpen}}" onClick="{{toggleMob}}" style="width: 48px; height: 48px; border: 0; background: transparent; color: #58B5B0; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M1 2h28M8 11h21M1 20h28" stroke="currentColor" stroke-width="2.4" fill="none"></path></svg>
+</button>
+</sc-if>
+</div>
+
+<sc-if value="{{megaOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 4px solid {{m.accent}}; box-shadow: 0 28px 48px rgba(19, 26, 63, 0.22)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 36px; display: grid; grid-template-columns: 340px minmax(0, 1fr) 260px; gap: 40px">
+<div style="background: #131A3F; color: #FFFFFF; display: flex; flex-direction: column">
+<dc-import name="Pattern" summit="{{m.key}}" cols="17" rows="4" seed="{{m.seed}}" hint-size="100%,80px"></dc-import>
+<div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="display: inline-block; font-weight: 800; font-size: 28px; line-height: 1; transform: skewX(-12deg)">AGF</span>
+<span style="width: 2px; height: 30px; background: {{m.accent}}"></span>
+<span style="font-size: 11px; letter-spacing: 0.3em; line-height: 1.4">{{m.lockTop}}<br>SUMMIT</span>
+</div>
+<p style="margin: 4px 0 0; font-size: 15px; color: {{m.accent2}}">{{m.tagline}}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #D5DAEC">{{m.date}}<br>{{m.venue}}</p>
+<a href="{{m.visit}}" style="margin-top: 6px; align-self: flex-start; padding: 11px 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: {{m.accent}}; color: #131A3F">SUMMIT OVERVIEW</a>
+</div>
+</div>
+<div>
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: {{m.ink}}">EXPLORE THE {{m.upper}}</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px">
+<sc-for list="{{m.items}}" as="it" hint-placeholder-count="6">
+<a href="{{it.href}}" style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; text-decoration: none; color: #22336B; border-left: 3px solid {{it.bar}}; background: {{it.bg}}">
+<span style="font-size: 17px; font-weight: 600">{{it.label}}</span>
+<span style="font-size: 13px; line-height: 1.4; color: #4A5578">{{it.desc}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+<div style="border-left: 1px solid #E3E6F0; padding-left: 28px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #4A5578">ALSO AT AGF 2027</p>
+<a href="{{o.visit}}" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #22336B; padding: 16px; background: {{o.tint}}; border-top: 4px solid {{o.accent}}">
+<span style="font-size: 18px; font-weight: 700">{{o.full}}</span>
+<span style="font-size: 14px; color: #4A5578">{{o.date}}</span>
+<span style="font-size: 14px; color: #4A5578">{{o.venue}}</span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: {{o.ink}}">VIEW SUMMIT →</span>
+</a>
+<a href="Main.dc.html" style="font-size: 14px; color: #22336B; font-weight: 600">About Aerospace Global Forum</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{mobMenu}}" hint-placeholder-val="{{false}}">
+<div style="background: #58B5B0; color: #131A3F; padding: 8px 20px 20px">
+<a href="Main.dc.html" style="display: block; padding: 14px 0; font-size: 17px; font-weight: 600; color: #131A3F; text-decoration: none; border-bottom: 1px solid rgba(19, 26, 63, 0.18)">About AGF</a>
+<sc-for list="{{mobSections}}" as="sec" hint-placeholder-count="2">
+<div style="border-bottom: 1px solid rgba(19, 26, 63, 0.18)">
+<button type="button" aria-expanded="{{sec.open}}" onClick="{{sec.toggle}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border: 0; background: transparent; font-family: inherit; font-size: 17px; font-weight: 600; color: #131A3F; cursor: pointer; text-align: left">
+<span style="display: flex; align-items: center; gap: 10px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="{{sec.mark}}" fill="{{sec.accent}}" stroke="#131A3F" stroke-width="1.5"></path></svg>{{sec.full}}</span>
+<span style="font-size: 22px; line-height: 1">{{sec.sign}}</span>
+</button>
+<sc-if value="{{sec.open}}" hint-placeholder-val="{{false}}">
+<div style="background: #131A3F; border-top: 4px solid {{sec.accent}}; padding: 8px 16px 12px; margin-bottom: 12px">
+<p style="margin: 6px 0 6px; font-size: 13px; color: {{sec.accent2}}">{{sec.date}} · {{sec.venue}}</p>
+<sc-for list="{{sec.items}}" as="it" hint-placeholder-count="6">
+<a href="{{it.href}}" style="display: block; padding: 11px 0; font-size: 16px; color: #FFFFFF; text-decoration: none">{{it.label}}</a>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<a href="#contact" style="display: block; padding: 14px 0; font-size: 17px; font-weight: 600; color: #131A3F; text-decoration: none; border-bottom: 1px solid rgba(19, 26, 63, 0.18)">Contact</a>
+<a href="#register" style="display: block; margin-top: 16px; padding: 14px; text-align: center; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; background: #131A3F; color: #FFFFFF; text-decoration: none">REGISTER</a>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{isSummit}}" hint-placeholder-val="{{true}}">
+<div style="background: #131A3F; color: #FFFFFF; border-bottom: 4px solid {{t.accent}}">
+<div style="max-width: 1240px; margin: 0 auto; padding: 6px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; min-height: 56px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px">
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="{{t.mark}}" fill="{{t.accent}}"></path></svg>
+<span style="font-weight: 600; letter-spacing: 0.16em; color: {{t.accent}}">{{t.upper}}</span>
+<span style="color: #C9CFE4">{{t.date}} · {{t.venue}}</span>
+</div>
+<nav aria-label="{{t.full}}" style="display: flex; flex-wrap: wrap; gap: 0 2px">
+<sc-for list="{{sub}}" as="it" hint-placeholder-count="6">
+<a href="{{it.href}}" aria-current="{{it.current}}" style="{{it.style}}">{{it.label}}</a>
+</sc-for>
+</nav>
+</div>
+</div>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["parent","tech","finance"],"default":"parent"},"active":{"editor":"enum","options":["home","involved","visit","agenda","speakers","partners","register"],"default":"home"},"open":{"editor":"enum","options":["none","tech","finance"],"default":"none"},"$preview":{"width":1440,"height":200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null, bar: true, mob: false, mobOpen: false, mobSec: null, touched: false };
+  }
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 1000px)');
+    this.onMq = () => this.setState({ mob: this.mq.matches });
+    this.onMq();
+    this.mq.addEventListener('change', this.onMq);
+  }
+  componentWillUnmount() { if (this.mq) this.mq.removeEventListener('change', this.onMq); }
+  renderVals() {
+    const T = {
+      parent: { key: 'parent', lockTop: 'AEROSPACE', lockBottom: 'GLOBAL FORUM', accent: '#58B5B0', rule: '#22336B', btnBg: '#22336B', btnFg: '#FFFFFF' },
+      tech: { key: 'tech', full: 'AGF Technology Summit', upper: 'TECHNOLOGY SUMMIT', lockTop: 'TECHNOLOGY', lockBottom: 'SUMMIT', accent: '#FF869E', accent2: '#FFBDC4', ink: '#C22E56', tint: '#FFF0F3', rule: '#FF869E', btnBg: '#FF869E', btnFg: '#131A3F', tagline: 'Catalysing Innovation. Accelerating Change.', date: 'w/c 24 May 2027 (TBC)', venue: 'Green Park, Reading, UK', seed: 5, mark: 'M7 1a6 6 0 1 0 0.01 0Z' },
+      finance: { key: 'finance', full: 'AGF Finance Summit', upper: 'FINANCE SUMMIT', lockTop: 'FINANCE', lockBottom: 'SUMMIT', accent: '#FF9A33', accent2: '#FFC800', ink: '#A85400', tint: '#FFF5E8', rule: '#FF9A33', btnBg: '#FF9A33', btnFg: '#131A3F', tagline: 'Where Investment Meets Opportunity', date: 'w/c 10 May 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)', seed: 9, mark: 'M1 13L7 1.5L13 13Z' }
+    };
+    const L = {
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: '#register' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: '#register' }
+    };
+    const DESC = {
+      involved: 'Speaking, partnership and exhibiting opportunities',
+      visit: 'Summit overview, venue, FAQs and how to attend',
+      agenda: 'The full summit programme, session by session',
+      speakers: 'Meet the leaders taking the stage',
+      partners: 'The organisations supporting the summit',
+      register: 'Secure your place at the summit'
+    };
+    const NAMES = [['involved', 'Get Involved'], ['visit', 'Visit'], ['agenda', 'Agenda'], ['speakers', 'Speakers'], ['partners', 'Partners'], ['register', 'Register']];
+    const summit = this.props.summit ?? 'parent';
+    const active = this.props.active ?? 'home';
+    const t = T[summit] || T.parent;
+    const propOpen = this.props.open && this.props.open !== 'none' ? this.props.open : null;
+    const open = this.state.touched ? this.state.open : propOpen;
+    const items = (k) => NAMES.map(([id, label]) => ({ label, href: L[k][id], desc: DESC[id], bar: summit === k && active === id ? T[k].accent : '#E3E6F0', bg: summit === k && active === id ? T[k].tint : '#FFFFFF' }));
+    const pack = (k) => Object.assign({}, T[k], { items: items(k), visit: L[k].visit });
+    const m = open ? pack(open) : pack('tech');
+    const o = pack(open === 'finance' ? 'tech' : 'finance');
+    const navBtn = (k) => {
+      const on = open === k || summit === k;
+      return `display: inline-flex; align-items: center; gap: 8px; padding: 12px 14px; font-family: inherit; font-size: 15px; font-weight: 600; color: #22336B; background: ${open === k ? T[k].tint : 'transparent'}; border: 0; border-bottom: 3px solid ${on ? T[k].accent : 'transparent'}; cursor: pointer`;
+    };
+    const set = (patch) => this.setState(Object.assign({ touched: true }, patch));
+    const sub = summit === 'parent' ? [] : NAMES.map(([id, label]) => ({
+      label, href: L[summit][id], current: active === id ? 'page' : undefined,
+      style: `display: inline-block; padding: 14px 12px 11px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; color: ${active === id ? t.accent : '#FFFFFF'}; border-bottom: 3px solid ${active === id ? t.accent : 'transparent'}`
+    }));
+    const mobSections = ['tech', 'finance'].map((k) => ({
+      full: T[k].full, accent: T[k].accent, accent2: T[k].accent2, date: T[k].date, venue: T[k].venue, mark: T[k].mark,
+      open: this.state.mobSec === k, sign: this.state.mobSec === k ? '−' : '+',
+      items: items(k), toggle: () => this.setState({ mobSec: this.state.mobSec === k ? null : k })
+    }));
+    return {
+      t, m, o, sub, mobSections,
+      showBar: this.state.bar,
+      hideBar: () => this.setState({ bar: false }),
+      desktop: !this.state.mob, mobile: this.state.mob,
+      megaOpen: !this.state.mob && !!open,
+      mobOpen: this.state.mobOpen, mobMenu: this.state.mob && this.state.mobOpen,
+      toggleMob: () => this.setState({ mobOpen: !this.state.mobOpen }),
+      isSummit: summit !== 'parent',
+      techOpen: open === 'tech', finOpen: open === 'finance',
+      techStyle: navBtn('tech'), finStyle: navBtn('finance'),
+      aboutStyle: `padding: 12px 14px; font-size: 15px; font-weight: 600; color: #22336B; text-decoration: none; border-bottom: 3px solid ${summit === 'parent' && active === 'home' ? '#58B5B0' : 'transparent'}`,
+      toggleTech: () => set({ open: open === 'tech' ? null : 'tech' }),
+      toggleFin: () => set({ open: open === 'finance' ? null : 'finance' }),
+      hoverTech: () => set({ open: 'tech' }),
+      hoverFin: () => set({ open: 'finance' }),
+      closeMenu: () => { if (open) set({ open: null }); },
+      techVisit: L.tech.visit, finVisit: L.finance.visit
+    };
+  }
+}
+</script>
+</body>
+</html>

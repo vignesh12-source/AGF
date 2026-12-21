@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Summit agenda page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<dc-import name="Header" summit="{{c.key}}" active="agenda" hint-size="100%,200px"></dc-import>
+<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
+<dc-import name="Banner" summit="{{c.key}}" crumb="Agenda" title="2027 Agenda" text="{{c.bannerText}}" seed="{{c.seed}}" hint-size="100%,420px"></dc-import>
+
+<section style="background: #F3F5FA; padding: 56px 24px 88px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="background: #22336B; color: #FFFFFF; padding: 28px 32px; border-top: 6px solid {{c.accent}}; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.06em">FILTER THE AGENDA</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: {{c.accent}}; color: #131A3F; font-weight: 700; letter-spacing: 0.08em"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="{{c.mark}}" fill="#131A3F"></path></svg>{{c.upper}}</span>
+<a href="{{c.otherHref}}" style="color: #FFFFFF">View the {{c.otherName}} agenda</a>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">SEARCH<input type="search" placeholder="Keyword or speaker" style="height: 46px; padding: 0 12px; border: 1px solid #8A93B5; font-family: inherit; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">THEME
+<select value="{{theme}}" onChange="{{onTheme}}" style="height: 46px; padding: 0 10px; border: 1px solid #8A93B5; font-family: inherit; font-size: 15px; color: #22336B; background: #FFFFFF">
+<option value="All">All themes</option>
+<sc-for list="{{c.themes}}" as="th" hint-placeholder-count="5"><option value="{{th}}">{{th}}</option></sc-for>
+</select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">SESSION TYPE
+<select style="height: 46px; padding: 0 10px; border: 1px solid #8A93B5; font-family: inherit; font-size: 15px; color: #22336B; background: #FFFFFF"><option>All</option><option>Keynote</option><option>Panel</option><option>Networking</option></select></label>
+</div>
+</div>
+
+<p style="margin: 0; font-size: 15px; color: #4A5578">Showing {{count}} sessions · Sample sessions shown for layout; the programme is to be confirmed.</p>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{sessions}}" as="s" hint-placeholder-count="5">
+<article style="background: #FFFFFF; display: flex; flex-wrap: wrap; border-left: 6px solid {{c.accent}}">
+<div style="flex: 1 1 180px; padding: 28px 24px; display: flex; flex-direction: column; gap: 6px; background: {{c.tint}}">
+<span style="font-size: 24px; font-weight: 700">{{s.time}}</span>
+<span style="font-size: 14px; color: #4A5578">{{c.date}}</span>
+</div>
+<div style="flex: 999 1 460px; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: {{c.ink}}">{{s.type}}</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 700">{{s.title}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #36406A">{{s.desc}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+<span style="padding: 6px 12px; font-size: 13px; font-weight: 600; background: {{c.accent}}; color: #131A3F">Theme: {{s.theme}}</span>
+<span style="padding: 6px 12px; font-size: 13px; font-weight: 600; background: #E3E6F0; color: #22336B">Theatre: [TBC]</span>
+</div>
+<a href="{{c.detail}}" style="align-self: flex-start; margin-top: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #22336B">READ MORE →</a>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { theme: 'All' }; }
+  renderVals() {
+    const C = {
+      tech: {
+        key: 'tech', seed: 2, accent: '#FF869E', ink: '#C22E56', tint: '#FFF0F3', mark: 'M7 1a6 6 0 1 0 0.01 0Z', upper: 'TECHNOLOGY SUMMIT',
+        date: 'w/c 24 May 2027', otherName: 'Finance Summit', otherHref: 'FinanceAgenda.dc.html', detail: 'DetailPage.dc.html',
+        bannerText: 'Explore the programme for the AGF Technology Summit: keynotes, panels and networking with the CTOs shaping aerospace.',
+        themes: ['AI & automation', 'Sustainability', 'Cyber security', 'Regulation', 'Supply chain', 'Workforce'],
+        sessions: [
+          { time: '[09:00]', type: 'KEYNOTE', theme: 'AI & automation', title: 'Accelerating technology into service', desc: 'Opening keynote on how manufacturers are moving breakthrough technology from the lab into service while staying competitive.' },
+          { time: '[09:45]', type: 'PANEL', theme: 'AI & automation', title: 'AI and automation across the aerospace lifecycle', desc: 'CTOs share real-world strategies for integrating AI and automation in design, production and operations.' },
+          { time: '[11:00]', type: 'PANEL', theme: 'Cyber security', title: 'Securing the connected aircraft', desc: 'Managing cyber security risk as aircraft, factories and supply chains become ever more connected.' },
+          { time: '[12:00]', type: 'PANEL', theme: 'Regulation', title: 'Regulation at the speed of innovation', desc: 'How industry and regulators can work together so certification keeps pace with new technology.' },
+          { time: '[14:00]', type: 'PANEL', theme: 'Supply chain', title: 'Building a resilient supply chain', desc: 'Strengthening supply chain resilience to deliver new programmes at rate.' },
+          { time: '[15:00]', type: 'PANEL', theme: 'Workforce', title: 'Skills for the next generation', desc: 'The workforce dynamics shaping how aerospace attracts and develops technical talent.' }
+        ]
+      },
+      finance: {
+        key: 'finance', seed: 7, accent: '#FF9A33', ink: '#A85400', tint: '#FFF5E8', mark: 'M1 13L7 1.5L13 13Z', upper: 'FINANCE SUMMIT',
+        date: 'w/c 10 May 2027', otherName: 'Technology Summit', otherHref: 'AgendaPage.dc.html', detail: 'FinanceDetail.dc.html',
+        bannerText: 'Explore the programme for the AGF Finance Summit: where investors and aerospace, defence, security and space leaders meet.',
+        themes: ['Investment', 'Geopolitics & trade', 'Defence & space', 'SMEs & start-ups', 'Partnerships'],
+        sessions: [
+          { time: '[09:00]', type: 'KEYNOTE', theme: 'Geopolitics & trade', title: 'Finance in a reshaped world', desc: 'How trade, tariffs, borders and alliances are reshaping global power dynamics and the investment landscape.' },
+          { time: '[09:45]', type: 'PANEL', theme: 'Investment', title: 'Investing in next-generation aerospace', desc: 'Where investors see opportunity across next-generation aerospace, defence and space innovation.' },
+          { time: '[11:00]', type: 'PANEL', theme: 'Defence & space', title: 'Capital for defence and space', desc: 'How finance drives innovation, growth and resilience across the defence and space ecosystem.' },
+          { time: '[12:00]', type: 'WORKSHOP', theme: 'SMEs & start-ups', title: 'Accessing funding: a guide for SMEs and start-ups', desc: 'Practical guidance on accessing funding, winning business and securing long-term support to scale.' },
+          { time: '[14:00]', type: 'SHOWCASE', theme: 'SMEs & start-ups', title: 'SME and start-up exhibitor showcase', desc: 'Exhibitors present their businesses to the investors in the room.' },
+          { time: '[15:00]', type: 'PANEL', theme: 'Partnerships', title: 'Bridging capital and industry', desc: 'Building meaningful partnerships between finance and industry for sustainable growth and competitiveness.' }
+        ]
+      }
+    };
+    const c = C[this.props.summit ?? 'tech'] || C.tech;
+    const theme = this.state.theme;
+    const sessions = theme === 'All' ? c.sessions : c.sessions.filter((s) => s.theme === theme);
+    return { c, sessions, count: String(sessions.length), theme, onTheme: (e) => this.setState({ theme: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

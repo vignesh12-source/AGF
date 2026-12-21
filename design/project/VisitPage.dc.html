@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Summit visit page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<dc-import name="Header" summit="{{c.key}}" active="visit" hint-size="100%,200px"></dc-import>
+<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
+<dc-import name="Banner" summit="{{c.key}}" crumb="Visit" title="{{c.bannerTitle}}" text="{{c.bannerText}}" cta-label="REGISTER INTEREST" cta-href="#signup" seed="{{c.seed}}" hint-size="100%,440px"></dc-import>
+
+<section style="padding: 88px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 64px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: {{c.ink}}">ABOUT THE SUMMIT</p>
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; text-transform: uppercase">{{c.aboutTitle}}</h2>
+<sc-for list="{{c.about}}" as="para" hint-placeholder-count="3">
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #36406A">{{para}}</p>
+</sc-for>
+</div>
+<aside style="background: {{c.tint}}; border-top: 6px solid {{c.accent}}; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.16em">KEY INFORMATION</p>
+<sc-for list="{{c.facts}}" as="f" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 16px; border-bottom: 1px solid rgba(34, 51, 107, 0.15)">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: {{c.ink}}">{{f.k}}</span>
+<span style="font-size: 16px; line-height: 1.55">{{f.v}}</span>
+</div>
+</sc-for>
+</aside>
+</div>
+</section>
+
+<section style="background: #22336B; color: #FFFFFF; padding: 88px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; text-align: center; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Why attend</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<sc-for list="{{c.why}}" as="w" hint-placeholder-count="4">
+<div style="padding: 28px; border: 1px solid rgba(255, 255, 255, 0.22); border-top: 4px solid {{c.accent}}; display: flex; flex-direction: column; gap: 12px">
+<svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="{{c.mark}}" fill="{{c.accent}}"></path></svg>
+<span style="font-size: 20px; font-weight: 600">{{w.t}}</span>
+<span style="font-size: 15px; line-height: 1.6; color: #E4E8F4">{{w.d}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 88px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #E3E6F0; color: #4A5578; display: flex; align-items: center; justify-content: center; font-size: 15px">Venue photo</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: {{c.ink}}">THE VENUE</p>
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); font-weight: 700; text-transform: uppercase">{{c.venue}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #36406A">[Venue description, address and travel information to follow.]</p>
+<a href="#" style="align-self: flex-start; padding: 13px 22px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; color: #22336B; border: 2px solid #22336B">GETTING HERE</a>
+</div>
+</div>
+</section>
+
+<section style="background: {{c.tint}}; padding: 88px 24px">
+<div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; text-align: center; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Frequently asked questions</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-left: 4px solid {{q.bar}}">
+<button type="button" aria-expanded="{{q.open}}" onClick="{{q.toggle}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 600; color: #22336B; text-align: left; cursor: pointer">{{q.q}}<span aria-hidden="true" style="font-size: 24px; line-height: 1; color: {{c.ink}}">{{q.sign}}</span></button>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 0 24px 22px; font-size: 16px; line-height: 1.65; color: #36406A">{{q.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="signup" style="padding: 88px 24px">
+<div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; text-align: center; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Sign up for event updates</h2>
+<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px 24px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">First name*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Last name*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Email address*<input type="email" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Which summit would you like updates on?*
+<select style="height: 48px; padding: 0 12px; border: 1px solid #8A93B5; border-left: 6px solid {{c.accent}}; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #22336B">
+<option>{{c.fullName}}</option><option>Both summits</option><option>{{c.otherName}}</option>
+</select></label>
+<label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.5; letter-spacing: 0.04em; color: #4A5578"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex: none">I HAVE READ AND UNDERSTOOD THE PRIVACY POLICY AND OPT-IN TO RECEIVE INFORMATION ABOUT AEROSPACE GLOBAL FORUM.</label>
+<div style="grid-column: 1 / -1; display: flex; justify-content: center"><button type="button" style="padding: 15px 48px; border: 0; background: {{c.accent}}; color: #131A3F; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; cursor: pointer">SUBMIT</button></div>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { faq: 0 }; }
+  renderVals() {
+    const C = {
+      tech: {
+        key: 'tech', seed: 4, accent: '#FF869E', ink: '#C22E56', tint: '#FFF0F3', mark: 'M7 1a6 6 0 1 0 0.01 0Z',
+        fullName: 'AGF Technology Summit', otherName: 'AGF Finance Summit', venue: 'Green Park, Reading',
+        bannerTitle: 'Visit the AGF Technology Summit',
+        bannerText: 'Join Chief Technology Officers from the world’s major aviation manufacturers to accelerate technological innovation in a rapidly evolving global market.',
+        aboutTitle: 'Driving change through technology',
+        about: [
+          'Join Chief Technology Officers (CTOs) from the world’s major aviation manufacturers as they discuss accelerating technological innovation whilst maintaining competitiveness in a rapidly evolving global market.',
+          'They will share bold insights and real-world strategies on how they and their organisations are balancing the integration of AI and automation, driving sustainability whilst managing cyber security, regulatory complexity and supply chain resilience.',
+          'Join the conversation to accelerate action and harness the nexus in aerospace, defence, space, technology, energy and finance.'
+        ],
+        facts: [
+          { k: 'DATES', v: 'w/c 24 May 2027 (TBC)' },
+          { k: 'LOCATION', v: 'Green Park, Reading, UK' },
+          { k: 'FORMAT', v: '1-day conference & networking' },
+          { k: 'AUDIENCE', v: 'Chief Technology Officers from many of the world’s major manufacturers and innovators' },
+          { k: 'OBJECTIVE', v: 'Catalysing technological initiatives that accelerate technology, regulation, sustainability and workforce dynamics' }
+        ],
+        why: [
+          { t: 'AI & automation', d: 'How CTOs are integrating AI and automation across design, production and operations.' },
+          { t: 'Sustainability', d: 'Real actions that accelerate the technologies behind a more sustainable industry.' },
+          { t: 'Cyber & regulation', d: 'Managing cyber security and regulatory complexity without slowing innovation.' },
+          { t: 'Supply chain & workforce', d: 'Building supply chain resilience and the skills the next generation needs.' }
+        ]
+      },
+      finance: {
+        key: 'finance', seed: 8, accent: '#FF9A33', ink: '#A85400', tint: '#FFF5E8', mark: 'M1 13L7 1.5L13 13Z',
+        fullName: 'AGF Finance Summit', otherName: 'AGF Technology Summit', venue: 'Partner venue, London (TBC)',
+        bannerTitle: 'Visit the AGF Finance Summit',
+        bannerText: 'A pioneering content platform dedicated to connecting the worlds of finance and investment with the aerospace and defence ecosystem.',
+        aboutTitle: 'Connecting capital and industry',
+        about: [
+          'The Aerospace Global Forum: Finance Summit is a pioneering content platform dedicated to connecting the worlds of finance and investment with the aerospace and defence ecosystem.',
+          'In an era where trade, tariffs, borders, alliances and economic doctrine are reshaping global power dynamics, the summit will explore how finance drives innovation, growth and resilience across the aerospace and defence ecosystem.',
+          'For SMEs and start-ups, the summit offers a vital opportunity to learn how to access funding, win business, elevate visibility and secure the long-term support needed to scale and thrive.'
+        ],
+        facts: [
+          { k: 'DATES', v: 'w/c 10 May 2027 (TBC)' },
+          { k: 'LOCATION', v: 'Partner venue, London, UK (TBC)' },
+          { k: 'FORMAT', v: '1-day conference & networking' },
+          { k: 'AUDIENCE', v: 'Global investment and financial organisations, and aerospace, defence, security and space C-suite' },
+          { k: 'OBJECTIVE', v: 'An exclusive opportunity for investors to learn about and do business with aerospace, defence, security and space organisations' }
+        ],
+        why: [
+          { t: 'Investment opportunities', d: 'Discover next-generation aerospace, defence and space innovation ready for investment.' },
+          { t: 'Capital meets industry', d: 'Build meaningful partnerships that bridge finance and industry for sustainable growth.' },
+          { t: 'SME & start-up support', d: 'Learn how to access funding, win business and secure long-term support to scale.' },
+          { t: 'A changing world', d: 'Understand how trade, tariffs and alliances are reshaping the investment landscape.' }
+        ]
+      }
+    };
+    const c = C[this.props.summit ?? 'tech'] || C.tech;
+    const Q = [
+      { q: 'How do I register for the summit?', a: '[Registration details to follow.]' },
+      { q: 'Who will be attending?', a: c.facts[3].v + '.' },
+      { q: 'How do I get to the venue?', a: '[Travel and venue information to follow.]' },
+      { q: 'Is there a contact for media enquiries?', a: '[Media contact details to follow.]' }
+    ];
+    return {
+      c,
+      faqs: Q.map((q, i) => Object.assign({}, q, {
+        open: this.state.faq === i, sign: this.state.faq === i ? '−' : '+',
+        bar: this.state.faq === i ? c.accent : '#FFFFFF',
+        toggle: () => this.setState({ faq: this.state.faq === i ? -1 : i })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

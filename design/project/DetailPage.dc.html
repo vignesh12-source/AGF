@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Summit session detail page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<dc-import name="Header" summit="{{c.key}}" active="agenda" hint-size="100%,200px"></dc-import>
+<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
+<dc-import name="Banner" summit="{{c.key}}" crumb="Agenda" title="{{c.title}}" text="{{c.lede}}" cta-label="ADD TO CALENDAR" cta-href="#" seed="{{c.seed}}" hint-size="100%,440px"></dc-import>
+
+<section style="padding: 0 24px">
+<div style="max-width: 1240px; margin: 0 auto; transform: translateY(-1px)">
+<div style="display: flex; flex-wrap: wrap; background: {{c.accent}}; color: #131A3F; font-size: 15px; font-weight: 600">
+<sc-for list="{{c.meta}}" as="m" hint-placeholder-count="4">
+<span style="flex: 1 1 200px; padding: 16px 24px; border-right: 1px solid rgba(19, 26, 63, 0.2)"><span style="display: block; font-size: 12px; letter-spacing: 0.12em; font-weight: 700">{{m.k}}</span>{{m.v}}</span>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 64px 24px 88px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<a href="{{c.agenda}}" style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #22336B">← BACK TO AGENDA</a>
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; text-transform: uppercase">About this session</h2>
+<sc-for list="{{c.body}}" as="para" hint-placeholder-count="2">
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #36406A">{{para}}</p>
+</sc-for>
+<h2 style="margin: 24px 0 0; font-size: 28px; font-weight: 700; text-transform: uppercase">Speakers</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{c.speakers}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px; background: #F3F5FA">
+<span style="flex: none; width: 72px; height: 72px; border-radius: 50%; border: 3px solid {{c.accent}}; background: #22336B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; box-sizing: border-box">{{p.ini}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">{{p.name}}</strong><span style="font-size: 14px; color: #4A5578">{{p.role}}</span></span>
+</div>
+</sc-for>
+</div>
+</div>
+<aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: {{c.tint}}; border-top: 6px solid {{c.accent}}; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: {{c.ink}}">MORE FROM THIS THEME</p>
+<sc-for list="{{c.related}}" as="r" hint-placeholder-count="3">
+<a href="{{c.agenda}}" style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid rgba(34, 51, 107, 0.15); text-decoration: none; color: #22336B"><span style="font-size: 13px; color: #4A5578">{{r.time}}</span><span style="font-size: 16px; font-weight: 600; line-height: 1.4">{{r.t}}</span></a>
+</sc-for>
+</div>
+<a href="#register" style="padding: 16px; text-align: center; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: #22336B; color: #FFFFFF">REGISTER FOR THE SUMMIT</a>
+</aside>
+</div>
+</section>
+
+<dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = {
+      tech: {
+        key: 'tech', seed: 20, accent: '#FF869E', ink: '#C22E56', tint: '#FFF0F3', agenda: 'AgendaPage.dc.html',
+        title: 'AI and automation across the aerospace lifecycle',
+        lede: 'CTOs share real-world strategies for integrating AI and automation in design, production and operations.',
+        meta: [{ k: 'DATE', v: 'w/c 24 May 2027 (TBC)' }, { k: 'TIME', v: '[TBC]' }, { k: 'THEATRE', v: '[TBC]' }, { k: 'THEME', v: 'AI & automation' }],
+        body: ['[Session description to follow. Sample layout: two to three paragraphs describing the session focus, the questions the panel will address and what attendees will take away.]', '[Second paragraph of session detail.]'],
+        speakers: [{ ini: '—', name: '[Speaker name]', role: '[Job title, Organisation]' }, { ini: '—', name: '[Speaker name]', role: '[Job title, Organisation]' }, { ini: '—', name: '[Moderator name]', role: '[Job title, Organisation]' }],
+        related: [{ time: '[09:00]', t: 'Accelerating technology into service' }, { time: '[11:00]', t: 'Securing the connected aircraft' }, { time: '[15:00]', t: 'Skills for the next generation' }]
+      },
+      finance: {
+        key: 'finance', seed: 22, accent: '#FF9A33', ink: '#A85400', tint: '#FFF5E8', agenda: 'FinanceAgenda.dc.html',
+        title: 'Accessing funding: a guide for SMEs and start-ups',
+        lede: 'Practical guidance on accessing funding, winning business and securing long-term support to scale.',
+        meta: [{ k: 'DATE', v: 'w/c 10 May 2027 (TBC)' }, { k: 'TIME', v: '[TBC]' }, { k: 'THEATRE', v: '[TBC]' }, { k: 'THEME', v: 'SMEs & start-ups' }],
+        body: ['[Session description to follow. Sample layout: two to three paragraphs describing the session focus, the questions the panel will address and what attendees will take away.]', '[Second paragraph of session detail.]'],
+        speakers: [{ ini: '—', name: '[Speaker name]', role: '[Job title, Organisation]' }, { ini: '—', name: '[Speaker name]', role: '[Job title, Organisation]' }, { ini: '—', name: '[Moderator name]', role: '[Job title, Organisation]' }],
+        related: [{ time: '[09:45]', t: 'Investing in next-generation aerospace' }, { time: '[14:00]', t: 'SME and start-up exhibitor showcase' }, { time: '[15:00]', t: 'Bridging capital and industry' }]
+      }
+    };
+    return { c: C[this.props.summit ?? 'tech'] || C.tech };
+  }
+}
+</script>
+</body>
+</html>

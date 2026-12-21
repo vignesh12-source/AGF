@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Summit get involved page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<dc-import name="Header" summit="{{c.key}}" active="involved" hint-size="100%,200px"></dc-import>
+<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
+<dc-import name="Banner" summit="{{c.key}}" crumb="Get Involved" title="Get involved" text="{{c.bannerText}}" cta-label="ENQUIRE TO PARTNER" cta-href="#enquire" seed="{{c.seed}}" hint-size="100%,440px"></dc-import>
+
+<section style="padding: 88px 24px">
+<div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; text-align: center; align-items: center">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: {{c.ink}}">{{c.whyEyebrow}}</p>
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; text-transform: uppercase">{{c.whyTitle}}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #36406A">{{c.whyText}}</p>
+</div>
+</section>
+
+<section style="background: #22336B; color: #FFFFFF; padding: 88px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; text-align: center; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Participation opportunities</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 24px">
+<sc-for list="{{c.ops}}" as="o" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); background: #FFFFFF; color: #22336B">
+<div style="background: {{o.bg}}; display: flex; align-items: center; justify-content: center">
+<svg width="56" height="56" viewBox="0 0 14 14" aria-hidden="true"><path d="{{c.mark}}" fill="#131A3F"></path></svg>
+</div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em">{{o.t}}</span>
+<span style="font-size: 15px; line-height: 1.6; color: #36406A">{{o.d}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 88px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Partner benefits</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #36406A">Access a range of benefits as a partner of the {{c.full}}:</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{c.benefits}}" as="b" hint-placeholder-count="5">
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.55">
+<span style="flex: none; width: 26px; height: 26px; margin-top: 1px; background: {{c.accent}}; color: #131A3F; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" stroke="currentColor" stroke-width="2" fill="none"></path></svg></span>
+{{b}}
+</li>
+</sc-for>
+</ul>
+</div>
+<dc-import name="Pattern" summit="{{c.key}}" cols="18" rows="14" seed="{{c.seed2}}" density="0.7" bg="#FFFFFF" hint-size="100%,460px"></dc-import>
+</div>
+</section>
+
+<section id="enquire" style="background: {{c.tint}}; padding: 88px 24px">
+<div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; text-align: center; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Enquire to partner with us</h2>
+<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px 24px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Full name*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Email address*<input type="email" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Company*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">I’m interested in*
+<select style="height: 48px; padding: 0 12px; border: 1px solid #8A93B5; border-left: 6px solid {{c.accent}}; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #22336B">
+<sc-for list="{{c.ops}}" as="o" hint-placeholder-count="4"><option>{{o.t}}</option></sc-for>
+</select></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Message<textarea rows="4" style="padding: 12px 14px; border: 1px solid #8A93B5; font-family: inherit; font-size: 16px; resize: vertical"></textarea></label>
+<label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.5; letter-spacing: 0.04em; color: #4A5578"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex: none">I HAVE READ AND UNDERSTOOD THE PRIVACY POLICY AND OPT-IN TO RECEIVE INFORMATION ABOUT AEROSPACE GLOBAL FORUM.</label>
+<div style="grid-column: 1 / -1; display: flex; justify-content: center"><button type="button" style="padding: 15px 48px; border: 0; background: #22336B; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; cursor: pointer">SEND ENQUIRY</button></div>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = {
+      tech: {
+        key: 'tech', seed: 6, seed2: 21, accent: '#FF869E', ink: '#C22E56', tint: '#FFF0F3', mark: 'M7 1a6 6 0 1 0 0.01 0Z', full: 'AGF Technology Summit',
+        bannerText: 'Put your organisation at the centre of the conversation shaping aerospace technology, alongside CTOs from the world’s major manufacturers and innovators.',
+        whyEyebrow: 'WHY THE TECHNOLOGY SUMMIT?', whyTitle: 'Accelerate action across the ecosystem',
+        whyText: 'The summit drives change by catalysing technological initiatives across the ecosystem, focused on real actions that accelerate technology, regulation, sustainability and workforce dynamics.',
+        ops: [
+          { t: 'Speaking', d: 'Share your perspective on stage, as part of a panel or keynote, in front of a CTO-level audience.', bg: '#FF869E' },
+          { t: 'Networking', d: 'Join roundtables and networking sessions with technology leaders from across aerospace.', bg: '#FFBDC4' },
+          { t: 'Partnership', d: 'Align your brand with the summit through tailored partnership and branding packages.', bg: '#FFBDC4' },
+          { t: 'Thought leadership', d: 'Position your organisation as an expert through content and dedicated sessions.', bg: '#FF869E' }
+        ],
+        benefits: ['Thought-leadership opportunities in front of key audiences', 'Dedicated account management and tailored support', 'Brand visibility across summit channels and on site', 'Access to exclusive networking with technology leaders', '[Further benefits to be confirmed]']
+      },
+      finance: {
+        key: 'finance', seed: 10, seed2: 23, accent: '#FF9A33', ink: '#A85400', tint: '#FFF5E8', mark: 'M1 13L7 1.5L13 13Z', full: 'AGF Finance Summit',
+        bannerText: 'Do business with investors and aerospace, defence, security and space organisations, and help SMEs and start-ups attract the investment they need.',
+        whyEyebrow: 'WHY THE FINANCE SUMMIT?', whyTitle: 'Bridge finance and industry',
+        whyText: 'The summit gives investors an exclusive opportunity to learn about and do business with aerospace, defence, security and space organisations, and supports SME and start-up exhibitors to drive financial investment and interest for their businesses.',
+        ops: [
+          { t: 'Speaking', d: 'Take the stage to share how finance drives innovation, growth and resilience across the sector.', bg: '#FF9A33' },
+          { t: 'Investor networking', d: 'Meet global investment and financial organisations alongside industry C-suite.', bg: '#FFC800' },
+          { t: 'Partnership', d: 'Build meaningful partnerships that bridge finance and industry through tailored packages.', bg: '#FFC800' },
+          { t: 'SME & start-up exhibiting', d: 'Showcase your business to investors, elevate visibility and access funding to scale.', bg: '#FF9A33' }
+        ],
+        benefits: ['Direct access to global investors and financial organisations', 'Visibility for SMEs and start-ups seeking investment', 'Dedicated account management and tailored support', 'Brand presence across summit channels and on site', '[Further benefits to be confirmed]']
+      }
+    };
+    return { c: C[this.props.summit ?? 'tech'] || C.tech };
+  }
+}
+</script>
+</body>
+</html>

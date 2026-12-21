@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Summit speakers page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<dc-import name="Header" summit="{{c.key}}" active="speakers" hint-size="100%,200px"></dc-import>
+<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
+<dc-import name="Banner" summit="{{c.key}}" crumb="Speakers" title="Speakers" text="{{c.bannerText}}" seed="{{c.seed}}" hint-size="100%,420px"></dc-import>
+
+<section style="padding: 72px 24px 88px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 700; text-transform: uppercase">Previous AGF speakers</h2>
+<div role="group" aria-label="Filter speakers" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ch.on}}" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}}</button>
+</sc-for>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #4A5578">The 2027 speaker line-up is coming soon. Speakers below appeared at previous Aerospace Global Forum events.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="8">
+<a href="#" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 32px 20px 28px; background: #F3F5FA; text-decoration: none; color: #22336B; border-bottom: 4px solid {{c.accent}}">
+<span style="position: relative; width: 148px; height: 148px">
+<span style="position: absolute; inset: 0; border-radius: 50%; background: #22336B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 600; border: 5px solid {{c.accent}}; box-sizing: border-box">{{p.ini}}</span>
+<svg width="34" height="34" viewBox="0 0 14 14" aria-hidden="true" style="position: absolute; right: 2px; bottom: 2px"><path d="{{c.mark}}" fill="{{c.accent2}}" stroke="#22336B" stroke-width="1"></path></svg>
+</span>
+<span style="margin-top: 10px; font-size: 19px; font-weight: 600">{{p.name}}</span>
+<span style="font-size: 14px; line-height: 1.45; color: #4A5578">{{p.role}}</span>
+<span style="font-size: 14px; font-weight: 700">{{p.org}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all' }; }
+  renderVals() {
+    const C = {
+      tech: {
+        key: 'tech', seed: 12, accent: '#FF869E', accent2: '#FFBDC4', mark: 'M7 1a6 6 0 1 0 0.01 0Z',
+        bannerText: 'Meet the technology leaders taking the stage at the AGF Technology Summit. The 2027 line-up will be announced soon.',
+        people: [
+          { ini: 'TC', name: 'Dr Todd Citron', role: 'Chief Technology Officer, Vice President and General Manager', org: 'Boeing', g: 'cto' },
+          { ini: 'VC', name: 'Dr Victoria Coleman', role: 'CEO, Acubed and Airbus’ Head of R&T in North America', org: 'Airbus', g: 'cto' },
+          { ini: 'BS', name: 'Brad Surak', role: 'Vice President', org: 'Boeing Digital', g: 'industry' },
+          { ini: 'CL', name: 'Chris Lorence', role: 'Chief Engineer', org: 'GE Aviation', g: 'cto' },
+          { ini: 'SR', name: 'Dr Sebastian Resch', role: 'Director – Commercial Aviation', org: 'Rolls-Royce', g: 'industry' },
+          { ini: 'GW', name: 'Dr Graham Webb', role: 'Chief Sustainability Officer & VP, Advanced Commercial Engine Programs', org: 'Pratt & Whitney', g: 'industry' },
+          { ini: 'BM', name: 'Brian Moran', role: 'Chief Sustainability Officer', org: 'Boeing', g: 'industry' },
+          { ini: 'JS', name: 'Dr Jörg Schuler', role: 'CEO', org: 'Diehl Aviation', g: 'industry' }
+        ],
+        chips: [['all', 'All speakers'], ['cto', 'CTOs'], ['industry', 'Industry leaders']]
+      },
+      finance: {
+        key: 'finance', seed: 14, accent: '#FF9A33', accent2: '#FFC800', mark: 'M1 13L7 1.5L13 13Z',
+        bannerText: 'Meet the investors and industry leaders taking the stage at the AGF Finance Summit. The 2027 line-up will be announced soon.',
+        people: [
+          { ini: 'WW', name: 'Dr William Willms', role: 'Chief Financial Officer', org: 'Lufthansa Technik', g: 'industry' },
+          { ini: 'DL', name: 'David Lockwood', role: 'President, ADS; CEO, Babcock International Group', org: 'ADS / Babcock', g: 'industry' },
+          { ini: 'BW', name: 'Brooke Weddle', role: 'Senior Partner', org: 'McKinsey & Company', g: 'advisory' },
+          { ini: 'DR', name: 'Daniel Riefer', role: 'Partner', org: 'McKinsey & Company', g: 'advisory' },
+          { ini: 'EL', name: 'Emma Loxton', role: 'Partner', org: 'McKinsey & Company', g: 'advisory' },
+          { ini: 'CW', name: 'Campbell Wilson', role: 'Chief Executive Officer', org: 'Air India', g: 'industry' },
+          { ini: 'DH', name: 'Dak Hardwick', role: 'VP International Affairs', org: 'AIA', g: 'industry' },
+          { ini: 'DA', name: 'Dr Deborah Allen', role: 'Group Director, Climate, Environment & Infrastructure', org: 'BAE Systems', g: 'industry' }
+        ],
+        chips: [['all', 'All speakers'], ['industry', 'Industry leaders'], ['advisory', 'Finance & advisory']]
+      }
+    };
+    const c = C[this.props.summit ?? 'tech'] || C.tech;
+    const f = this.state.f;
+    return {
+      c,
+      people: f === 'all' ? c.people : c.people.filter((p) => p.g === f),
+      chips: c.chips.map(([id, label]) => ({
+        label, on: f === id, pick: () => this.setState({ f: id }),
+        style: `min-height: 44px; padding: 0 18px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border: 2px solid #22336B; background: ${f === id ? '#22336B' : '#FFFFFF'}; color: ${f === id ? '#FFFFFF' : '#22336B'}; box-shadow: ${f === id ? 'inset 0 -4px 0 ' + c.accent : 'none'}`
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

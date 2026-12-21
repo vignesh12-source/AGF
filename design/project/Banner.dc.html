@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Summit page banner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<section style="font-family: 'Outfit', system-ui, sans-serif; background: #131A3F; color: #FFFFFF; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 56px; align-items: center">
+<div style="padding: 56px 0 64px; display: flex; flex-direction: column; gap: 18px">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #C9CFE4">
+<a href="Main.dc.html" style="color: #C9CFE4">AGF</a><span aria-hidden="true">/</span>
+<a href="{{t.home}}" style="color: #C9CFE4">{{t.full}}</a><span aria-hidden="true">/</span>
+<span aria-current="page" style="color: {{t.accent}}">{{crumb}}</span>
+</nav>
+<h1 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; font-weight: 700; text-transform: uppercase">{{title}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E4E8F4; max-width: 560px">{{text}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: {{t.accent2}}">
+<span>{{t.date}}</span><span>{{t.venue}}</span>
+</div>
+<sc-if value="{{hasCta}}" hint-placeholder-val="{{true}}">
+<a href="{{ctaHref}}" style="align-self: flex-start; margin-top: 6px; padding: 14px 24px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: {{t.accent}}; color: #131A3F">{{ctaLabel}}</a>
+</sc-if>
+</div>
+<div style="align-self: stretch; display: flex; align-items: center; padding: 24px 0">
+<div style="width: 100%"><dc-import name="Pattern" summit="{{t.key}}" cols="22" rows="11" seed="{{seed}}" density="0.66" hint-size="100%,300px"></dc-import></div>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"crumb":{"editor":"text","default":"Agenda"},"title":{"editor":"text","default":"2027 Agenda"},"text":{"editor":"text","default":"Explore the summit programme."},"ctaLabel":{"editor":"text","default":""},"ctaHref":{"editor":"text","default":"#"},"seed":{"editor":"int","default":4},"$preview":{"width":1440,"height":420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      tech: { key: 'tech', full: 'Technology Summit', accent: '#FF869E', accent2: '#FFBDC4', date: 'w/c 24 May 2027 (TBC)', venue: 'Green Park, Reading, UK', home: 'VisitPage.dc.html' },
+      finance: { key: 'finance', full: 'Finance Summit', accent: '#FF9A33', accent2: '#FFC800', date: 'w/c 10 May 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)', home: 'FinanceVisit.dc.html' }
+    };
+    const ctaLabel = this.props.ctaLabel ?? '';
+    return {
+      t: T[this.props.summit ?? 'tech'] || T.tech,
+      crumb: this.props.crumb ?? 'Agenda',
+      title: this.props.title ?? '2027 Agenda',
+      text: this.props.text ?? '',
+      ctaLabel, hasCta: ctaLabel.length > 0,
+      ctaHref: this.props.ctaHref ?? '#',
+      seed: this.props.seed ?? 4
+    };
+  }
+}
+</script>
+</body>
+</html>

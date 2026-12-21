@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Summit partners page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<dc-import name="Header" summit="{{c.key}}" active="partners" hint-size="100%,200px"></dc-import>
+<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
+<dc-import name="Banner" summit="{{c.key}}" crumb="Partners" title="2027 Partners" text="{{c.bannerText}}" cta-label="BECOME A PARTNER" cta-href="{{c.involved}}" seed="{{c.seed}}" hint-size="100%,440px"></dc-import>
+
+<section style="padding: 72px 24px 88px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div role="tablist" aria-label="Partner type" style="display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid #C9CFE4">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="{{tb.style}}">{{tb.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 24px">
+<sc-for list="{{list}}" as="p" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; border: 1px solid #C9CFE4; border-top: 4px solid {{c.accent}}">
+<div style="height: 150px; display: flex; align-items: center; justify-content: center; background: #F3F5FA; font-size: 22px; font-weight: 700; letter-spacing: 0.04em; color: #22336B; text-align: center; padding: 0 16px">{{p.logo}}</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: {{c.ink}}">{{p.tier}}</span>
+<span style="font-size: 20px; font-weight: 600">{{p.name}}</span>
+<span style="font-size: 15px; line-height: 1.6; color: #36406A">{{p.text}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #22336B; color: #FFFFFF; padding: 72px 24px">
+<div style="max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 420px">
+<h2 style="margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 700; text-transform: uppercase">Partner with the {{c.short}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4E8F4">Explore speaking, branding and networking opportunities for 2027.</p>
+</div>
+<a href="{{c.involved}}" style="padding: 15px 26px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: {{c.accent}}; color: #131A3F">GET INVOLVED</a>
+</div>
+</section>
+
+<dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'all' }; }
+  renderVals() {
+    const C = {
+      tech: { key: 'tech', seed: 16, accent: '#FF869E', ink: '#C22E56', short: 'Technology Summit', involved: 'GetInvolvedPage.dc.html', bannerText: 'Meet the partners supporting us to deliver the AGF Technology Summit.' },
+      finance: { key: 'finance', seed: 18, accent: '#FF9A33', ink: '#A85400', short: 'Finance Summit', involved: 'FinanceGetInvolved.dc.html', bannerText: 'Meet the partners supporting us to deliver the AGF Finance Summit.' }
+    };
+    const c = C[this.props.summit ?? 'tech'] || C.tech;
+    const P = [
+      { t: 'founding', tier: 'FOUNDING PARTNER', logo: 'FARNBOROUGH INTERNATIONAL', name: 'Farnborough International', text: 'The go-to organisation for the pioneers of today and tomorrow, famous for delivering world-class airshows and events.' },
+      { t: 'founding', tier: 'FOUNDING PARTNER', logo: 'ADS', name: 'ADS Group', text: 'The UK trade association advancing leadership in aerospace, defence, security and space.' },
+      { t: 'event', tier: 'EVENT PARTNER', logo: '[Partner logo]', name: '[Partner name]', text: '[Short partner description.]' },
+      { t: 'event', tier: 'EVENT PARTNER', logo: '[Partner logo]', name: '[Partner name]', text: '[Short partner description.]' },
+      { t: 'media', tier: 'MEDIA PARTNER', logo: '[Partner logo]', name: '[Media partner name]', text: '[Short partner description.]' },
+      { t: 'media', tier: 'MEDIA PARTNER', logo: '[Partner logo]', name: '[Media partner name]', text: '[Short partner description.]' }
+    ];
+    const tab = this.state.tab;
+    return {
+      c,
+      list: tab === 'all' ? P : P.filter((p) => p.t === tab),
+      tabs: [['all', 'All partners'], ['founding', 'Founding partners'], ['event', 'Event partners'], ['media', 'Media partners']].map(([id, label]) => ({
+        label, on: tab === id, pick: () => this.setState({ tab: id }),
+        style: `min-height: 48px; padding: 0 20px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 600; color: #22336B; cursor: pointer; border-bottom: 4px solid ${tab === id ? c.accent : 'transparent'}; margin-bottom: -1px`
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

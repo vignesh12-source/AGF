@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AGF 2027 homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<dc-import name="Header" summit="parent" active="home" hint-size="100%,140px"></dc-import>
+<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
+
+<section style="background: #131A3F; color: #FFFFFF">
+<dc-import name="Pattern" summit="parent" cols="80" rows="3" seed="11" density="0.55" height="96px" hint-size="100%,96px"></dc-import>
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 88px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 860px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.2em; color: #58B5B0">AEROSPACE GLOBAL FORUM 2027</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.05; font-weight: 700; text-transform: uppercase">Two summits. One global forum.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D5DAEC">Aerospace Global Forum returns in 2027 with two of its hugely successful summits, bringing key industry players together to network, gain insight and continue the conversations started at Farnborough International Airshow 2026.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px">
+<sc-for list="{{summits}}" as="s" hint-placeholder-count="2">
+<article style="background: #22336B; display: flex; flex-direction: column; border-bottom: 6px solid {{s.accent}}">
+<dc-import name="Pattern" summit="{{s.key}}" cols="28" rows="7" seed="{{s.seed}}" height="170px" bg="#22336B" hint-size="100%,170px"></dc-import>
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="display: inline-block; font-weight: 800; font-size: 44px; line-height: 1; transform: skewX(-12deg)">AGF</span>
+<span style="width: 2px; height: 46px; background: {{s.accent}}"></span>
+<span style="font-size: 14px; letter-spacing: 0.32em; line-height: 1.45">{{s.lock}}<br>SUMMIT</span>
+</div>
+<p style="margin: 0; font-size: 20px; color: {{s.accent2}}">{{s.tagline}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: #D5DAEC">
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" stroke="currentColor" stroke-width="1.4" fill="none"></rect><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.4"></path></svg>{{s.date}}</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-5 5-8.5A5 5 0 0 0 3 6.5C3 10 8 15 8 15Z" stroke="currentColor" stroke-width="1.4" fill="none"></path><circle cx="8" cy="6.5" r="1.8" fill="currentColor"></circle></svg>{{s.venue}}</span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFFFFF">{{s.intro}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 8px">
+<a href="{{s.href}}" style="padding: 14px 24px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: {{s.accent}}; color: #131A3F">EXPLORE THE SUMMIT</a>
+<a href="#signup" style="padding: 13px 22px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; color: #FFFFFF; border: 1px solid #FFFFFF">REGISTER INTEREST</a>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="pitch-tech" style="background: #22336B; color: #FFFFFF; border-top: 6px solid #FF869E">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: #FF869E; color: #131A3F; font-size: 13px; font-weight: 700; letter-spacing: 0.14em"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#131A3F"></circle></svg>TECHNOLOGY SUMMIT</span>
+<h2 id="pitch-tech" style="margin: 0; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; font-weight: 700; text-transform: uppercase">Join us to catalyse change</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #E4E8F4">Join Chief Technology Officers from the world’s major aviation manufacturers as they discuss accelerating technological innovation whilst maintaining competitiveness in a rapidly evolving global market. Hear bold insights and real-world strategies on AI and automation, sustainability, cyber security, regulatory complexity and supply chain resilience.</p>
+<p style="margin: 0; font-size: 15px; color: #FFBDC4">w/c 24 May 2027 (TBC) · Green Park, Reading, UK · 1-day conference &amp; networking</p>
+<a href="VisitPage.dc.html" style="align-self: flex-start; margin-top: 8px; padding: 15px 26px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: #FF869E; color: #131A3F">DISCOVER THE TECHNOLOGY SUMMIT</a>
+</div>
+<div style="position: relative; padding: 0 0 18px 18px">
+<div style="position: absolute; left: 0; bottom: 0; width: 70%; height: 70%; background: #FFBDC4"></div>
+<div data-picture-slot style="position: relative; width: 100%; aspect-ratio: 16 / 10; background: #3B4F9A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">Technology Summit video or photo</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="pitch-fin" style="background: #131A3F; color: #FFFFFF; border-top: 6px solid #FF9A33">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: center">
+<div style="position: relative; padding: 0 18px 18px 0">
+<div style="position: absolute; right: 0; bottom: 0; width: 70%; height: 70%; background: #FFC800; clip-path: polygon(100% 0, 100% 100%, 0 100%)"></div>
+<div data-picture-slot style="position: relative; width: 100%; aspect-ratio: 16 / 10; background: #3B4F9A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">Finance Summit video or photo</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: #FF9A33; color: #131A3F; font-size: 13px; font-weight: 700; letter-spacing: 0.14em"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13L7 1.5L13 13Z" fill="#131A3F"></path></svg>FINANCE SUMMIT</span>
+<h2 id="pitch-fin" style="margin: 0; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; font-weight: 700; text-transform: uppercase">Where investment meets opportunity</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #E4E8F4">A pioneering content platform connecting the worlds of finance and investment with the aerospace and defence ecosystem. Discover new investment opportunities in next-generation aerospace, defence and space innovation, and help SMEs and start-ups access funding, win business and scale.</p>
+<p style="margin: 0; font-size: 15px; color: #FFC800">w/c 10 May 2027 (TBC) · Partner venue, London (TBC) · 1-day conference &amp; networking</p>
+<a href="FinanceVisit.dc.html" style="align-self: flex-start; margin-top: 8px; padding: 15px 26px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: #FF9A33; color: #131A3F">DISCOVER THE FINANCE SUMMIT</a>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; padding: 88px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; align-items: center">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Our event in numbers</h2>
+<p style="margin: 0; font-size: 16px; color: #4A5578">Aerospace Global Forum at Farnborough International Airshow 2026</p>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))">
+<sc-for list="{{numbers}}" as="n" hint-placeholder-count="4">
+<div style="padding: 24px; border-left: 1px solid #58B5B0; text-align: center; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 52px; font-weight: 700; line-height: 1">{{n.v}}</span>
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; color: #1F7A75">{{n.l}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #F3F5FA; padding: 88px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Get involved</h2>
+<p style="margin: 0; max-width: 820px; font-size: 17px; line-height: 1.6; color: #4A5578">Through high-impact events, strategic networking and thought-leadership initiatives, AGF provides a dynamic environment for C-suite leaders and global stakeholders to connect, collaborate and shape the trajectory of innovation across the sector.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
+<sc-for list="{{involve}}" as="g" hint-placeholder-count="2">
+<a href="{{g.href}}" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #FFFFFF; text-decoration: none; color: #22336B; border-top: 6px solid {{g.accent}}">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: {{g.ink}}">{{g.eyebrow}}</span>
+<span style="font-size: 22px; font-weight: 700">{{g.title}}</span>
+<span style="font-size: 15px; line-height: 1.6; color: #4A5578">{{g.text}}</span>
+<span style="margin-top: auto; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: {{g.ink}}">{{g.cta}} →</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #22336B; color: #FFFFFF; padding: 88px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; text-align: center; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Our founding partners</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border: 1px solid #58B5B0">
+<div data-picture-slot="contain" style="min-height: 180px; background: #FFFFFF; color: #4A5578; display: flex; align-items: center; justify-content: center; font-size: 14px">Farnborough International logo</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 20px; font-weight: 600">Farnborough International</span><span style="font-size: 15px; line-height: 1.6; color: #E4E8F4">The go-to organisation for the pioneers of today and tomorrow, famous for delivering world-class airshows and events.</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border: 1px solid #58B5B0">
+<div data-picture-slot="contain" style="min-height: 180px; background: #FFFFFF; color: #4A5578; display: flex; align-items: center; justify-content: center; font-size: 14px">ADS Group logo</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 20px; font-weight: 600">ADS Group</span><span style="font-size: 15px; line-height: 1.6; color: #E4E8F4">The UK trade association advancing leadership in aerospace, defence, security and space, to enable prosperity and clean, secure growth for our nation.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; padding: 88px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Previous event speakers</h2>
+<div style="display: flex; gap: 10px">
+<button type="button" aria-label="Previous speakers" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #22336B; background: #FFFFFF; color: #22336B; cursor: pointer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" fill="none"></path></svg></button>
+<button type="button" aria-label="Next speakers" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #22336B; background: #22336B; color: #FFFFFF; cursor: pointer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none"></path></svg></button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
+<sc-for list="{{speakers}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 28px 16px; background: #F3F5FA">
+<span style="width: 132px; height: 132px; border-radius: 50%; border: 4px solid {{p.accent}}; background: #22336B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 600; box-sizing: border-box">{{p.ini}}</span>
+<span style="margin-top: 8px; font-size: 18px; font-weight: 600">{{p.name}}</span>
+<span style="font-size: 14px; line-height: 1.45; color: #4A5578">{{p.role}}</span>
+<span style="font-size: 14px; font-weight: 600">{{p.org}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #131A3F; color: #FFFFFF; padding: 88px 24px">
+<div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; align-items: center; text-align: center">
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Testimonials</h2>
+<figure style="margin: 0; padding: 40px; border: 1px solid #58B5B0; display: flex; flex-direction: column; gap: 18px; align-items: center">
+<span style="width: 52px; height: 52px; border-radius: 50%; background: #58B5B0; color: #131A3F; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; line-height: 1" aria-hidden="true">“</span>
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px">Gareth Rogers</strong><span style="font-size: 14px; color: #C9CFE4">CEO | Farnborough International</span></figcaption>
+<blockquote style="margin: 0; font-size: 18px; line-height: 1.65">“Our ability to connect finance, aerospace, defence, technology, and security makes the airshow the natural home for Aerospace Global Forum.”</blockquote>
+</figure>
+</div>
+</section>
+
+<section id="signup" aria-labelledby="signup-h" style="background: #F3F5FA; padding: 88px 24px">
+<div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 10px">
+<h2 id="signup-h" style="margin: 0; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Sign up for event updates</h2>
+<p style="margin: 0; font-size: 16px; color: #4A5578">Hear first about speakers, agendas and registration for the 2027 summits.</p>
+</div>
+<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px 24px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">First name*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; background: #FFFFFF; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Last name*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; background: #FFFFFF; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Email address*<input type="email" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; background: #FFFFFF; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Company*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; background: #FFFFFF; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Job title*<input type="text" style="height: 48px; padding: 0 14px; border: 1px solid #8A93B5; background: #FFFFFF; font-family: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Which summit would you like updates on?*
+<select value="{{pick}}" onChange="{{onPick}}" style="height: 48px; padding: 0 12px; border: 1px solid #8A93B5; border-left: 6px solid {{pickColor}}; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #22336B">
+<option value="both">Both summits</option>
+<option value="tech">AGF Technology Summit</option>
+<option value="finance">AGF Finance Summit</option>
+</select>
+</label>
+<label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.5; letter-spacing: 0.04em; color: #4A5578"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex: none">I HAVE READ AND UNDERSTOOD THE PRIVACY POLICY AND OPT-IN TO RECEIVE INFORMATION ABOUT AEROSPACE GLOBAL FORUM.</label>
+<div style="grid-column: 1 / -1; display: flex; justify-content: center"><button type="button" style="padding: 15px 48px; border: 0; background: #22336B; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; cursor: pointer">SUBMIT</button></div>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" summit="parent" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pick: 'both' }; }
+  renderVals() {
+    const colors = { both: '#58B5B0', tech: '#FF869E', finance: '#FF9A33' };
+    return {
+      summits: [
+        { key: 'tech', seed: 5, lock: 'TECHNOLOGY', accent: '#FF869E', accent2: '#FFBDC4', tagline: 'Catalysing Innovation. Accelerating Change.', date: 'w/c 24 May 2027 (TBC)', venue: 'Green Park, Reading, UK', href: 'VisitPage.dc.html', intro: 'Chief Technology Officers from the world’s major manufacturers and innovators, driving real action on technology, regulation, sustainability and workforce dynamics.' },
+        { key: 'finance', seed: 9, lock: 'FINANCE', accent: '#FF9A33', accent2: '#FFC800', tagline: 'Where Investment Meets Opportunity', date: 'w/c 10 May 2027 (TBC)', venue: 'Partner venue, London (TBC)', href: 'FinanceVisit.dc.html', intro: 'Global investors and aerospace, defence, security and space C-suite, with dedicated support for SME and start-up exhibitors seeking investment.' }
+      ],
+      numbers: [{ v: '64', l: 'SPEAKERS' }, { v: '59', l: 'INDUSTRY LEADERS' }, { v: '16', l: 'SESSIONS' }, { v: '4', l: 'SUMMITS' }],
+      involve: [
+        { eyebrow: 'TECHNOLOGY SUMMIT', title: 'Get involved', accent: '#FF869E', ink: '#C22E56', href: 'GetInvolvedPage.dc.html', cta: 'SPEAKING & PARTNERSHIP', text: 'Position your organisation alongside the CTOs shaping aerospace technology, through speaking, partnership and networking opportunities.' },
+        { eyebrow: 'FINANCE SUMMIT', title: 'Get involved', accent: '#FF9A33', ink: '#A85400', href: 'FinanceGetInvolved.dc.html', cta: 'PARTNER OR EXHIBIT', text: 'Meet global investors, showcase your business as an SME or start-up exhibitor, or partner with the summit to build lasting relationships with capital.' }
+      ],
+      speakers: [
+        { ini: 'TC', name: 'Dr Todd Citron', role: 'Chief Technology Officer, VP & General Manager', org: 'Boeing', accent: '#FF869E' },
+        { ini: 'WW', name: 'Dr William Willms', role: 'Chief Financial Officer', org: 'Lufthansa Technik', accent: '#FF9A33' },
+        { ini: 'VC', name: 'Dr Victoria Coleman', role: 'CEO, Acubed and Airbus’ Head of R&T in North America', org: 'Airbus', accent: '#FF869E' },
+        { ini: 'BW', name: 'Brooke Weddle', role: 'Senior Partner', org: 'McKinsey & Company', accent: '#FF9A33' }
+      ],
+      pick: this.state.pick,
+      pickColor: colors[this.state.pick],
+      onPick: (e) => this.setState({ pick: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

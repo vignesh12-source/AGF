@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Summit brand pattern</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; line-height: 0; background: {{bg}}">
+<svg viewBox="{{viewBox}}" preserveAspectRatio="xMidYMid slice" style="display: block; width: 100%; height: {{height}}" aria-hidden="true">
+<sc-for list="{{shapes}}" as="sh" hint-placeholder-count="40">
+<path d="{{sh.d}}" fill="{{sh.fill}}"></path>
+</sc-for>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance","parent"],"default":"tech"},"cols":{"editor":"int","default":24,"min":4,"max":60},"rows":{"editor":"int","default":6,"min":1,"max":20},"density":{"editor":"range","default":0.62,"min":0.1,"max":1,"step":0.02},"seed":{"editor":"int","default":3},"height":{"editor":"text","default":"auto"},"bg":{"editor":"color","default":"#131A3F"},"$preview":{"width":960,"height":240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const summit = this.props.summit ?? 'tech';
+    const cols = Number(this.props.cols ?? 24), rows = Number(this.props.rows ?? 6);
+    const density = Number(this.props.density ?? 0.62);
+    let s = Number(this.props.seed ?? 3) * 7919 + 17;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    const U = 20, g = 1.5;
+    const palettes = {
+      tech: ['#FF869E', '#FFBDC4', '#58B5B0', '#FFFFFF', '#3B4F9A', '#FF869E'],
+      finance: ['#FF9A33', '#FFC800', '#58B5B0', '#FFFFFF', '#3B4F9A', '#FF9A33'],
+      parent: ['#58B5B0', '#FFFFFF', '#3B4F9A', '#58B5B0', '#8FD0CB', '#FFFFFF']
+    };
+    const pal = palettes[summit] || palettes.tech;
+    const occ = {};
+    const free = (c, r, n) => { for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { if (c + i >= cols || r + j >= rows || occ[(c + i) + ',' + (r + j)]) return false; } return true; };
+    const take = (c, r, n) => { for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) occ[(c + i) + ',' + (r + j)] = 1; };
+    const techPath = (x, y, z, k) => {
+      const h = z / 2;
+      switch (k) {
+        case 0: return `M${x} ${y + h}a${h} ${h} 0 1 0 ${z} 0a${h} ${h} 0 1 0 ${-z} 0Z`;
+        case 1: return `M${x + z} ${y + z}L${x} ${y + z}A${z} ${z} 0 0 1 ${x + z} ${y}Z`;
+        case 2: return `M${x} ${y + z}L${x} ${y}A${z} ${z} 0 0 1 ${x + z} ${y + z}Z`;
+        case 3: return `M${x} ${y}L${x + z} ${y}A${z} ${z} 0 0 1 ${x} ${y + z}Z`;
+        case 4: return `M${x + z} ${y}L${x + z} ${y + z}A${z} ${z} 0 0 1 ${x} ${y}Z`;
+        case 5: return `M${x} ${y + z}L${x} ${y + h}A${h} ${h} 0 0 1 ${x + z} ${y + h}L${x + z} ${y + z}Z`;
+        default: return `M${x} ${y}h${z}v${z}h${-z}Z`;
+      }
+    };
+    const finPath = (x, y, z, k) => {
+      switch (k) {
+        case 0: case 1: return `M${x} ${y + z}L${x + z / 2} ${y}L${x + z} ${y + z}Z`;
+        case 2: case 3: return `M${x} ${y}L${x + z} ${y}L${x + z / 2} ${y + z}Z`;
+        case 4: return `M${x} ${y + z}L${x + z * 0.5} ${y}L${x + z} ${y}L${x + z * 0.5} ${y + z}Z`;
+        case 5: return `M${x} ${y}L${x + z * 0.5} ${y}L${x + z} ${y + z}L${x + z * 0.5} ${y + z}Z`;
+        default: return `M${x} ${y + z}L${x + z / 2} ${y}L${x + z} ${y + z}Z`;
+      }
+    };
+    const shapes = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (occ[c + ',' + r]) continue;
+        if (rnd() > density) continue;
+        let n = 1;
+        const roll = rnd();
+        if (roll < 0.1 && free(c, r, 3)) n = 3; else if (roll < 0.32 && free(c, r, 2)) n = 2;
+        take(c, r, n);
+        const x = c * U + g, y = r * U + g, z = n * U - g * 2;
+        const k = Math.floor(rnd() * 7);
+        let p = summit;
+        if (summit === 'parent') p = rnd() < 0.5 ? 'tech' : 'finance';
+        const d = p === 'finance' ? finPath(x, y, z, k) : techPath(x, y, z, k);
+        shapes.push({ d, fill: pal[Math.floor(rnd() * pal.length)] });
+      }
+    }
+    return {
+      shapes,
+      viewBox: `0 0 ${cols * U} ${rows * U}`,
+      height: this.props.height ?? 'auto',
+      bg: this.props.bg ?? '#131A3F'
+    };
+  }
+}
+</script>
+</body>
+</html>
