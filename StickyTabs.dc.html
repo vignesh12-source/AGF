@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Sticky summit buttons</title>
+<title>Sticky side buttons</title>
 <script src="assets/js/support.js"></script>
 </head>
 <body>
@@ -12,44 +12,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="font-family: 'Outfit', system-ui, sans-serif; display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
+<div style="font-family: 'Outfit', system-ui, sans-serif">
+<sc-if value="{{side}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
 <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="2">
-<a href="{{tab.href}}" onMouseEnter="{{tab.enter}}" onMouseLeave="{{tab.leave}}" onFocus="{{tab.enter}}" onBlur="{{tab.leave}}" aria-label="{{tab.aria}}" style="display: flex; align-items: stretch; text-decoration: none; color: #131A3F; background: {{tab.accent}}; box-shadow: {{tab.shadow}}; transition: box-shadow 0.2s ease">
-<sc-if value="{{tab.open}}" hint-placeholder-val="{{false}}">
-<span style="display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 212px; padding: 14px 4px 14px 18px; background: {{tab.accent}}">
-<span style="font-size: 16px; font-weight: 700; line-height: 1.2">{{tab.name}}</span>
-<span style="font-size: 13px; line-height: 1.35">{{tab.date}}</span>
-<span style="font-size: 13px; line-height: 1.35">{{tab.venue}}</span>
-<span style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em">REGISTER INTEREST →</span>
-</span>
-</sc-if>
-<span style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 48px; padding: 16px 0; background: {{tab.accent}}">
-<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="{{tab.mark}}" fill="#131A3F"></path></svg>
-<span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap">{{tab.short}}</span>
-</span>
-</a>
+<a href="{{tab.href}}" style="display: block; width: 44px; padding: 15px 10px; box-sizing: border-box; background: #57B6B2; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 400; letter-spacing: 0.3px; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg)">{{tab.label}}</a>
 </sc-for>
 </div>
+</sc-if>
+<sc-if value="{{bottom}}" hint-placeholder-val="{{false}}">
+<div style="position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 1px; background: #FFFFFF; z-index: 50">
+<sc-for list="{{bottomTabs}}" as="tab" hint-placeholder-count="2">
+<a href="{{tab.href}}" style="flex: 1; padding: 10px 8px; background: #57B6B2; color: #FFFFFF; text-align: center; text-decoration: none; font-size: 14px; letter-spacing: 0.3px">{{tab.label}}</a>
+</sc-for>
+</div>
+</sc-if>
+</div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"expanded":{"editor":"enum","options":["none","tech","finance"],"default":"none"},"$preview":{"width":280,"height":420}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":120,"height":320}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { hover: null, touched: false }; }
+  constructor(props) { super(props); this.state = { mob: false }; }
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mob: this.mq.matches });
+    this.onMq();
+    this.mq.addEventListener('change', this.onMq);
+  }
+  componentWillUnmount() { if (this.mq) this.mq.removeEventListener('change', this.onMq); }
   renderVals() {
-    const base = this.props.expanded && this.props.expanded !== 'none' ? this.props.expanded : null;
-    const hover = this.state.touched ? this.state.hover : base;
-    const D = [
-      { key: 'tech', short: 'TECHNOLOGY SUMMIT', name: 'Technology Summit', date: 'w/c 24 May 2027 (TBC)', venue: 'Green Park, Reading, UK', accent: '#FF869E', href: 'VisitPage.dc.html', mark: 'M7 1a6 6 0 1 0 0.01 0Z' },
-      { key: 'finance', short: 'FINANCE SUMMIT', name: 'Finance Summit', date: 'w/c 10 May 2027 (TBC)', venue: 'Partner venue, London (TBC)', accent: '#FF9A33', href: 'FinanceVisit.dc.html', mark: 'M1 13L7 1.5L13 13Z' }
-    ];
-    return {
-      tabs: D.map((d) => Object.assign({}, d, {
-        open: hover === d.key,
-        shadow: hover === d.key ? '-8px 8px 24px rgba(19, 26, 63, 0.35)' : '-2px 2px 8px rgba(19, 26, 63, 0.2)',
-        aria: `${d.name}, ${d.date}, ${d.venue}`,
-        enter: () => this.setState({ hover: d.key, touched: true }),
-        leave: () => this.setState({ hover: null, touched: true })
-      }))
-    };
+    // Same two buttons, order and colour as the staging site: side tabs on desktop, bottom bar on phones.
+    const reg = { label: 'REGISTER NOW', href: '#register' }, con = { label: 'CONTACT US', href: '#contact' };
+    return { side: !this.state.mob, bottom: this.state.mob, tabs: [reg, con], bottomTabs: [con, reg] };
   }
 }
 </script>
