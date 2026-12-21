@@ -68,8 +68,8 @@ class Component extends DCLogic {
     // One sticky item per summit, in its own theme colour. Side tabs on desktop/tablet
     // (hover or keyboard focus slides out name, date and venue); a bottom bar on phones.
     const tabs = [
-      { label: 'TECHNOLOGY SUMMIT', name: 'AGF TECHNOLOGY SUMMIT', date: 'w/c 24 May 2027 (TBC)', venue: 'Green Park, Reading, UK', short: 'w/c 24 May 2027 · Reading', accent: '#FF869E', href: 'VisitPage.dc.html' },
-      { label: 'FINANCE SUMMIT', name: 'AGF FINANCE SUMMIT', date: 'w/c 10 May 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)', short: 'w/c 10 May 2027 · London', accent: '#FF9A33', href: 'FinanceVisit.dc.html' }
+      { label: 'TECHNOLOGY SUMMIT', name: 'AGF TECHNOLOGY SUMMIT', date: '24 May 2027 (TBC)', venue: 'Green Park, Reading, UK', short: '24 May 2027 · Reading', accent: '#FF869E', href: 'VisitPage.dc.html' },
+      { label: 'FINANCE SUMMIT', name: 'AGF FINANCE SUMMIT', date: '10 May 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)', short: '10 May 2027 · London', accent: '#FF9A33', href: 'FinanceVisit.dc.html' }
     ];
     return { side: !this.state.mob, bottom: this.state.mob, tabs };
   }
