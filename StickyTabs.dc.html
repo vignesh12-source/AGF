@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Sticky side buttons</title>
+<title>Sticky summit tabs</title>
 <script src="assets/js/support.js"></script>
 </head>
 <body>
@@ -10,26 +10,51 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>body{margin:0}</style>
+<style>
+body{margin:0}
+.agf-st{position:relative;display:flex;align-items:stretch;text-decoration:none;color:#131A3F;box-shadow:-2px 2px 12px rgba(0,0,0,0.22)}
+.agf-st-info{max-width:0;overflow:hidden;background:#131A3F;transition:max-width .38s cubic-bezier(.2,.7,.2,1)}
+.agf-st-inner{box-sizing:border-box;width:236px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;color:#FFFFFF;opacity:0;transform:translateX(12px);transition:opacity .25s ease .08s,transform .3s ease .08s}
+.agf-st-tab{flex:none;box-sizing:border-box;width:44px;padding:15px 10px;font-size:14px;font-weight:700;letter-spacing:0.3px;line-height:24px;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg);transition:width .38s cubic-bezier(.2,.7,.2,1)}
+.agf-st:hover .agf-st-info,.agf-st:focus-visible .agf-st-info{max-width:236px}
+.agf-st:hover .agf-st-inner,.agf-st:focus-visible .agf-st-inner{opacity:1;transform:none}
+.agf-st:hover .agf-st-tab,.agf-st:focus-visible .agf-st-tab{width:48px}
+.agf-st:focus-visible{outline:3px solid #FFFFFF;outline-offset:-3px}
+.agf-sb:focus-visible{outline:3px solid #131A3F;outline-offset:-3px}
+@media (prefers-reduced-motion: reduce){.agf-st-info,.agf-st-inner,.agf-st-tab{transition:none}}
+</style>
 </helmet>
 <div style="font-family: 'Outfit', system-ui, sans-serif">
 <sc-if value="{{side}}" hint-placeholder-val="{{true}}">
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
+<nav aria-label="Summits" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
 <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="2">
-<a href="{{tab.href}}" style="display: block; width: 44px; padding: 15px 10px; box-sizing: border-box; background: #57B6B2; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 400; letter-spacing: 0.3px; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg)">{{tab.label}}</a>
+<a class="agf-st" href="{{tab.href}}" style="background: {{tab.accent}}">
+<span class="agf-st-info" style="border-top: 4px solid {{tab.accent}}">
+<span class="agf-st-inner">
+<span style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.3; color: {{tab.accent}}">{{tab.name}}</span>
+<span style="font-size: 14px; line-height: 1.45">{{tab.date}}</span>
+<span style="font-size: 14px; line-height: 1.45; color: #C9CFE4">{{tab.venue}}</span>
+<span style="margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: {{tab.accent}}">EXPLORE THE SUMMIT →</span>
+</span>
+</span>
+<span class="agf-st-tab" aria-hidden="true">{{tab.label}}</span>
+</a>
 </sc-for>
-</div>
+</nav>
 </sc-if>
 <sc-if value="{{bottom}}" hint-placeholder-val="{{false}}">
-<div style="position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 1px; background: #FFFFFF; z-index: 50">
-<sc-for list="{{bottomTabs}}" as="tab" hint-placeholder-count="2">
-<a href="{{tab.href}}" style="flex: 1; padding: 10px 8px; background: #57B6B2; color: #FFFFFF; text-align: center; text-decoration: none; font-size: 14px; letter-spacing: 0.3px">{{tab.label}}</a>
+<nav aria-label="Summits" style="position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 1px; background: #FFFFFF; z-index: 50">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="2">
+<a class="agf-sb" href="{{tab.href}}" style="flex: 1; min-width: 0; padding: 8px 8px 9px; background: {{tab.accent}}; color: #131A3F; text-align: center; text-decoration: none; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.3px">{{tab.label}}</span>
+<span style="font-size: 11px; line-height: 1.35">{{tab.short}}</span>
+</a>
 </sc-for>
-</div>
+</nav>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":120,"height":320}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":320,"height":420}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { mob: false }; }
   componentDidMount() {
@@ -40,9 +65,13 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { if (this.mq) this.mq.removeEventListener('change', this.onMq); }
   renderVals() {
-    // Same two buttons, order and colour as the staging site: side tabs on desktop, bottom bar on phones.
-    const reg = { label: 'REGISTER NOW', href: '#register' }, con = { label: 'CONTACT US', href: '#contact' };
-    return { side: !this.state.mob, bottom: this.state.mob, tabs: [reg, con], bottomTabs: [con, reg] };
+    // One sticky item per summit, in its own theme colour. Side tabs on desktop/tablet
+    // (hover or keyboard focus slides out name, date and venue); a bottom bar on phones.
+    const tabs = [
+      { label: 'TECHNOLOGY SUMMIT', name: 'AGF TECHNOLOGY SUMMIT', date: 'w/c 24 May 2027 (TBC)', venue: 'Green Park, Reading, UK', short: 'w/c 24 May 2027 · Reading', accent: '#FF869E', href: 'VisitPage.dc.html' },
+      { label: 'FINANCE SUMMIT', name: 'AGF FINANCE SUMMIT', date: 'w/c 10 May 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)', short: 'w/c 10 May 2027 · London', accent: '#FF9A33', href: 'FinanceVisit.dc.html' }
+    ];
+    return { side: !this.state.mob, bottom: this.state.mob, tabs };
   }
 }
 </script>

@@ -21,8 +21,8 @@ body{margin:0}
 <sc-if value="{{showBar}}" hint-placeholder-val="{{true}}">
 <div style="background: #57B6B2; position: relative">
 <div style="width: 91.6667%; margin: 0 auto; padding: 0 52px; box-sizing: border-box; min-height: 51px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 30px">
-<p style="margin: 0; padding: 10px 0; font-size: {{barFs}}; font-weight: 700; color: #0C2F6F; text-align: center">{{bar.text}}</p>
-<a href="{{bar.href}}" style="padding: 4px 10px; margin: 0 0 {{barGap}}; font-size: {{barBtnFs}}; color: #0C2F6F; background: #FFFFFF; border: 0.8px solid #FFFFFF; text-decoration: none; white-space: nowrap">REGISTER NOW</a>
+<p style="margin: 0; padding: 10px 0; font-size: {{barFs}}; font-weight: 700; line-height: {{barLh}}; color: #0C2F6F; text-align: center">{{bar.text}}</p>
+<a href="{{bar.href}}" style="padding: 4px 10px; margin: 0 0 {{barGap}}; font-size: {{barBtnFs}}; font-weight: 400; line-height: {{barBtnLh}}; color: #0C2F6F; background: #FFFFFF; border: 0.8px solid #FFFFFF; text-decoration: none; white-space: nowrap">REGISTER NOW</a>
 </div>
 <button type="button" aria-label="Close message bar" onClick="{{hideBar}}" style="position: absolute; right: {{closeRight}}; top: {{closeTop}}; width: 40px; height: 40px; border: 0; padding: 0; background: transparent; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
 <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M1 1l13 13M14 1L1 14" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg>
@@ -73,10 +73,10 @@ body{margin:0}
 
 <sc-if value="{{mobMenu}}" hint-placeholder-val="{{false}}">
 <div style="background: #57B6B2; padding: 6px 15px 16px">
-<a href="Main.dc.html" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; color: #FFFFFF; text-decoration: none">About AGF</a>
+<a href="Main.dc.html" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #FFFFFF; text-decoration: none">About AGF</a>
 <sc-for list="{{mobSections}}" as="sec" hint-placeholder-count="2">
 <div>
-<button type="button" aria-expanded="{{sec.open}}" onClick="{{sec.toggle}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; color: #FFFFFF; cursor: pointer; text-align: left">{{sec.full}}<span aria-hidden="true" style="font-size: 20px; line-height: 1">{{sec.sign}}</span></button>
+<button type="button" aria-expanded="{{sec.open}}" onClick="{{sec.toggle}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; color: #FFFFFF; cursor: pointer; text-align: left">{{sec.full}}<span aria-hidden="true" style="font-size: 20px; line-height: 1">{{sec.sign}}</span></button>
 <sc-if value="{{sec.open}}" hint-placeholder-val="{{false}}">
 <div style="padding: 0 0 6px 15px">
 <sc-for list="{{sec.items}}" as="it" hint-placeholder-count="6">
@@ -86,8 +86,8 @@ body{margin:0}
 </sc-if>
 </div>
 </sc-for>
-<a href="#contact" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; color: #FFFFFF; text-decoration: none">Contact</a>
-<a href="#register" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; color: #FFFFFF; text-decoration: none">Register</a>
+<a href="#contact" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #FFFFFF; text-decoration: none">Contact</a>
+<a href="#register" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #FFFFFF; text-decoration: none">Register</a>
 </div>
 </sc-if>
 </header>
@@ -133,14 +133,14 @@ class Component extends DCLogic {
     const open = this.state.touched ? this.state.open : propOpen;
     const mob = this.state.mob;
     const set = (patch) => this.setState(Object.assign({ touched: true }, patch));
-    const base = 'position: relative; display: inline-block; padding: 0 7px; font-size: 14px; font-weight: 700; line-height: 18px; text-decoration: none';
+    const base = 'position: relative; display: inline-block; padding: 0 7px; font-size: 14px; font-weight: 700; line-height: 18px; text-transform: uppercase; text-decoration: none';
     const items = (k) => NAMES.map(([id, label], i) => {
       const cur = summit === k && active === id;
       return {
         label, href: L[k][id], current: cur ? 'page' : undefined,
         li: `padding: ${i === NAMES.length - 1 ? '10px 15px' : '10px 15px 0'}`,
-        style: `font-size: 14px; font-weight: 700; line-height: 21px; color: ${cur ? T[k].ink : NAVY}; text-decoration: ${cur ? 'underline' : 'none'}; text-decoration-color: ${T[k].accent}; text-underline-offset: 4px`,
-        mob: `display: block; padding: 9px 0; font-size: 14px; font-weight: ${cur ? 700 : 400}; color: #FFFFFF; text-decoration: ${cur ? 'underline' : 'none'}`
+        style: `font-size: 14px; font-weight: 700; line-height: 21px; text-transform: uppercase; color: ${cur ? T[k].ink : NAVY}; text-decoration: ${cur ? 'underline' : 'none'}; text-decoration-color: ${T[k].accent}; text-underline-offset: 4px`,
+        mob: `display: block; padding: 9px 0; font-size: 14px; text-transform: uppercase; font-weight: ${cur ? 700 : 400}; color: #FFFFFF; text-decoration: ${cur ? 'underline' : 'none'}`
       };
     });
     const summits = ['tech', 'finance'].map((k) => {
@@ -159,7 +159,7 @@ class Component extends DCLogic {
       bar, summits,
       showBar: this.state.bar,
       hideBar: () => this.setState({ bar: false }),
-      barFs: mob ? '11px' : '12px', barBtnFs: mob ? '12px' : '14px', barGap: mob ? '10px' : '0',
+      barFs: mob ? '9px' : '12px', barLh: mob ? '13.5px' : '18px', barBtnFs: mob ? '12px' : '14px', barBtnLh: mob ? '18px' : '21px', barGap: mob ? '10px' : '0',
       closeRight: mob ? '4px' : 'calc(4.1667% + 4px)', closeTop: '5px',
       rowH: mob ? '72px' : '104px',
       logoH: mob ? '44px' : '70px', logoW: mob ? '108px' : '172px',

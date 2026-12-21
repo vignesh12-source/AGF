@@ -21,6 +21,17 @@
 <span style="width: 2px; height: 44px; background: {{t.accent}}"></span>
 <span style="font-size: 12px; letter-spacing: 0.3em; line-height: 1.45">{{t.lockTop}}<br>{{t.lockBottom}}</span>
 </div>
+<sc-if value="{{t.subLogos}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 14px 28px; padding-top: 2px">
+<sc-for list="{{summitLogos}}" as="sl" hint-placeholder-count="2">
+<a href="{{sl.href}}" aria-label="{{sl.name}}" style="display: flex; align-items: center; gap: 9px; color: #FFFFFF; text-decoration: none">
+<span aria-hidden="true" style="display: inline-block; font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 1; transform: skewX(-12deg)">AGF</span>
+<span aria-hidden="true" style="width: 2px; height: 26px; background: {{sl.accent}}"></span>
+<span aria-hidden="true" style="font-size: 9px; letter-spacing: 0.28em; line-height: 1.45">{{sl.top}}<br>SUMMIT</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
 <sc-for list="{{t.events}}" as="ev" hint-placeholder-count="2">
 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.18)">
 <span style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 32px; font-weight: 500; line-height: 1.2">{{ev.day}}</span><span style="font-size: 12px; font-weight: 500; letter-spacing: 0.06em">{{ev.month}}</span></span>
@@ -84,7 +95,7 @@ class Component extends DCLogic {
       { label: 'CONTACT US', href: '#contact' }
     ];
     const T = {
-      parent: { accent: '#58B5B0', lockTop: 'AEROSPACE', lockBottom: 'GLOBAL FORUM', events: [tech, fin],
+      parent: { accent: '#58B5B0', lockTop: 'AEROSPACE', lockBottom: 'GLOBAL FORUM', subLogos: true, events: [tech, fin],
         quick: [{ label: 'ABOUT AGF', href: 'Main.dc.html' }, { label: 'TECHNOLOGY SUMMIT', href: 'VisitPage.dc.html' }, { label: 'FINANCE SUMMIT', href: 'FinanceVisit.dc.html' }, { label: 'GET INVOLVED', href: 'GetInvolvedPage.dc.html' }],
         visit: visit('VisitPage.dc.html') },
       tech: { accent: '#FF869E', lockTop: 'TECHNOLOGY', lockBottom: 'SUMMIT', events: [tech],
@@ -94,7 +105,12 @@ class Component extends DCLogic {
         quick: [{ label: 'VISIT', href: 'FinanceVisit.dc.html' }, { label: 'AGENDA', href: 'FinanceAgenda.dc.html' }, { label: 'SPEAKERS', href: 'FinanceSpeakers.dc.html' }, { label: 'PARTNERS', href: 'FinancePartners.dc.html' }],
         visit: visit('FinanceVisit.dc.html') }
     };
-    return { t: T[this.props.summit ?? 'parent'] || T.parent };
+    // Summit logos shown under the parent AGF logo (same lockup as the header/theme sheet).
+    const summitLogos = [
+      { name: 'AGF Technology Summit', top: 'TECHNOLOGY', accent: '#FF869E', href: 'VisitPage.dc.html' },
+      { name: 'AGF Finance Summit', top: 'FINANCE', accent: '#FF9A33', href: 'FinanceVisit.dc.html' }
+    ];
+    return { t: T[this.props.summit ?? 'parent'] || T.parent, summitLogos };
   }
 }
 </script>

@@ -15,19 +15,37 @@ body{margin:0}
 .agf-in::placeholder{color:#FFFFFF;opacity:1;letter-spacing:0.06em}
 @keyframes agfLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.agf-line{animation:none !important}}
+.agf-gi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:991px){.agf-gi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.agf-gi-grid{grid-template-columns:minmax(0,1fr)}}
+.agf-gi{position:relative;display:block;height:300px;overflow:hidden;color:#FFFFFF;text-decoration:none;text-align:center;letter-spacing:0.3px;transition:transform .7s ease}
+.agf-gi-img{display:block;width:100%;height:300px;object-fit:cover}
+.agf-gi-ov{position:absolute;inset:50% 0 0;z-index:1;background:linear-gradient(to top,#221A42,rgba(17,82,138,0.08));transition:top .5s ease}
+.agf-gi-ov::after{content:"";position:absolute;inset:0;background:#57B6B2;opacity:0;transition:opacity .5s ease}
+.agf-gi-det{position:absolute;left:0;right:0;bottom:-10px;z-index:3;box-sizing:border-box;min-height:240px;padding:20px;transform:translateY(75%);transition:transform .7s ease,color .4s ease}
+.agf-gi-t{margin:0;padding-bottom:25px;font-size:16px;line-height:18px}
+.agf-gi-d{margin:0;font-size:14px;line-height:19px}
+.agf-gi:hover,.agf-gi:focus-visible{transform:translateY(-5%)}
+.agf-gi:hover .agf-gi-det,.agf-gi:focus-visible .agf-gi-det{transform:translateY(0);color:#131A3F}
+.agf-gi:hover .agf-gi-ov,.agf-gi:focus-visible .agf-gi-ov{top:0}
+.agf-gi:hover .agf-gi-ov::after,.agf-gi:focus-visible .agf-gi-ov::after{opacity:1}
+.agf-gi:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+@media (min-width:992px) and (max-width:1199px){.agf-gi-det{padding:20px 4px}.agf-gi-d{font-size:12px}}
+@media (hover:none){.agf-gi-det{transform:translateY(0)}.agf-gi-ov{top:0;background:linear-gradient(to top,#221A42 30%,rgba(34,26,66,0.55))}}
+@media (prefers-reduced-motion: reduce){.agf-gi,.agf-gi-det,.agf-gi-ov,.agf-gi-ov::after{transition:none}}
 </style>
 </helmet>
 <div style="font-family: 'Outfit', system-ui, sans-serif; color: #0C2F6F; background: #221A42 url(https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/home-scaled.webp) 0 0 / cover fixed; position: relative; min-width: 0">
 <dc-import name="Header" summit="parent" active="home" hint-size="100%,140px"></dc-import>
-<div style="position: fixed; right: 0; top: 50%; margin-top: -144px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
+<div style="position: fixed; right: 0; top: 50%; margin-top: -170px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,340px"></dc-import></div>
 
 <section aria-labelledby="hero-h" style="position: relative; min-height: 640px; color: #FFFFFF; display: flex; overflow: hidden; background: #22336B">
 <video autoplay muted loop playsinline aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><source src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Untitled-design-8.mp4" type="video/mp4"></video>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to left, rgba(34, 26, 66, 0.61), rgba(34, 26, 66, 0.61)); pointer-events: none"></div>
 <div style="position: relative; width: 100%; max-width: 1080px; margin: 0 auto; padding: 170px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; pointer-events: none">
 <h1 id="hero-h" style="margin: 0; font-size: clamp(32px, 4vw, 42px); line-height: 1.15; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em">Aerospace Global Forum</h1>
-<p style="margin: 0; max-width: 720px; padding: 0 16px 16px; border-bottom: 1px solid #FFFFFF; font-size: 17px; line-height: 1.6">Technology Summit, w/c 24 May 2027, Reading&nbsp;&nbsp;·&nbsp;&nbsp;Finance Summit, w/c 10 May 2027, London</p>
-<p style="margin: 0; max-width: 800px; font-size: 20px; line-height: 1.5">Explore our two summits taking place in 2027, continuing the conversations started at Farnborough International Airshow 2026</p>
+<p style="margin: 0; max-width: 720px; padding: 0 16px 16px; border-bottom: 1px solid #FFFFFF; font-size: 17px; line-height: 1.6">20-24 July 2026, Farnborough International Exhibition &amp; Conference Centre, UK</p>
+<p style="margin: 0; max-width: 800px; font-size: 20px; line-height: 1.5">Explore our summits taking place at the Farnborough International Airshow 2026</p>
 <a href="#summits" style="margin-top: 14px; padding: 12px 26px; font-size: 16px; color: #FFFFFF; text-decoration: none; border: 1px solid #FFFFFF; pointer-events: auto">Explore</a>
 <div aria-hidden="true" style="margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 6px">
 <span style="width: 15px; height: 15px; border: 1px solid #FFFFFF; border-radius: 50%; box-sizing: border-box"></span>
@@ -95,25 +113,27 @@ body{margin:0}
 <section id="involve" aria-labelledby="inv-h" style="color: #FFFFFF; padding: 100px 24px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <h2 id="inv-h" style="margin: 0; text-align: center; font-size: clamp(26px, 2.6vw, 32px); font-weight: 700; text-transform: uppercase">Get involved</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px">
-<a href="GetInvolvedPage.dc.html" style="position: relative; display: block; min-height: 300px; color: #FFFFFF; text-decoration: none; overflow: hidden; border-bottom: 6px solid #FF869E">
-<img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/1.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 70%; background: linear-gradient(to top, #221A42, rgba(17, 82, 138, 0.08)); pointer-events: none"></div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 12px; text-align: center; pointer-events: none">
-<span style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; letter-spacing: 0.06em"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#FF869E"></circle></svg>TECHNOLOGY SUMMIT</span>
-<span style="font-size: 14px; line-height: 1.6">Join Chief Technology Officers (CTOs) from the world’s major aviation manufacturers as they discuss accelerating technological innovation whilst maintaining competitiveness in a rapidly evolving global market.</span>
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #FFBDC4">GET INVOLVED →</span>
-</div>
+<div class="agf-gi-grid">
+<a class="agf-gi" href="FinanceGetInvolved.dc.html">
+<img class="agf-gi-img" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/2.jpg" alt="">
+<div class="agf-gi-ov" aria-hidden="true"></div>
+<div class="agf-gi-det"><p class="agf-gi-t">FINANCE SUMMIT</p><p class="agf-gi-d">The Aerospace Global Forum: Finance Summit is a pioneering new content platform dedicated to connecting the worlds of finance and investment with the aerospace and defence ecosystem.</p></div>
 </a>
-<a href="FinanceGetInvolved.dc.html" style="position: relative; display: block; min-height: 300px; color: #FFFFFF; text-decoration: none; overflow: hidden; border-bottom: 6px solid #FF9A33">
-<img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/2.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 70%; background: linear-gradient(to top, #221A42, rgba(17, 82, 138, 0.08)); pointer-events: none"></div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 12px; text-align: center; pointer-events: none">
-<span style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; letter-spacing: 0.06em"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13L7 1.5L13 13Z" fill="#FF9A33"></path></svg>FINANCE SUMMIT</span>
-<span style="font-size: 14px; line-height: 1.6">The Aerospace Global Forum: Finance Summit is a pioneering content platform dedicated to connecting the worlds of finance and investment with the aerospace and defence ecosystem.</span>
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #FFC800">GET INVOLVED →</span>
-</div>
+<a class="agf-gi" href="GetInvolvedPage.dc.html">
+<img class="agf-gi-img" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/1.jpg" alt="">
+<div class="agf-gi-ov" aria-hidden="true"></div>
+<div class="agf-gi-det"><p class="agf-gi-t">TECHNOLOGY SUMMIT</p><p class="agf-gi-d">Join Chief Technology Officers (CTOs) from the world’s major aviation manufacturers as they express their commitment towards more sustainable aviation, as part of the Aerospace Global Forum: Technology Summit.</p></div>
 </a>
+<div class="agf-gi">
+<img class="agf-gi-img" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/3.jpg" alt="">
+<div class="agf-gi-ov" aria-hidden="true"></div>
+<div class="agf-gi-det"><p class="agf-gi-t">DEFENCE SUMMIT</p><p class="agf-gi-d">The Aerospace Global Forum: Defence Summit addresses the agility, interoperability, and partnerships shaping modern defence operations and strengthening international economic security.</p></div>
+</div>
+<div class="agf-gi">
+<img class="agf-gi-img" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/4.jpg" alt="">
+<div class="agf-gi-ov" aria-hidden="true"></div>
+<div class="agf-gi-det"><p class="agf-gi-t">AIRLINE LEADERS SUMMIT</p><p class="agf-gi-d">The Aerospace Global Forum: Airline Leaders Summit is a prestigious, invite-only event that welcomes an elite gathering of airline leaders, CEOs, senior airline personnel, regulators and invited media to participate in a dedicated discussion.</p></div>
+</div>
 </div>
 </div>
 </section>
@@ -138,14 +158,14 @@ body{margin:0}
 <h2 id="fp-h" style="margin: 0; text-align: center; font-size: clamp(26px, 2.6vw, 32px); font-weight: 700; text-transform: uppercase">Our founding partners</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))">
-<img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/Farnborough-International-Logo-2.png" alt="Farnborough International logo" style="width: 100%; min-width: 0; min-height: 260px; background: #FFFFFF; box-sizing: border-box; object-fit: contain">
+<div style="min-width: 0; min-height: 260px; padding: 32px; box-sizing: border-box; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/Farnborough-International-Logo-2.png" alt="Farnborough International logo" style="display: block; width: auto; height: auto; max-width: min(100%, 240px); max-height: 110px; object-fit: contain"></div>
 <div style="border-top: 2px solid #58B5B0; padding: 40px 30px 24px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 20px; line-height: 1.3">Farnborough International</span>
 <span style="font-size: 14px; line-height: 1.7">Farnborough International is the go-to organisation for the pioneers of today and tomorrow, famous for delivering world-class airshows and events.</span>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))">
-<img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/ADS-Group-Logo-3.png" alt="ADS Group logo" style="width: 100%; min-width: 0; min-height: 260px; background: #FFFFFF; box-sizing: border-box; object-fit: contain">
+<div style="min-width: 0; min-height: 260px; padding: 32px; box-sizing: border-box; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/ADS-Group-Logo-3.png" alt="ADS Group logo" style="display: block; width: auto; height: auto; max-width: min(100%, 240px); max-height: 110px; object-fit: contain"></div>
 <div style="border-top: 2px solid #58B5B0; padding: 40px 30px 24px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 20px; line-height: 1.3">ADS Group</span>
 <span style="font-size: 14px; line-height: 1.7">ADS is the UK trade association advancing leadership in aerospace, defence, security and space, to enable prosperity and clean, secure growth for our nation.</span>
@@ -245,12 +265,12 @@ class Component extends DCLogic {
     return {
       summits: [
         { key: 'tech', hid: 'sum-tech', seed: 5, l1: 'TECHNOLOGY', accent: '#FF869E', accent2: '#FFBDC4', when: 'MAY 2027 · READING',
-          img: 'https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/1.jpg',
+          img: 'https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/AB4_9314.jpg',
           date: 'w/c 24 May 2027 (TBC)', venue: 'Green Park, Reading, UK',
           intro: 'Chief Technology Officers from the world’s major aviation manufacturers discuss how to accelerate technological innovation while staying competitive in a rapidly evolving global market.',
           cta: 'EXPLORE THE TECHNOLOGY SUMMIT', href: 'VisitPage.dc.html' },
         { key: 'finance', hid: 'sum-fin', seed: 9, l1: 'FINANCE', accent: '#FF9A33', accent2: '#FFC800', when: 'MAY 2027 · LONDON',
-          img: 'https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/2.jpg',
+          img: 'https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/AB53763.jpg',
           date: 'w/c 10 May 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)',
           intro: 'A pioneering content platform connecting the worlds of finance and investment with the aerospace and defence ecosystem, bringing investors and industry leaders into one conversation.',
           cta: 'EXPLORE THE FINANCE SUMMIT', href: 'FinanceVisit.dc.html' }
