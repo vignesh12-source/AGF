@@ -28,7 +28,7 @@ body{margin:0}
 <h1 id="hero-h" style="margin: 0; font-size: clamp(32px, 4vw, 42px); line-height: 1.15; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em">Aerospace Global Forum</h1>
 <p style="margin: 0; max-width: 720px; padding: 0 16px 16px; border-bottom: 1px solid #FFFFFF; font-size: 17px; line-height: 1.6">Technology Summit, w/c 24 May 2027, Reading&nbsp;&nbsp;·&nbsp;&nbsp;Finance Summit, w/c 10 May 2027, London</p>
 <p style="margin: 0; max-width: 800px; font-size: 20px; line-height: 1.5">Explore our two summits taking place in 2027, continuing the conversations started at Farnborough International Airshow 2026</p>
-<a href="#involve" style="margin-top: 14px; padding: 12px 26px; font-size: 16px; color: #FFFFFF; text-decoration: none; border: 1px solid #FFFFFF; pointer-events: auto">Explore</a>
+<a href="#summits" style="margin-top: 14px; padding: 12px 26px; font-size: 16px; color: #FFFFFF; text-decoration: none; border: 1px solid #FFFFFF; pointer-events: auto">Explore</a>
 <div aria-hidden="true" style="margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 6px">
 <span style="width: 15px; height: 15px; border: 1px solid #FFFFFF; border-radius: 50%; box-sizing: border-box"></span>
 <span class="agf-line" style="width: 1px; height: 40px; background: #FFFFFF; transform-origin: top; animation: agfLine 1.6s ease-in-out infinite alternate"></span>
@@ -43,6 +43,37 @@ body{margin:0}
 <p style="margin: 0; font-size: 18px; line-height: 1.7">The Aerospace Global Forum (AGF) is a pioneering platform born at the heart of the Farnborough International Airshow, driving transformation by bringing together new ecosystems across the global aerospace, defence, space, security and technology industries.</p>
 </div>
 <video autoplay muted loop playsinline aria-label="AGF ecosystem video" style="width: 100%; aspect-ratio: 629 / 372; display: block; object-fit: cover; border: 1px solid #58B5B0; box-sizing: border-box; background: #22336B"><source src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/globevideosmall.mp4" type="video/mp4"></video>
+</div>
+</section>
+
+<section id="summits" aria-labelledby="sum-h" style="color: #FFFFFF; padding: 28px 24px 100px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<h2 id="sum-h" style="margin: 0; font-size: clamp(26px, 2.6vw, 32px); font-weight: 700; text-transform: uppercase">Explore our summits</h2>
+<p style="margin: 0; max-width: 760px; font-size: 17px; line-height: 1.6; color: #E4E8F4">Two dedicated summits in 2027, one Aerospace Global Forum. Choose your summit to see its programme, speakers and how to take part.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+<sc-for list="{{summits}}" as="s" hint-placeholder-count="2">
+<article aria-labelledby="{{s.hid}}" style="display: flex; flex-direction: column; background: #131A3F; border-top: 6px solid {{s.accent}}; min-width: 0">
+<div style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #22336B">
+<img src="{{s.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to top, #131A3F, rgba(19, 26, 63, 0)); pointer-events: none"></div>
+<span style="position: absolute; left: 20px; top: 20px; padding: 7px 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; background: {{s.accent}}; color: #131A3F">{{s.when}}</span>
+</div>
+<div aria-hidden="true" style="line-height: 0"><dc-import name="Pattern" summit="{{s.key}}" cols="30" rows="2" seed="{{s.seed}}" density="0.7" hint-size="100%,40px"></dc-import></div>
+<div style="flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="display: inline-block; font-weight: 800; font-size: 32px; line-height: 1; transform: skewX(-12deg)">AGF</span>
+<span aria-hidden="true" style="width: 2px; height: 32px; background: {{s.accent}}"></span>
+<h3 id="{{s.hid}}" style="margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.3em; line-height: 1.45">{{s.l1}}<br>SUMMIT</h3>
+</div>
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; color: {{s.accent2}}"><span>{{s.date}}</span><span>{{s.venue}}</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #E4E8F4">{{s.intro}}</p>
+<a href="{{s.href}}" style="margin-top: auto; align-self: flex-start; padding: 14px 24px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: {{s.accent}}; color: #131A3F">{{s.cta}} →</a>
+</div>
+</article>
+</sc-for>
+</div>
 </div>
 </section>
 
@@ -187,7 +218,7 @@ body{margin:0}
 <dc-import name="Footer" summit="parent" hint-size="100%,680px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6800}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { pick: '', spk: 0, tm: 0 }; }
   renderVals() {
@@ -212,6 +243,18 @@ class Component extends DCLogic {
     const n = S.length;
     const i = this.state.spk;
     return {
+      summits: [
+        { key: 'tech', hid: 'sum-tech', seed: 5, l1: 'TECHNOLOGY', accent: '#FF869E', accent2: '#FFBDC4', when: 'MAY 2027 · READING',
+          img: 'https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/1.jpg',
+          date: 'w/c 24 May 2027 (TBC)', venue: 'Green Park, Reading, UK',
+          intro: 'Chief Technology Officers from the world’s major aviation manufacturers discuss how to accelerate technological innovation while staying competitive in a rapidly evolving global market.',
+          cta: 'EXPLORE THE TECHNOLOGY SUMMIT', href: 'VisitPage.dc.html' },
+        { key: 'finance', hid: 'sum-fin', seed: 9, l1: 'FINANCE', accent: '#FF9A33', accent2: '#FFC800', when: 'MAY 2027 · LONDON',
+          img: 'https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/2.jpg',
+          date: 'w/c 10 May 2027 (TBC)', venue: 'Partner venue, London, UK (TBC)',
+          intro: 'A pioneering content platform connecting the worlds of finance and investment with the aerospace and defence ecosystem, bringing investors and industry leaders into one conversation.',
+          cta: 'EXPLORE THE FINANCE SUMMIT', href: 'FinanceVisit.dc.html' }
+      ],
       numbers: [
         { v: '64', l: 'SPEAKERS', icon: 'M30 8a7 7 0 0 1 7 7v12a7 7 0 0 1-14 0V15a7 7 0 0 1 7-7ZM17 26a13 13 0 0 0 26 0M30 39v10M22 52h16' },
         { v: '59', l: 'INDUSTRY LEADERS', icon: 'M30 10a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM16 50c0-9 6-16 14-16s14 7 14 16M13 18a5 5 0 1 1 0 10M47 18a5 5 0 1 0 0 10M5 46c0-6 3-10 8-12M55 46c0-6-3-10-8-12' },
