@@ -16,9 +16,19 @@ body{margin:0}
 .agf-fl{align-self:flex-start;display:block;line-height:0}
 .agf-fl img{display:block;width:300px;max-width:100%;height:auto}
 @media (max-width:1199px){.agf-fl img{width:220px}}
+/* Staging footer social icons (32x32 SVGs, 5px right padding, 15px apart) and founding-partner logos
+   (292x72 PNGs fitted into a 148x90 box with object-fit: contain, so never cropped or stretched). */
+.agf-soc{display:flex;flex-wrap:wrap;gap:15px;margin:10px 0 18px}
+.agf-soc a{display:block;line-height:0;transition:opacity .4s ease-in-out}
+.agf-soc a:hover,.agf-soc a:focus-visible{opacity:.7}
+.agf-soc img{display:block;width:32px;height:32px;padding-right:5px}
+.agf-fp{display:flex;flex-wrap:wrap;align-items:center;gap:16px 33px}
+.agf-fp img{display:block;width:148px;height:90px;object-fit:contain}
+@media (max-width:767px){.agf-fp{display:grid;grid-template-columns:repeat(2,148px);gap:16px 24px}}
+@media (max-width:330px){.agf-fp{grid-template-columns:repeat(2,120px)}.agf-fp img{width:120px}}
 </style>
 </helmet>
-<footer style="font-family: 'Outfit', system-ui, sans-serif; background: #131A3F; color: #FFFFFF; padding: 0 24px">
+<footer style="font-family: 'Outfit', system-ui, sans-serif; background: {{t.bg}}; color: #FFFFFF; padding: 0 24px">
 <div style="max-width: 1240px; margin: 0 auto; border-top: 1px solid {{t.accent}}; padding-top: 80px; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; gap: 40px 32px">
 <div style="flex: 4 1 320px; min-width: 0; max-width: 392px; box-sizing: border-box; border: 1px solid {{t.accent}}; padding: 35px 20px; display: flex; flex-direction: column; gap: 18px">
@@ -67,10 +77,11 @@ body{margin:0}
 <p style="margin: 0 0 20px; font-size: 16px">CONTACT US</p>
 <a href="tel:+441252532800" style="padding: 11px 0; font-size: 14px; color: #C9CFE4; text-decoration: none">+44 (0) 1252 532800</a>
 <a href="mailto:aerospaceglobalforum@farnborough.com" style="padding: 11px 0; font-size: 14px; color: #C9CFE4; text-decoration: none; overflow-wrap: anywhere">aerospaceglobalforum@farnborough.com</a>
-<div style="display: flex; gap: 10px; margin: 10px 0 18px">
-<a href="#" aria-label="LinkedIn" style="width: 44px; height: 44px; border: 1px solid {{t.accent}}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700">in</a>
-<a href="#" aria-label="X" style="width: 44px; height: 44px; border: 1px solid {{t.accent}}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700">X</a>
-<a href="#" aria-label="Instagram" style="width: 44px; height: 44px; border: 1px solid {{t.accent}}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="4" stroke="currentColor" stroke-width="1.5" fill="none"></rect><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" fill="none"></circle></svg></a>
+<div class="agf-soc">
+<a href="https://www.linkedin.com/company/aerospace-global-forum/" target="_blank" rel="noopener" aria-label="AGF on LinkedIn"><img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Linkedin-Icon.svg" alt="" width="32" height="32"></a>
+<a href="https://x.com/AeroGlobalForum" target="_blank" rel="noopener" aria-label="AGF on X (Twitter)"><img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Twitter-Icon.svg" alt="" width="32" height="32"></a>
+<a href="https://www.instagram.com/aerospaceglobalforum/" target="_blank" rel="noopener" aria-label="AGF on Instagram"><img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Instagram-Icon-1.svg" alt="" width="32" height="32"></a>
+<a href="https://www.youtube.com/channel/UCHazzVjCC5klnk51TolEg-Q" target="_blank" rel="noopener" aria-label="AGF on YouTube"><img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Youtube-Icon.svg" alt="" width="32" height="32"></a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 20px">
 <a href="#" style="padding: 6px 0; font-size: 12px; color: #C9CFE4; text-decoration: none; letter-spacing: 0.04em">COOKIES</a>
@@ -82,9 +93,9 @@ body{margin:0}
 </div>
 <div style="padding: 50px 0 20px; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 16px">FOUNDING PARTNERS</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 48px; min-height: 76px">
-<span style="font-size: 20px; font-weight: 700; letter-spacing: 0.06em">FARNBOROUGH <span style="font-weight: 400; font-size: 12px; letter-spacing: 0.2em">INTERNATIONAL</span></span>
-<span style="font-size: 26px; font-weight: 800; letter-spacing: 0.02em">ADS</span>
+<div class="agf-fp">
+<img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Mask-Group-31-1.png" alt="Farnborough International" width="292" height="72">
+<img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Mask-Group-32.png" alt="ADS" width="292" height="72">
 </div>
 </div>
 <div style="border-top: 1px solid {{t.accent}}; padding: 25px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 12px; color: #C9CFE4; letter-spacing: 0.04em">
@@ -106,13 +117,13 @@ class Component extends DCLogic {
       { label: 'CONTACT US', href: '#contact' }
     ];
     const T = {
-      parent: { accent: '#58B5B0', lockTop: 'AEROSPACE', lockBottom: 'GLOBAL FORUM', subLogos: true, events: [tech, fin],
+      parent: { bg: 'transparent', accent: '#58B5B0', lockTop: 'AEROSPACE', lockBottom: 'GLOBAL FORUM', subLogos: true, events: [tech, fin],
         quick: [{ label: 'ABOUT AGF', href: 'Main.dc.html' }, { label: 'TECHNOLOGY SUMMIT', href: 'VisitPage.dc.html' }, { label: 'FINANCE SUMMIT', href: 'FinanceVisit.dc.html' }, { label: 'GET INVOLVED', href: 'GetInvolvedPage.dc.html' }],
         visit: visit('VisitPage.dc.html') },
-      tech: { accent: '#FF869E', lockTop: 'TECHNOLOGY', lockBottom: 'SUMMIT', textLogo: true, eventNames: true, events: [tech],
+      tech: { bg: '#131A3F', accent: '#FF869E', lockTop: 'TECHNOLOGY', lockBottom: 'SUMMIT', textLogo: true, eventNames: true, events: [tech],
         quick: [{ label: 'VISIT', href: 'VisitPage.dc.html' }, { label: 'AGENDA', href: 'AgendaPage.dc.html' }, { label: 'SPEAKERS', href: 'SpeakersPage.dc.html' }, { label: 'PARTNERS', href: 'PartnersPage.dc.html' }],
         visit: visit('VisitPage.dc.html') },
-      finance: { accent: '#FF9A33', lockTop: 'FINANCE', lockBottom: 'SUMMIT', textLogo: true, eventNames: true, events: [fin],
+      finance: { bg: '#131A3F', accent: '#FF9A33', lockTop: 'FINANCE', lockBottom: 'SUMMIT', textLogo: true, eventNames: true, events: [fin],
         quick: [{ label: 'VISIT', href: 'FinanceVisit.dc.html' }, { label: 'AGENDA', href: 'FinanceAgenda.dc.html' }, { label: 'SPEAKERS', href: 'FinanceSpeakers.dc.html' }, { label: 'PARTNERS', href: 'FinancePartners.dc.html' }],
         visit: visit('FinanceVisit.dc.html') }
     };
