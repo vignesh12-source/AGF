@@ -19,7 +19,12 @@ Changes made to the staging markup, and nothing else:
   * links to the seven cloned pages point at the matching summit page;
     other staging links become absolute staging URLs;
   * the Sign up for Event Updates form is the shared SignupForm component,
-    in the state staging's Contact Form 7 script leaves it in once loaded.
+    in the state staging's Contact Form 7 script leaves it in once loaded;
+  * the Partner Benefits icons are local copies whose accent stroke is the
+    summit colour (navy line work unchanged);
+  * every page uses the homepage footer and staging's favicon;
+  * Contact Us is one common page in the parent AGF theme, shared by both
+    summits, with a Summit Venues section (SummitVenues component).
 
 Run:  python tools/clone-staging-pages.py
 """
@@ -38,7 +43,7 @@ PAGES = {
     'speakers': ('SpeakersPage', 'FinanceSpeakers', 'speakers', 'Speakers'),
     'sponsors-partners': ('PartnersPage', 'FinancePartners', 'partners', 'Partners & Sponsors'),
     'register': ('RegisterPage', 'FinanceRegister', 'register', 'Register'),
-    'contact-us': ('ContactPage', 'FinanceContact', 'contact', 'Contact Us'),
+    'contact-us': ('ContactPage', None, 'contact', 'Contact Us'),      # one common page, parent theme
 }
 LINK_KEYS = {'get-involved': 'involved', 'visit': 'visit', 'agenda': 'agenda', 'speakers': 'speakers',
              'sponsors-partners': 'partners', 'register': 'register', 'contact-us': 'contact'}
@@ -67,6 +72,8 @@ def map_link(m):
     key = path.strip('/').split('#')[0]
     if path in ('', '/'):
         return 'href="Main.dc.html"'
+    if key == 'contact-us':
+        return 'href="ContactPage.dc.html"'
     if key in LINK_KEYS:
         return 'href="{{L.' + LINK_KEYS[key] + '}}"'
     if path.startswith('/'):
@@ -101,6 +108,12 @@ def clean(html):
     # the wrapper switches to "js" and a (hidden) spinner follows the button.
     body = body.replace('class="wpcf7 no-js"', 'class="wpcf7 js"')
     body = re.sub(r'(<input class="[^"]*wpcf7-submit[^"]*"[^>]*>)', r'\1<span class="wpcf7-spinner"></span>', body)
+    # Partner Benefits icons: the summit-coloured local copies (see theme_icons).
+    # Both summit versions use fixed paths (a bound src would be fetched unbound first);
+    # the template's CSS shows the one for the page's theme.
+    body = re.sub(r'<img src="' + re.escape(ORIGIN) + r'/wp-content/uploads/2024/10/([\w-]+\.svg)" class="image-benefit"([^>]*)>',
+                  r'<img src="assets/img/benefits/tech/\1" class="image-benefit icon-tech"\2>'
+                  r'<img src="assets/img/benefits/finance/\1" class="image-benefit icon-finance"\2>', body)
     body = re.sub(r'<section(\s)\s+', r'<section\1', body)
     body = re.sub(r'>([^<]*)<', keep_whitespace, body)
     return body.strip() + '\n'
@@ -132,8 +145,8 @@ def extract_signup(body):
 
 
 LINKS_JS = """    const L = {
-      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', contact: 'ContactPage.dc.html' },
-      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', contact: 'FinanceContact.dc.html' }
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html' }
     };"""
 
 HEAD = """<!doctype html>
@@ -141,6 +154,8 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
 <title>{title}</title>
 <script src="assets/js/support.js"></script>
 </head>
@@ -150,17 +165,18 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/staging.css">
-<style>body{{margin:0}}</style>
+<style>body{{margin:0}}{extra_css}</style>
 </helmet>
 """
 
-TEMPLATE = HEAD + """<!-- Cloned from {origin}/{path}/ by tools/clone-staging-pages.py. Only the theme colours differ per summit. -->
+ICON_CSS = '.stg-tech .icon-finance,.stg-finance .icon-tech{{display:none !important}}'
+TEMPLATE = HEAD.replace('{extra_css}', ICON_CSS) + """<!-- Cloned from {origin}/{path}/ by tools/clone-staging-pages.py. {note} -->
 <div style="font-family: 'Outfit', system-ui, sans-serif; background: #000000 url({origin}/wp-content/uploads/2026/03/home-scaled.webp) 0 0 / cover repeat fixed; position: relative; min-width: 0">
-<dc-import name="Header" summit="{{{{c.key}}}}" active="{active}" hint-size="100%,200px"></dc-import>
+<dc-import name="Header" summit="{header_summit}" active="{active}" hint-size="100%,200px"></dc-import>
 <div style="position: fixed; right: 0; top: 50%; margin-top: -170px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,340px"></dc-import></div>
-<div class="stg stg-{{{{c.key}}}} {body_class}" style="background: transparent">
+<div class="stg{stg_theme} {body_class}" style="background: transparent">
 {body}</div>
-<dc-import name="Footer" summit="{{{{c.key}}}}" hint-size="100%,520px"></dc-import>
+<dc-import name="Footer" summit="parent" hint-size="100%,680px"></dc-import>
 <dc-import name="StagingScripts" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
@@ -177,7 +193,7 @@ class Component extends DCLogic {{
 </html>
 """
 
-WRAPPER = HEAD + """<div style="font-family: 'Outfit', system-ui, sans-serif; min-width: 0">
+WRAPPER = HEAD.replace('{extra_css}', '') + """<div style="font-family: 'Outfit', system-ui, sans-serif; min-width: 0">
 <dc-import name="{template}" summit="finance" hint-size="100%,{height}px"></dc-import>
 </div>
 </x-dc>
@@ -190,7 +206,7 @@ class Component extends DCLogic {{
 </html>
 """
 
-SIGNUP = HEAD + """<!-- Staging's Sign up for Event Updates form (Visit and Contact Us pages), shared by the summit pages. -->
+SIGNUP = HEAD.replace('{extra_css}', '') + """<!-- Staging's Sign up for Event Updates form (Visit and Contact Us pages), shared by the summit pages. -->
 <div class="stg-signup">
 {form}
 </div>
@@ -205,8 +221,31 @@ class Component extends DCLogic {{
 """
 
 # Rendered page heights at 1440px (canvas boards and preview sizes).
-HEIGHTS = {'get-involved': 5080, 'visit': 5660, 'agenda': 3710, 'speakers': 3490,
-           'sponsors-partners': 1750, 'register': 1860, 'contact-us': 3880}
+# Partner Benefits icons: staging's two-tone SVGs (navy #22366a line work, green #49b170
+# accent). The summit copies swap only the accent for the summit colour.
+ICON_ACCENT = '#49b170'
+SUMMIT_ACCENT = {'tech': '#FF869E', 'finance': '#FF9A33'}
+
+
+def theme_icons(body):
+    for name in sorted(set(re.findall(r'assets/img/benefits/tech/([\w-]+\.svg)', body))):
+        svg = fetch(ORIGIN + '/wp-content/uploads/2024/10/' + name)
+        assert ICON_ACCENT in svg, name
+        for key, colour in SUMMIT_ACCENT.items():
+            out = ROOT / 'assets' / 'img' / 'benefits' / key / name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(svg.replace(ICON_ACCENT, colour), encoding='utf-8', newline='\n')
+
+
+def add_venues(body):
+    """Contact Us: the Summit Venues section follows the How can we help? contact cards."""
+    i = body.index('<section class="conatct-list">')
+    end = body.index('</section>', i) + len('</section>')
+    return body[:end] + '\n<dc-import name="SummitVenues" hint-size="100%,760px"></dc-import>\n' + body[end:]
+
+
+HEIGHTS = {'get-involved': 5250, 'visit': 5830, 'agenda': 3890, 'speakers': 3670,
+           'sponsors-partners': 1920, 'register': 2040, 'contact-us': 4830}
 
 
 def main():
@@ -217,12 +256,21 @@ def main():
         body = clean(page)
         body, form = extract_signup(body)
         signup = signup or form
+        theme_icons(body)
         h = HEIGHTS[path]
+        if fin:
+            vals = dict(title='Summit ' + label + ' page', header_summit='{{c.key}}', stg_theme=' stg-{{c.key}}',
+                        note='Only the theme colours differ per summit.')
+        else:
+            body = add_venues(body)
+            vals = dict(title='AGF ' + label, header_summit='parent', stg_theme='',
+                        note='One common page for the parent site and both summits, in the parent AGF theme.')
         (ROOT / (tpl + '.dc.html')).write_text(
-            TEMPLATE.format(title='Summit ' + label + ' page', origin=ORIGIN, path=path, active=active, body_class=body_class,
-                            body=body, height=h, links=LINKS_JS), encoding='utf-8', newline='\n')
-        (ROOT / (fin + '.dc.html')).write_text(
-            WRAPPER.format(title='Finance Summit – ' + label, template=tpl, height=h), encoding='utf-8', newline='\n')
+            TEMPLATE.format(origin=ORIGIN, path=path, active=active, body_class=body_class,
+                            body=body, height=h, links=LINKS_JS, **vals), encoding='utf-8', newline='\n')
+        if fin:
+            (ROOT / (fin + '.dc.html')).write_text(
+                WRAPPER.format(title='Finance Summit – ' + label, template=tpl, height=h), encoding='utf-8', newline='\n')
         print(tpl, len(body), 'bytes', '(signup form split out)' if form else '')
     if signup:
         (ROOT / 'SignupForm.dc.html').write_text(SIGNUP.format(title='Sign up for event updates', form=signup.strip()),

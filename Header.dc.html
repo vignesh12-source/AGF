@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
 <title>Site header and dropdown menus</title>
 <script src="assets/js/support.js"></script>
 </head>
@@ -117,8 +119,8 @@ class Component extends DCLogic {
       finance: { key: 'finance', full: 'AGF Finance Summit', accent: '#FF9A33', ink: '#A85400' }
     };
     const L = {
-      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', contact: 'ContactPage.dc.html' },
-      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', contact: 'FinanceContact.dc.html' }
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html' }
     };
     // Same sub-menu labels as the staging Technology Summit dropdown.
     const NAMES = [['involved', 'Get Involved'], ['visit', 'VISIT'], ['agenda', 'AGENDA'], ['speakers', 'SPEAKERS'], ['partners', 'Partners & Sponsors'], ['register', 'Register']];
@@ -154,10 +156,12 @@ class Component extends DCLogic {
     });
     const onHome = summit === 'parent' && active === 'home';
     const inSummit = summit === 'tech' || summit === 'finance';
+    // Current-page style; the common Contact Us page is in the parent theme (dark teal text, AA on white).
     const topStyle = (id) => {
-      const cur = inSummit && active === id;
+      const cur = active === id && (inSummit || id === 'contact');
+      const ink = inSummit ? T[summit].ink : '#1F7A75', line = inSummit ? T[summit].accent : TEAL;
       return cur
-        ? `${base}; color: ${T[summit].ink}; text-decoration: underline; text-decoration-color: ${T[summit].accent}; text-underline-offset: 6px; text-decoration-thickness: 1.5px`
+        ? `${base}; color: ${ink}; text-decoration: underline; text-decoration-color: ${line}; text-underline-offset: 6px; text-decoration-thickness: 1.5px`
         : `${base}; color: ${NAVY}`;
     };
     const bar = BAR[this.state.slide % BAR.length];
@@ -172,10 +176,11 @@ class Component extends DCLogic {
       aboutCurrent: onHome ? 'page' : undefined,
       aboutStyle: `${base}; color: ${onHome ? TEAL : NAVY}; text-decoration: ${onHome ? 'underline' : 'none'}; text-underline-offset: 6px; text-decoration-thickness: 1.5px`,
       linkStyle: `${base}; color: ${NAVY}`,
-      // On a summit page, the top-level Contact and Register go to that summit's pages.
-      contactHref: inSummit ? L[summit].contact : '#contact',
+      // Contact Us is one common page for the parent site and both summits;
+      // on a summit page, Register goes to that summit's Register page.
+      contactHref: 'ContactPage.dc.html',
       registerHref: inSummit ? L[summit].register : '#register',
-      contactCurrent: inSummit && active === 'contact' ? 'page' : undefined,
+      contactCurrent: active === 'contact' ? 'page' : undefined,
       registerCurrent: inSummit && active === 'register' ? 'page' : undefined,
       contactStyle: topStyle('contact'),
       registerStyle: topStyle('register'),

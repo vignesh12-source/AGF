@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
 <title>Summit Get Involved page</title>
 <script src="assets/js/support.js"></script>
 </head>
@@ -12,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/staging.css">
-<style>body{margin:0}</style>
+<style>body{margin:0}.stg-tech .icon-finance,.stg-finance .icon-tech{display:none !important}</style>
 </helmet>
 <!-- Cloned from https://aerospaceglob.wpenginepowered.com/get-involved/ by tools/clone-staging-pages.py. Only the theme colours differ per summit. -->
 <div style="font-family: 'Outfit', system-ui, sans-serif; background: #000000 url(https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/home-scaled.webp) 0 0 / cover repeat fixed; position: relative; min-width: 0">
@@ -140,7 +142,7 @@
                                     <div class="col-xl-4 col-lg-6 col-md-6">
                         <div class="benefits-card d-flex">
                             <div class="img-wrap">
-                                                                    <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/senior-thought-leadership.svg" class="image-benefit" alt="Thought-leadership">
+                                                                    <img src="assets/img/benefits/tech/senior-thought-leadership.svg" class="image-benefit icon-tech" alt="Thought-leadership"><img src="assets/img/benefits/finance/senior-thought-leadership.svg" class="image-benefit icon-finance" alt="Thought-leadership">
                                                             </div>
                             <div class="content-wrap">
                                                                     <p class="grid-content space-blue">
@@ -151,7 +153,7 @@
                                     <div class="col-xl-4 col-lg-6 col-md-6">
                         <div class="benefits-card d-flex">
                             <div class="img-wrap">
-                                                                    <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/account-management.svg" class="image-benefit" alt="Dedicated account management">
+                                                                    <img src="assets/img/benefits/tech/account-management.svg" class="image-benefit icon-tech" alt="Dedicated account management"><img src="assets/img/benefits/finance/account-management.svg" class="image-benefit icon-finance" alt="Dedicated account management">
                                                             </div>
                             <div class="content-wrap">
                                                                     <p class="grid-content space-blue">
@@ -162,7 +164,7 @@
                                     <div class="col-xl-4 col-lg-6 col-md-6">
                         <div class="benefits-card d-flex">
                             <div class="img-wrap">
-                                                                    <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/networking.svg" class="image-benefit" alt="Networking">
+                                                                    <img src="assets/img/benefits/tech/networking.svg" class="image-benefit icon-tech" alt="Networking"><img src="assets/img/benefits/finance/networking.svg" class="image-benefit icon-finance" alt="Networking">
                                                             </div>
                             <div class="content-wrap">
                                                                     <p class="grid-content space-blue">
@@ -173,7 +175,7 @@
                                     <div class="col-xl-4 col-lg-6 col-md-6">
                         <div class="benefits-card d-flex">
                             <div class="img-wrap">
-                                                                    <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/enhanced-visibility.svg" class="image-benefit" alt="Brand visibility">
+                                                                    <img src="assets/img/benefits/tech/enhanced-visibility.svg" class="image-benefit icon-tech" alt="Brand visibility"><img src="assets/img/benefits/finance/enhanced-visibility.svg" class="image-benefit icon-finance" alt="Brand visibility">
                                                             </div>
                             <div class="content-wrap">
                                                                     <p class="grid-content space-blue">
@@ -184,7 +186,7 @@
                                     <div class="col-xl-4 col-lg-6 col-md-6">
                         <div class="benefits-card d-flex">
                             <div class="img-wrap">
-                                                                    <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/delegations.svg" class="image-benefit" alt="Delegations">
+                                                                    <img src="assets/img/benefits/tech/delegations.svg" class="image-benefit icon-tech" alt="Delegations"><img src="assets/img/benefits/finance/delegations.svg" class="image-benefit icon-finance" alt="Delegations">
                                                             </div>
                             <div class="content-wrap">
                                                                     <p class="grid-content space-blue">
@@ -447,17 +449,17 @@ been really valuable to them". <br><br>
     </div>
     </section>
 </div>
-<dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+<dc-import name="Footer" summit="parent" hint-size="100%,680px"></dc-import>
 <dc-import name="StagingScripts" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":5080}}'>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":5250}}'>
 class Component extends DCLogic {
   renderVals() {
     const summit = this.props.summit === 'finance' ? 'finance' : 'tech';
     const L = {
-      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', contact: 'ContactPage.dc.html' },
-      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', contact: 'FinanceContact.dc.html' }
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html' }
     };
     return { c: { key: summit }, L: L[summit] };
   }

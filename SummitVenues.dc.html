@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<title>Summit venues</title>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="assets/css/staging.css">
+<style>
+/* Summit Venues (Contact Us). Built on the "How can we help?" contact cards
+   (.conatct-list .contact-wrap), so type, grid, spacing and card style match;
+   the map takes the place of the card photo. */
+.stg .summit-venues .venue-card{display:flex;flex-direction:column;height:calc(100% - 20px);border-top:4px solid var(--venue-accent)}
+.stg .summit-venues .venue-map{line-height:0;background:#E9ECF2}
+.stg .summit-venues .venue-map iframe{display:block;width:100%;height:250px;border:0}
+.stg .summit-venues .contact-content{flex:1 1 auto}
+.stg .summit-venues .venue-name{display:flex;align-items:center;gap:10px}
+.stg .summit-venues .venue-name svg{flex:none}
+.stg .summit-venues .contact-content p.venue-date{margin-bottom:10px;min-height:0;font-weight:700}
+.stg .summit-venues .contact-content address{margin:0 0 18px;padding-left:30px;font-style:normal;font-size:14px;line-height:1.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z' fill='%2357B6B2'/%3E%3C/svg%3E") no-repeat left 2px/17px}
+.stg .summit-venues .contact-content a.venue-dir{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24'%3E%3Cpath d='M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4ZM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5Z' fill='%2357B6B2'/%3E%3C/svg%3E")}
+.stg .summit-venues .contact-content a.venue-maplink{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24'%3E%3Cpath d='M15 5.1 9 3 3 5v16l6-2.1 6 2.1 6-2V3l-6 2.1ZM15 19l-6-2.1V5l6 2.1V19Z' fill='%2357B6B2'/%3E%3C/svg%3E");margin-bottom:0}
+.stg .summit-venues .contact-content a:focus-visible{outline:2px solid #0C2F6F;outline-offset:3px}
+@media (max-width:767px){.stg .summit-venues .venue-map iframe{height:220px}}
+</style>
+</helmet>
+<section class="conatct-list summit-venues" aria-labelledby="summit-venues-title">
+<div class="container-fluid big-container">
+<div class="row">
+<div class="col-lg-11 col-md-11 mx-auto top-line section-pad">
+<h2 id="summit-venues-title" class="f-sec-title f-sec-title-white white text-center">SUMMIT VENUES</h2>
+<div class="row">
+<sc-for list="{{venues}}" as="v" hint-placeholder-count="2">
+<div class="col-lg-6 col-md-6">
+<article class="contact-wrap venue-card" style="--venue-accent: {{v.accent}}" aria-labelledby="{{v.id}}">
+<div class="img-wrap venue-map">
+<iframe title="Map: {{v.name}} venue, {{v.place}}" src="{{v.embed}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<div class="contact-content bg-white">
+<p class="blue title dark-blue venue-name" id="{{v.id}}"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="{{v.mark}}" fill="{{v.accent}}"></path></svg>{{v.name}}</p>
+<p class="descripe space-blue venue-date">{{v.date}}</p>
+<address class="space-blue">{{v.address}}</address>
+<a href="{{v.directions}}" class="link blue venue-dir" target="_blank" rel="noopener" aria-label="Get directions to the {{v.name}} venue (opens in a new tab)"><span>GET DIRECTIONS</span></a>
+<a href="{{v.map}}" class="link blue venue-maplink" target="_blank" rel="noopener" aria-label="View the {{v.name}} venue on Google Maps (opens in a new tab)"><span>VIEW ON GOOGLE MAPS</span></a>
+</div>
+</article>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Venue details as the footer gives them; the Finance Summit's London venue is still to be confirmed.
+    const venue = (v) => {
+      const q = encodeURIComponent(v.query);
+      return Object.assign(v, {
+        embed: `https://www.google.com/maps?q=${q}&output=embed`,
+        map: `https://www.google.com/maps/search/?api=1&query=${q}`,
+        directions: `https://www.google.com/maps/dir/?api=1&destination=${q}`
+      });
+    };
+    return {
+      venues: [
+        venue({ id: 'venue-tech', name: 'AGF TECHNOLOGY SUMMIT', date: '24 May 2027 (TBC)', address: 'Green Park, Reading, UK', place: 'Reading', query: 'Green Park, Reading, UK', accent: '#FF869E', mark: 'M7 1a6 6 0 1 0 0.01 0Z' }),
+        venue({ id: 'venue-finance', name: 'AGF FINANCE SUMMIT', date: '10 May 2027 (TBC)', address: 'Partner venue, London, UK (TBC)', place: 'London', query: 'London, UK', accent: '#FF9A33', mark: 'M1 13L7 1.5L13 13Z' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
