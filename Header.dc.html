@@ -57,8 +57,8 @@ body{margin:0}
 </sc-if>
 </li>
 </sc-for>
-<li style="padding: 40px 0; position: relative" onMouseEnter="{{closeMenu}}"><a class="agf-nav-a" href="#contact" style="{{linkStyle}}">Contact</a></li>
-<li style="padding: 40px 0; position: relative" onMouseEnter="{{closeMenu}}"><a class="agf-nav-a" href="#register" style="{{linkStyle}}">Register</a></li>
+<li style="padding: 40px 0; position: relative" onMouseEnter="{{closeMenu}}"><a class="agf-nav-a" href="{{contactHref}}" aria-current="{{contactCurrent}}" style="{{contactStyle}}">Contact</a></li>
+<li style="padding: 40px 0; position: relative" onMouseEnter="{{closeMenu}}"><a class="agf-nav-a" href="{{registerHref}}" aria-current="{{registerCurrent}}" style="{{registerStyle}}">Register</a></li>
 </ul>
 </nav>
 </sc-if>
@@ -85,13 +85,13 @@ body{margin:0}
 </sc-if>
 </div>
 </sc-for>
-<a href="#contact" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #FFFFFF; text-decoration: none">Contact</a>
-<a href="#register" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #FFFFFF; text-decoration: none">Register</a>
+<a href="{{contactHref}}" aria-current="{{contactCurrent}}" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #FFFFFF; text-decoration: none">Contact</a>
+<a href="{{registerHref}}" aria-current="{{registerCurrent}}" style="display: block; padding: 12px 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #FFFFFF; text-decoration: none">Register</a>
 </div>
 </sc-if>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["parent","tech","finance"],"default":"parent"},"active":{"editor":"enum","options":["home","involved","visit","agenda","speakers","partners","register"],"default":"home"},"open":{"editor":"enum","options":["none","tech","finance"],"default":"none"},"$preview":{"width":1440,"height":200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["parent","tech","finance"],"default":"parent"},"active":{"editor":"enum","options":["home","involved","visit","agenda","speakers","partners","register","contact"],"default":"home"},"open":{"editor":"enum","options":["none","tech","finance"],"default":"none"},"$preview":{"width":1440,"height":200}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -117,8 +117,8 @@ class Component extends DCLogic {
       finance: { key: 'finance', full: 'AGF Finance Summit', accent: '#FF9A33', ink: '#A85400' }
     };
     const L = {
-      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: '#register' },
-      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: '#register' }
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', contact: 'ContactPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', contact: 'FinanceContact.dc.html' }
     };
     // Same sub-menu labels as the staging Technology Summit dropdown.
     const NAMES = [['involved', 'Get Involved'], ['visit', 'VISIT'], ['agenda', 'AGENDA'], ['speakers', 'SPEAKERS'], ['partners', 'Partners & Sponsors'], ['register', 'Register']];
@@ -153,6 +153,13 @@ class Component extends DCLogic {
       };
     });
     const onHome = summit === 'parent' && active === 'home';
+    const inSummit = summit === 'tech' || summit === 'finance';
+    const topStyle = (id) => {
+      const cur = inSummit && active === id;
+      return cur
+        ? `${base}; color: ${T[summit].ink}; text-decoration: underline; text-decoration-color: ${T[summit].accent}; text-underline-offset: 6px; text-decoration-thickness: 1.5px`
+        : `${base}; color: ${NAVY}`;
+    };
     const bar = BAR[this.state.slide % BAR.length];
     return {
       bar, summits,
@@ -165,6 +172,13 @@ class Component extends DCLogic {
       aboutCurrent: onHome ? 'page' : undefined,
       aboutStyle: `${base}; color: ${onHome ? TEAL : NAVY}; text-decoration: ${onHome ? 'underline' : 'none'}; text-underline-offset: 6px; text-decoration-thickness: 1.5px`,
       linkStyle: `${base}; color: ${NAVY}`,
+      // On a summit page, the top-level Contact and Register go to that summit's pages.
+      contactHref: inSummit ? L[summit].contact : '#contact',
+      registerHref: inSummit ? L[summit].register : '#register',
+      contactCurrent: inSummit && active === 'contact' ? 'page' : undefined,
+      registerCurrent: inSummit && active === 'register' ? 'page' : undefined,
+      contactStyle: topStyle('contact'),
+      registerStyle: topStyle('register'),
       mobOpen: this.state.mobOpen, mobMenu: mob && this.state.mobOpen,
       toggleMob: () => this.setState({ mobOpen: !this.state.mobOpen }),
       mobSections: ['tech', 'finance'].map((k) => ({

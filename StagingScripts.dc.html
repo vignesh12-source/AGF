@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staging page scripts</title>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<span hidden></span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":10,"height":10}}'>
+// Runs the staging site's own scripts (jQuery, Bootstrap, Slick, expanding grid,
+// Lottie and staging's main.js, copied by tools/sync-staging.py) on the cloned page
+// content, so sliders, accordions, tabs, pop-ups, filters and selects behave
+// exactly as on staging. Loaded once per page, after the content is rendered.
+class Component extends DCLogic {
+  componentDidMount() {
+    if (window.__agfStagingScripts) return;
+    window.__agfStagingScripts = true;
+    // The cloned forms have no WordPress back end here: keep them on the page.
+    document.addEventListener('submit', (e) => {
+      if (e.target.closest && e.target.closest('.stg')) e.preventDefault();
+    }, true);
+    const files = ['jquery.min.js', 'jquery-migrate.min.js', 'bootstrap.min.js', 'slick.min.js', 'grid.js', 'simplePagination.js', 'lottie_svg.min.js', 'main.js'];
+    const load = (i) => {
+      if (i >= files.length) return;
+      const s = document.createElement('script');
+      s.src = 'assets/vendor/staging/' + files[i];
+      s.onload = () => load(i + 1);
+      document.body.appendChild(s);
+    };
+    // Let the page finish its first paint so the scripts see the final layout.
+    requestAnimationFrame(() => setTimeout(() => load(0), 0));
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

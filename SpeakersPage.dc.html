@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Summit speakers page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit Speakers page</title>
 <script src="assets/js/support.js"></script>
 </head>
 <body>
@@ -10,89 +11,1223 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/staging.css">
 <style>body{margin:0}</style>
 </helmet>
-<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<!-- Cloned from https://aerospaceglob.wpenginepowered.com/speakers/ by tools/clone-staging-pages.py. Only the theme colours differ per summit. -->
+<div style="font-family: 'Outfit', system-ui, sans-serif; background: #000000 url(https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/home-scaled.webp) 0 0 / cover repeat fixed; position: relative; min-width: 0">
 <dc-import name="Header" summit="{{c.key}}" active="speakers" hint-size="100%,200px"></dc-import>
-<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
-<dc-import name="Banner" summit="{{c.key}}" crumb="Speakers" title="Speakers" text="{{c.bannerText}}" seed="{{c.seed}}" hint-size="100%,420px"></dc-import>
+<div style="position: fixed; right: 0; top: 50%; margin-top: -170px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,340px"></dc-import></div>
+<div class="stg stg-{{c.key}} wp-singular page-template page-template-template-speaker-summary page-template-template-speaker-summary-php page page-id-1483 wp-theme-SSWS_vj" style="background: transparent">
+<section class="common-banner" style="background-image:url('https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Untitled-design-1.png')">
+    <div class="over-lay section-pad">
+    <div class="container-fluid h-100 big-container">
+        <div class="row h-100">
+            <div class="col-lg-11 col-md-11 mx-auto align-self-center">
+                <div class="banner-content-wrap text-center">
+                                            <h1 class="white f-main-title">2024 SPEAKERS, NEW LIST COMING SOON!</h1>
+                                                                <p class="white sub-para-title">Explore the speaker line-up for Aerospace Global Forum <br> that took place at Farnborough International Airshow 2024</p> 
+                    					<div class="cta-wrap text-center">
+											</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+ </section>
 
-<section style="padding: 72px 24px 88px">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<h2 style="margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 700; text-transform: uppercase">Previous AGF speakers</h2>
-<div role="group" aria-label="Filter speakers" style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{chips}}" as="ch" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{ch.on}}" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}}</button>
-</sc-for>
-</div>
-</div>
-<p style="margin: 0; font-size: 15px; color: #4A5578">The 2027 speaker line-up is coming soon. Speakers below appeared at previous Aerospace Global Forum events.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px">
-<sc-for list="{{people}}" as="p" hint-placeholder-count="8">
-<a href="#" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 32px 20px 28px; background: #F3F5FA; text-decoration: none; color: #22336B; border-bottom: 4px solid {{c.accent}}">
-<span style="position: relative; width: 148px; height: 148px">
-<span style="position: absolute; inset: 0; border-radius: 50%; background: #22336B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 600; border: 5px solid {{c.accent}}; box-sizing: border-box">{{p.ini}}</span>
-<svg width="34" height="34" viewBox="0 0 14 14" aria-hidden="true" style="position: absolute; right: 2px; bottom: 2px"><path d="{{c.mark}}" fill="{{c.accent2}}" stroke="#22336B" stroke-width="1"></path></svg>
-</span>
-<span style="margin-top: 10px; font-size: 19px; font-weight: 600">{{p.name}}</span>
-<span style="font-size: 14px; line-height: 1.45; color: #4A5578">{{p.role}}</span>
-<span style="font-size: 14px; font-weight: 700">{{p.org}}</span>
-</a>
-</sc-for>
-</div>
-</div>
-</section>
 
+
+
+ <section class="speaker-sec meet-team speaker-summary">
+ <div class="container-fluid big-container">
+        <div class="row">
+            <div class="col-lg-11 mx-auto spea-wrap">   
+        <div class="row justify-content-center">
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/air-cmdre-wendy-rothery/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Air Cmdre. Wendy Rothery">
+                            </div>
+                                                <p class="name white">
+                            Air Cmdre. Wendy Rothery                        </p>
+                        <p class="desig white sub-text">
+                            Head of UK Defence Diversity and Inclusion                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">RAF</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/air-marshall-paul-lloyd/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Air Marshall Paul Lloyd">
+                            </div>
+                                                <p class="name white">
+                            Air Marshall Paul Lloyd                        </p>
+                        <p class="desig white sub-text">
+                            Deputy Chief of the Air Staff                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text"></span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/brad-surak/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/brad-surak.png" class="speaker-img" alt="Brad Surak">
+                            </div>
+                                                <p class="name white">
+                            Brad Surak                        </p>
+                        <p class="desig white sub-text">
+                            Vice President                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Boeing Digital</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/brian-moran/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/brian-moran-2024.png" class="speaker-img" alt="Brian Moran">
+                            </div>
+                                                <p class="name white">
+                            Brian Moran                        </p>
+                        <p class="desig white sub-text">
+                            Chief Sustainability Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Boeing</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/brooke-weddle/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/brooke-weddle.png" class="speaker-img" alt="Brooke Weddle">
+                            </div>
+                                                <p class="name white">
+                            Brooke Weddle                        </p>
+                        <p class="desig white sub-text">
+                            Senior Partner                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">McKinsey &amp; Company</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/campbell-wilson/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/campbell-wilson.png" class="speaker-img" alt="Campbell Wilson">
+                            </div>
+                                                <p class="name white">
+                            Campbell Wilson                        </p>
+                        <p class="desig white sub-text">
+                            Chief Executive Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Air India</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/chris-lorence/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/chris-lorence.png" class="speaker-img" alt="Chris Lorence">
+                            </div>
+                                                <p class="name white">
+                            Chris Lorence                        </p>
+                        <p class="desig white sub-text">
+                            Chief Engineer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">GE Aviation</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/col-jon-strizzi/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Col. Jon Strizzi">
+                            </div>
+                                                <p class="name white">
+                            Col. Jon Strizzi                        </p>
+                        <p class="desig white sub-text">
+                            Director of Space Enterprise Support Space Systems Integration Office (SSIO) Space Systems Command (SSC)                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">USSF</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/dak-hardwick/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/dak-hardwick.png" class="speaker-img" alt="Dak Hardwick">
+                            </div>
+                                                <p class="name white">
+                            Dak Hardwick                        </p>
+                        <p class="desig white sub-text">
+                            VP International Affairs                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">AIA</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/daniel-riefer/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/daniel-riefer.png" class="speaker-img" alt="Daniel Riefer">
+                            </div>
+                                                <p class="name white">
+                            Daniel Riefer                        </p>
+                        <p class="desig white sub-text">
+                            Partner                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">McKinsey &amp; Company</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/david-lockwood/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/david-lockwood.png" class="speaker-img" alt="David Lockwood">
+                            </div>
+                                                <p class="name white">
+                            David Lockwood                        </p>
+                        <p class="desig white sub-text">
+                            President, ADS                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">CEO, Babcock International Group</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/deanna-ryles/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Deanna Ryles">
+                            </div>
+                                                <p class="name white">
+                            Deanna Ryles                        </p>
+                        <p class="desig white sub-text">
+                            Director, International Affairs, Space Systems Command                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">United States Space Force</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/dr-deborah-allen/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/dallen-1024x593.jpg" class="speaker-img" alt="Dr Deborah Allen">
+                            </div>
+                                                <p class="name white">
+                            Dr Deborah Allen                        </p>
+                        <p class="desig white sub-text">
+                            Group Director, Climate, Environment &amp; Infrastructure                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">BAE Systems</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/dr-graham-webb/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/graham-webb.png" class="speaker-img" alt="Dr Graham Webb, Ph.D.">
+                            </div>
+                                                <p class="name white">
+                            Dr Graham Webb, Ph.D.                        </p>
+                        <p class="desig white sub-text">
+                            Chief Sustainability Officer &amp; Vice President, Advanced Commercial Engine Programs                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Pratt &amp; Whitney</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/dr-victoria-coleman/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/dr-victoria-coleman.png" class="speaker-img" alt="Dr Victoria Coleman">
+                            </div>
+                                                <p class="name white">
+                            Dr Victoria Coleman                        </p>
+                        <p class="desig white sub-text">
+                            CEO, Acubed and Airbus’ Head of R&amp;T in North America                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Former Chief Scientist USAF</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/dr-joerg-schuler/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/dr-joerg-schuler.png" class="speaker-img" alt="Dr. Jörg Schuler">
+                            </div>
+                                                <p class="name white">
+                            Dr. Jörg Schuler                        </p>
+                        <p class="desig white sub-text">
+                            Vice President for Equipment and Materials, BDLI                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">CEO, Diehl Aviation</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/dr-sebastian-resch/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Dr. Sebastian Resch">
+                            </div>
+                                                <p class="name white">
+                            Dr. Sebastian Resch                        </p>
+                        <p class="desig white sub-text">
+                            Director - Commercial Aviation                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Rolls-Royce</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/dr-todd-citron-phd/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/todd-citron.png" class="speaker-img" alt="Dr. Todd Citron, Ph.D.">
+                            </div>
+                                                <p class="name white">
+                            Dr. Todd Citron, Ph.D.                        </p>
+                        <p class="desig white sub-text">
+                            Chief Technology Officer, Vice President and General Manager                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Boeing</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/dr-william-willms/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/dr-william-willms.png" class="speaker-img" alt="Dr. William Willms">
+                            </div>
+                                                <p class="name white">
+                            Dr. William Willms                        </p>
+                        <p class="desig white sub-text">
+                            Chief Financial Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Lufthansa Technik</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/emma-loxton/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/eloxton-1024x593.jpg" class="speaker-img" alt="Emma Loxton">
+                            </div>
+                                                <p class="name white">
+                            Emma Loxton                        </p>
+                        <p class="desig white sub-text">
+                            Partner                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">McKinsey &amp; Company</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/eric-dalbies/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/eric-dalbies.png" class="speaker-img" alt="Eric Dalbiès">
+                            </div>
+                                                <p class="name white">
+                            Eric Dalbiès                        </p>
+                        <p class="desig white sub-text">
+                            EVP, Strategy and Chief Technology Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Safran</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/general-de-brigada-aerea-luis-saez-collantes/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="General de Brigada Aérea Luis SAEZ Collantes">
+                            </div>
+                                                <p class="name white">
+                            General de Brigada Aérea Luis SAEZ Collantes                        </p>
+                        <p class="desig white sub-text">
+                            Space Director                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Chilean Space Command</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/grant-j-mcdonald/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/grant-1024x593.jpg" class="speaker-img" alt="Grant J. McDonald">
+                            </div>
+                                                <p class="name white">
+                            Grant J. McDonald                        </p>
+                        <p class="desig white sub-text">
+                            Global Sector Leader, Aerospace &amp; Defence                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">KPMG</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/guillaume-faury/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/airbus-ceo.jpg" class="speaker-img" alt="Guillaume Faury">
+                            </div>
+                                                <p class="name white">
+                            Guillaume Faury                        </p>
+                        <p class="desig white sub-text">
+                            President, GIFAS                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">CEO, Airbus</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/gueliz-oztuerk/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/gueliz-oeztuerk.png" class="speaker-img" alt="Güliz Öztürk">
+                            </div>
+                                                <p class="name white">
+                            Güliz Öztürk                        </p>
+                        <p class="desig white sub-text">
+                            Chief Executive Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Pegasus Airlines</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/helene-v-gagnon/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/helene-gagnon.png" class="speaker-img" alt="Hélène V. Gagnon">
+                            </div>
+                                                <p class="name white">
+                            Hélène V. Gagnon                        </p>
+                        <p class="desig white sub-text">
+                            Chief Sustainability Officer and Senior Vice President, Stakeholder Engagement                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">CAE Inc.</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/iain-martin/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Iain Martin">
+                            </div>
+                                                <p class="name white">
+                            Iain Martin                        </p>
+                        <p class="desig white sub-text">
+                            Columnist for The Times                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Founder of The London Defence Conference</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/jan-toschka/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/jan-toschka.png" class="speaker-img" alt="Jan Toschka">
+                            </div>
+                                                <p class="name white">
+                            Jan Toschka                        </p>
+                        <p class="desig white sub-text">
+                            Chief Executive Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Zaffra</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/jane-hoskisson/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/jane-hoskisson.png" class="speaker-img" alt="Jane Hoskisson">
+                            </div>
+                                                <p class="name white">
+                            Jane Hoskisson                        </p>
+                        <p class="desig white sub-text">
+                            Director Learning Development and Director Talent, Learning, Engagement &amp; Diversity                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">IATA</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/jane-thompson/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/jane-thompson.png" class="speaker-img" alt="Jane Thompson">
+                            </div>
+                                                <p class="name white">
+                            Jane Thompson                        </p>
+                        <p class="desig white sub-text">
+                            Director - Aviation, Travel and Tourism, ICF                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Deputy Chair, British Aviation Group</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/jenny-shaw/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Jenny Shaw">
+                            </div>
+                                                <p class="name white">
+                            Jenny Shaw                        </p>
+                        <p class="desig white sub-text">
+                            CEO                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">SMI</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/jo-osburn-hughes/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Jo Osburn-Hughes">
+                            </div>
+                                                <p class="name white">
+                            Jo Osburn-Hughes                        </p>
+                        <p class="desig white sub-text">
+                            HR Director at DE&amp;S                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Co-Chair of People &amp; Skills Group of DSF</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/john-howie-mbe/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="John Howie MBE">
+                            </div>
+                                                <p class="name white">
+                            John Howie MBE                        </p>
+                        <p class="desig white sub-text">
+                            Chief Corporate Affairs Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Babcock International Group</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/john-steinmeyer/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="John Steinmeyer">
+                            </div>
+                                                <p class="name white">
+                            John Steinmeyer                        </p>
+                        <p class="desig white sub-text">
+                            Executive Director, Assured Access to Space, Space Systems Command                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">USSF</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/juan-m-de-bedout/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/juan-de-bedout.png" class="speaker-img" alt="Juan M. de Bedout">
+                            </div>
+                                                <p class="name white">
+                            Juan M. de Bedout                        </p>
+                        <p class="desig white sub-text">
+                            Chief Technology Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">RTX</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/julie-holt-jones/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Julie Holt-Jones">
+                            </div>
+                                                <p class="name white">
+                            Julie Holt-Jones                        </p>
+                        <p class="desig white sub-text">
+                            Partner                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Space4Sight</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/julie-kitcher/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/julie-kitcher.png" class="speaker-img" alt="Julie Kitcher">
+                            </div>
+                                                <p class="name white">
+                            Julie Kitcher                        </p>
+                        <p class="desig white sub-text">
+                            Chief Sustainability Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Airbus</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/kata-escott/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Kata Escott">
+                            </div>
+                                                <p class="name white">
+                            Kata Escott                        </p>
+                        <p class="desig white sub-text">
+                            UK Managing Director and Head of Country                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Airbus Defence &amp; Space</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/kate-louis/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Kate Louis">
+                            </div>
+                                                <p class="name white">
+                            Kate Louis                        </p>
+                        <p class="desig white sub-text">
+                            Director Defence                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">AI Group</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/kevin-craven/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/kevin.jpg" class="speaker-img" alt="Kevin Craven">
+                            </div>
+                                                <p class="name white">
+                            Kevin Craven                        </p>
+                        <p class="desig white sub-text">
+                            CEO                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text"> Kevin Craven CEO ADS Group</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/kylie-wright/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/kylie-wright.png" class="speaker-img" alt="Kylie Wright">
+                            </div>
+                                                <p class="name white">
+                            Kylie Wright                        </p>
+                        <p class="desig white sub-text">
+                            Acting First Assistant Secretary Defence Industry Policy                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Australian Government</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/lauren-riley/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/lauren-riley.png" class="speaker-img" alt="Lauren Riley">
+                            </div>
+                                                <p class="name white">
+                            Lauren Riley                        </p>
+                        <p class="desig white sub-text">
+                            Chief Sustainability Officer and Managing Director, Global Environmental Affairs                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">United Airlines</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/louise-atkinson/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/louise-atkinson.png" class="speaker-img" alt="Louise Atkinson">
+                            </div>
+                                                <p class="name white">
+                            Louise Atkinson                        </p>
+                        <p class="desig white sub-text">
+                            Chief People Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Babcock International Group</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/luis-gallego/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/luis-gallego.png" class="speaker-img" alt="Luis Gallego">
+                            </div>
+                                                <p class="name white">
+                            Luis Gallego                        </p>
+                        <p class="desig white sub-text">
+                            Chief Executive Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">International Airlines Group (IAG)</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/maria-deacon/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/maria-deacon.png" class="speaker-img" alt="Maria Deacon">
+                            </div>
+                                                <p class="name white">
+                            Maria Deacon                        </p>
+                        <p class="desig white sub-text">
+                            Senior Vice President, Technical Operations                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">United Airlines</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/mark-pilling/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/mark-pilling.png" class="speaker-img" alt="Mark Pilling">
+                            </div>
+                                                <p class="name white">
+                            Mark Pilling                        </p>
+                        <p class="desig white sub-text">
+                            Industry Journalist                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text"></span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/matthew-steinhelfer/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/matthew-steinhelfer.png" class="speaker-img" alt="Matthew Steinhelfer">
+                            </div>
+                                                <p class="name white">
+                            Matthew Steinhelfer                        </p>
+                        <p class="desig white sub-text">
+                            AUKUS Senior Advisor, Department for State                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">US Government</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/michael-schoellhorn/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/michael-schollhorn.png" class="speaker-img" alt="Michael Schöllhorn">
+                            </div>
+                                                <p class="name white">
+                            Michael Schöllhorn                        </p>
+                        <p class="desig white sub-text">
+                            President, BDLI                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">CEO, Airbus Defence and Space</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/paula-hartley/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/paula-hartley.png" class="speaker-img" alt="Paula Hartley">
+                            </div>
+                                                <p class="name white">
+                            Paula Hartley                        </p>
+                        <p class="desig white sub-text">
+                            Vice President and General Manager                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Lockheed Martin</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/phill-godfrey/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/phill-godfrey.png" class="speaker-img" alt="Phill Godfrey">
+                            </div>
+                                                <p class="name white">
+                            Phill Godfrey                        </p>
+                        <p class="desig white sub-text">
+                            Chief Sustainability Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Collins Aerospace</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/sabine-klauke/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/sabine-klauke.png" class="speaker-img" alt="Sabine Klauke">
+                            </div>
+                                                <p class="name white">
+                            Sabine Klauke                        </p>
+                        <p class="desig white sub-text">
+                            Chief Technical Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Airbus</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/samira-braund/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/samira-braund.png" class="speaker-img" alt="Samira Braund">
+                            </div>
+                                                <p class="name white">
+                            Samira Braund                        </p>
+                        <p class="desig white sub-text">
+                            Director Defence                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">ADS</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/sarah-armstrong/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/sarah-armstrong.png" class="speaker-img" alt="Sarah Armstrong">
+                            </div>
+                                                <p class="name white">
+                            Sarah Armstrong                        </p>
+                        <p class="desig white sub-text">
+                            Chief People Officer                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Rolls-Royce</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/sharon-parker-lines/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Sharon Parker-Lines">
+                            </div>
+                                                <p class="name white">
+                            Sharon Parker-Lines                        </p>
+                        <p class="desig white sub-text">
+                            Deputy Managing Director &amp; Senior Vice President Business Operations, Government &amp; Regulatory Affairs                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Astroscale Ltd</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/shimon-fhima/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/shimon-fhima.png" class="speaker-img" alt="Shimon Fhima">
+                            </div>
+                                                <p class="name white">
+                            Shimon Fhima                        </p>
+                        <p class="desig white sub-text">
+                            Director Strategic Programmes                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">UK Ministry of Defence</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/simon-burr/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/simon-burr.png" class="speaker-img" alt="Simon Burr">
+                            </div>
+                                                <p class="name white">
+                            Simon Burr                        </p>
+                        <p class="desig white sub-text">
+                            Group Director of Engineering, Technology &amp; Safety                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Rolls-Royce</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/sir-stephen-hillier/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/sir-stephen-hillier.png" class="speaker-img" alt="Sir Stephen Hillier">
+                            </div>
+                                                <p class="name white">
+                            Sir Stephen Hillier                        </p>
+                        <p class="desig white sub-text">
+                            Chairman, Civil Aviation Authority                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Patron, Women in Aviation and Aerospace Charter</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/steven-barrett/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Steven Barrett">
+                            </div>
+                                                <p class="name white">
+                            Steven Barrett                        </p>
+                        <p class="desig white sub-text">
+                            Regius Professor of Engineering                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Cambridge University</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/tony-bell/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/tony-bell.png" class="speaker-img" alt="Tony Bell">
+                            </div>
+                                                <p class="name white">
+                            Tony Bell                        </p>
+                        <p class="desig white sub-text">
+                            Director - Engineering for Services                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Rolls-Royce</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/travis-langster/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/agf-speaker-placeholder1.png" class="speaker-img" alt="Travis Langster">
+                            </div>
+                                                <p class="name white">
+                            Travis Langster                        </p>
+                        <p class="desig white sub-text">
+                            Deputy Assistant Secretary of Defence for International &amp; Industry                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">US Government</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                <a href="https://aerospaceglob.wpenginepowered.com/victoria-foy/">
+                    <div class="speakers-list speaker-details-wrap text-center">
+                                                      <div class="spea-img-wrap">
+                                <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/victoriafoy.jpg" class="speaker-img" alt="Victoria Foy">
+                            </div>
+                                                <p class="name white">
+                            Victoria Foy                        </p>
+                        <p class="desig white sub-text">
+                            Executive Vice President                        </p>
+                        <p class="company white sub-text desg">
+                            <span class="it-text">Safran Seats</span>
+                        </p>
+                        <div class="pl-wrap">
+                            <img class="plus" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/Plus-1-1.svg">
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+				<div class="loadmore-cta-wrap">
+		<div class="cta-wrap text-center">
+			<a class="main-cta" id="load-More">LOAD MORE</a>
+		</div>
+	</div>
+            </div>
+        </div>
+    </div>
+ </section>
+</div>
 <dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+<dc-import name="StagingScripts" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":2500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":3490}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { f: 'all' }; }
   renderVals() {
-    const C = {
-      tech: {
-        key: 'tech', seed: 12, accent: '#FF869E', accent2: '#FFBDC4', mark: 'M7 1a6 6 0 1 0 0.01 0Z',
-        bannerText: 'Meet the technology leaders taking the stage at the AGF Technology Summit. The 2027 line-up will be announced soon.',
-        people: [
-          { ini: 'TC', name: 'Dr Todd Citron', role: 'Chief Technology Officer, Vice President and General Manager', org: 'Boeing', g: 'cto' },
-          { ini: 'VC', name: 'Dr Victoria Coleman', role: 'CEO, Acubed and Airbus’ Head of R&T in North America', org: 'Airbus', g: 'cto' },
-          { ini: 'BS', name: 'Brad Surak', role: 'Vice President', org: 'Boeing Digital', g: 'industry' },
-          { ini: 'CL', name: 'Chris Lorence', role: 'Chief Engineer', org: 'GE Aviation', g: 'cto' },
-          { ini: 'SR', name: 'Dr Sebastian Resch', role: 'Director – Commercial Aviation', org: 'Rolls-Royce', g: 'industry' },
-          { ini: 'GW', name: 'Dr Graham Webb', role: 'Chief Sustainability Officer & VP, Advanced Commercial Engine Programs', org: 'Pratt & Whitney', g: 'industry' },
-          { ini: 'BM', name: 'Brian Moran', role: 'Chief Sustainability Officer', org: 'Boeing', g: 'industry' },
-          { ini: 'JS', name: 'Dr Jörg Schuler', role: 'CEO', org: 'Diehl Aviation', g: 'industry' }
-        ],
-        chips: [['all', 'All speakers'], ['cto', 'CTOs'], ['industry', 'Industry leaders']]
-      },
-      finance: {
-        key: 'finance', seed: 14, accent: '#FF9A33', accent2: '#FFC800', mark: 'M1 13L7 1.5L13 13Z',
-        bannerText: 'Meet the investors and industry leaders taking the stage at the AGF Finance Summit. The 2027 line-up will be announced soon.',
-        people: [
-          { ini: 'WW', name: 'Dr William Willms', role: 'Chief Financial Officer', org: 'Lufthansa Technik', g: 'industry' },
-          { ini: 'DL', name: 'David Lockwood', role: 'President, ADS; CEO, Babcock International Group', org: 'ADS / Babcock', g: 'industry' },
-          { ini: 'BW', name: 'Brooke Weddle', role: 'Senior Partner', org: 'McKinsey & Company', g: 'advisory' },
-          { ini: 'DR', name: 'Daniel Riefer', role: 'Partner', org: 'McKinsey & Company', g: 'advisory' },
-          { ini: 'EL', name: 'Emma Loxton', role: 'Partner', org: 'McKinsey & Company', g: 'advisory' },
-          { ini: 'CW', name: 'Campbell Wilson', role: 'Chief Executive Officer', org: 'Air India', g: 'industry' },
-          { ini: 'DH', name: 'Dak Hardwick', role: 'VP International Affairs', org: 'AIA', g: 'industry' },
-          { ini: 'DA', name: 'Dr Deborah Allen', role: 'Group Director, Climate, Environment & Infrastructure', org: 'BAE Systems', g: 'industry' }
-        ],
-        chips: [['all', 'All speakers'], ['industry', 'Industry leaders'], ['advisory', 'Finance & advisory']]
-      }
+    const summit = this.props.summit === 'finance' ? 'finance' : 'tech';
+    const L = {
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', contact: 'ContactPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', contact: 'FinanceContact.dc.html' }
     };
-    const c = C[this.props.summit ?? 'tech'] || C.tech;
-    const f = this.state.f;
-    return {
-      c,
-      people: f === 'all' ? c.people : c.people.filter((p) => p.g === f),
-      chips: c.chips.map(([id, label]) => ({
-        label, on: f === id, pick: () => this.setState({ f: id }),
-        style: `min-height: 44px; padding: 0 18px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border: 2px solid #22336B; background: ${f === id ? '#22336B' : '#FFFFFF'}; color: ${f === id ? '#FFFFFF' : '#22336B'}; box-shadow: ${f === id ? 'inset 0 -4px 0 ' + c.accent : 'none'}`
-      }))
-    };
+    return { c: { key: summit }, L: L[summit] };
   }
 }
 </script>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit Register page</title>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/staging.css">
+<style>body{margin:0}</style>
+</helmet>
+<!-- Cloned from https://aerospaceglob.wpenginepowered.com/register/ by tools/clone-staging-pages.py. Only the theme colours differ per summit. -->
+<div style="font-family: 'Outfit', system-ui, sans-serif; background: #000000 url(https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/home-scaled.webp) 0 0 / cover repeat fixed; position: relative; min-width: 0">
+<dc-import name="Header" summit="{{c.key}}" active="register" hint-size="100%,200px"></dc-import>
+<div style="position: fixed; right: 0; top: 50%; margin-top: -170px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,340px"></dc-import></div>
+<div class="stg stg-{{c.key}} wp-singular page-template page-template-template-register page-template-template-register-php page page-id-889 wp-theme-SSWS_vj" style="background: transparent">
+<section class="common-banner" style="background-image:url('https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/3-1.jpg')">
+    <div class="over-lay section-pad">
+    <div class="container-fluid h-100 big-container">
+        <div class="row h-100">
+            <div class="col-lg-11 col-md-11 mx-auto align-self-center">
+                <div class="banner-content-wrap text-center">
+                                            <h1 class="white f-main-title">REGISTER</h1>
+                                                                <p class="white sub-para-title">Register your place at Aerospace Global Forum <br> by booking your pass to Farnborough International Airshow 2026</p> 
+                    					<div class="cta-wrap text-center">
+											</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+ </section>
+
+
+ <section class="pass-card bg-white">
+    <div class="container-fluid big-container">
+        <div class="row">
+			<div class="col-xl-7 col-lg-9 col-md-11 mx-auto">
+				<div class="reg-top-wrap">
+					
+				
+				<div class="row">
+										<div class="col-lg-6 col-md-6 mx-auto">
+						<div class="pass-card-wrapper">
+							                            <p class="pass-title">TRADE VISITOR PASS <br> for FIA2026</p>
+                        							                                    <p class="con-title">
+                                        Book your trade visitor pass <br> for Farnborough International Airshow 2026                                    </p>
+                                							<ul class="list-wrap">
+																
+								                                     <li class="pass-list">Includes access to Aerospace Global Forum</li>
+                                								
+																
+								                                     <li class="pass-list">Conference Theatres</li>
+                                								
+																
+								                                     <li class="pass-list">Networking Opportunities</li>
+                                								
+																
+								                                     <li class="pass-list">Workshops</li>
+                                								
+								 
+							</ul>
+							<div class="cta-wrap">
+                                                            <a class="main-cta" target="_blank" href="https://enrolment.engage-powered.com/farnborough?e=58&amp;siteid=Trade">REGISTER NOW</a>
+                                                    </div>
+						</div>
+					</div>
+					
+										<div class="col-lg-6 col-md-6 mx-auto">
+						<div class="pass-card-wrapper">
+							                            <p class="pass-title">MEDIA PASS <br> for FIA2026</p>
+                        							                                    <p class="con-title">
+                                        Free for accredited media — <br> subject to validation                                    </p>
+                                							<ul class="list-wrap">
+																
+								                                     <li class="pass-list">Access to press briefings</li>
+                                								
+																
+								                                     <li class="pass-list">Access to workshops</li>
+                                								
+																
+								                                     <li class="pass-list">Priority access to press releases</li>
+                                								
+																
+								                                     <li class="pass-list">Media Kit access</li>
+                                								
+								 
+							</ul>
+							<div class="cta-wrap">
+                                                            <a class="main-cta" target="_blank" href="https://enrolment.engage-powered.com/farnborough?e=58&amp;siteid=MediaAccreditation">REGISTER NOW</a>
+                                                    </div>
+						</div>
+					</div>
+					
+					 
+				</div>
+									</div>
+				
+			</div>
+		</div>
+		
+	</div>
+	</section>
+
+ 
+
+
+
+<section class="mpu-fun bg-white">
+	<div class="container-fluid big-container">
+		   <div class="row">
+            <div class="col-lg-11 col-md-11 mx-auto">
+				<div class="seprate-line">
+		<div class="row">
+			<div class="col-lg-8 col-md-11 mx-auto">
+				<div class="adv-slider">
+									</div>
+			</div>
+		</div>
+	</div>
+			   </div>
+		</div>
+	</div>
+ </section>
+</div>
+<dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+<dc-import name="StagingScripts" hint-size="0px,0px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":1860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const summit = this.props.summit === 'finance' ? 'finance' : 'tech';
+    const L = {
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', contact: 'ContactPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', contact: 'FinanceContact.dc.html' }
+    };
+    return { c: { key: summit }, L: L[summit] };
+  }
+}
+</script>
+</body>
+</html>

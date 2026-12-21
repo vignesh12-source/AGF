@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Summit visit page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit Visit page</title>
 <script src="assets/js/support.js"></script>
 </head>
 <body>
@@ -10,172 +11,433 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>body{margin:0}
-.agf-in::placeholder{color:#FFFFFF;opacity:1;letter-spacing:0.06em}</style>
+<link rel="stylesheet" href="assets/css/staging.css">
+<style>body{margin:0}</style>
 </helmet>
-<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<!-- Cloned from https://aerospaceglob.wpenginepowered.com/visit/ by tools/clone-staging-pages.py. Only the theme colours differ per summit. -->
+<div style="font-family: 'Outfit', system-ui, sans-serif; background: #000000 url(https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/home-scaled.webp) 0 0 / cover repeat fixed; position: relative; min-width: 0">
 <dc-import name="Header" summit="{{c.key}}" active="visit" hint-size="100%,200px"></dc-import>
-<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
-<dc-import name="Banner" summit="{{c.key}}" crumb="Visit" title="{{c.bannerTitle}}" text="{{c.bannerText}}" cta-label="REGISTER INTEREST" cta-href="#signup" seed="{{c.seed}}" hint-size="100%,440px"></dc-import>
+<div style="position: fixed; right: 0; top: 50%; margin-top: -170px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,340px"></dc-import></div>
+<div class="stg stg-{{c.key}} wp-singular page-template page-template-template-why-visit page-template-template-why-visit-php page page-id-2739 wp-theme-SSWS_vj" style="background: transparent">
+<section class="common-banner" style="background-image:url('https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/about.jpg')">
+    <div  class="over-lay section-pad">
+    <div class="container-fluid h-100 big-container">
+        <div class="row h-100">
+            <div class="col-lg-11 col-md-11 mx-auto align-self-center">
+                <div class="banner-content-wrap text-center">
+                                            <h1 class="white f-main-title">Visit Aerospace Global Forum</h1>
+                                                                <p class="white sub-para-title">The Global Forum for Action - included in your Farnborough International Airshow 2026 pass</p> 
+                    					<div class="cta-wrap text-center">
+												<a class="main-cta " href="{{L.register}}">Book your pass now</a>
+											</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+ </section>
 
-<section style="padding: 88px 24px">
-<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 64px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: {{c.ink}}">ABOUT THE SUMMIT</p>
-<h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; text-transform: uppercase">{{c.aboutTitle}}</h2>
-<sc-for list="{{c.about}}" as="para" hint-placeholder-count="3">
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #36406A">{{para}}</p>
-</sc-for>
-</div>
-<aside style="background: {{c.tint}}; border-top: 6px solid {{c.accent}}; padding: 32px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.16em">KEY INFORMATION</p>
-<sc-for list="{{c.facts}}" as="f" hint-placeholder-count="5">
-<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 16px; border-bottom: 1px solid rgba(34, 51, 107, 0.15)">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: {{c.ink}}">{{f.k}}</span>
-<span style="font-size: 16px; line-height: 1.55">{{f.v}}</span>
-</div>
-</sc-for>
-</aside>
-</div>
+
+
+ <section class="why-exhibit section-pad bg-white">
+    <div  class="container-fluid big-container">
+        <div class="row">
+            <div class="col-lg-11 col-md-11 mx-auto">
+                <div class="row">
+                    <div class="col-lg-7 align-self-center">
+                                                    <h2 class="f-sec-title f-sec-title-blue d-blue">About Aerospace Global Forum at FIA2026 <br> The global forum for action</h2>
+                                                                            <div class="main-text"><p>Aerospace Global Forum is designed for the disruptive and commercial challenges of the 21st Century. Returning in 2026 with bold new thinking and a focus on delivering meaningful outcomes in this decisive decade of action, AGF delivers a thought-leadership conference programme across the Farnborough International Airshow site, spotlighting the ideas, technologies, and pioneers redefining our future.</p>
+ <p>The Aerospace Global Forum’s established line-up of programmes includes Airline Leaders’ Summit, Defence Summit, Finance Summit and Technology Summit.<br />&#8203;
+&nbsp;</p>
+ <h3><strong>GAIN INSIGHTS TO DRIVE REAL CHANGE</strong></h3>
+ <p>Now more than ever, we need to prioritise the health of our planet. Join the conversation to accelerate action on climate change in aerospace, defence, technology, energy and finance. It’s only together, we can do this.</p>
+ <h3><a title="register" href="{{L.register}}" target="_blank" rel="noopener"><strong>Get involved now!</strong></a></h3>
+ </div> 
+                        						 <div class="cta-wrap">
+                                                    </div>
+                    </div>
+                    <div class="col-lg-5 align-self-center">
+
+						                           <img class="section-img" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Farnborough-83.jpg" alt="event">
+                    </div>
+                </div>
+            </div>
+        </div>  
+    </div> 
 </section>
 
-<section style="background: #22336B; color: #FFFFFF; padding: 88px 24px">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<h2 style="margin: 0; text-align: center; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Why attend</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-<sc-for list="{{c.why}}" as="w" hint-placeholder-count="4">
-<div style="padding: 28px; border: 1px solid rgba(255, 255, 255, 0.22); border-top: 4px solid {{c.accent}}; display: flex; flex-direction: column; gap: 12px">
-<svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="{{c.mark}}" fill="{{c.accent}}"></path></svg>
-<span style="font-size: 20px; font-weight: 600">{{w.t}}</span>
-<span style="font-size: 15px; line-height: 1.6; color: #E4E8F4">{{w.d}}</span>
-</div>
-</sc-for>
-</div>
-</div>
+ 
+
+
+
+
+<section class="highlights section-pad">
+    <div  class="container-fluid big-container">
+                    <h2 class="white f-sec-title text-center">ABOUT AGF</h2>
+                <div class="row">
+            <div class="col-lg-11 col-md-11 mx-auto">
+                <div class="row">
+                                    <div class="col-xl-4 col-lg-6 col-md-6">
+                        <div class="highlights-card">
+                            <div class="content-wrap">
+                                                                    <h3 class="f-num-title">
+                                        Our Vision                                </h3>
+                                                                                                                                    <p class="sub-text white">
+                                        Aerospace Global Forum at Farnborough provided the springboard for a suite of spin-off forums in aviation communities around the world. We created a business ecosystem that stretches beyond a single moment in time and catalyses change, in multiple fields, together. 
+<br><br>We are working with our industry and partners to create thought leadership opportunities, develop actionable insights, and harness our collective power to accelerate positive change, using the Aerospace Global Forum as the spark.                                    </p>
+                                                            </div>
+                        </div>
+                    </div>
+                                    <div class="col-xl-4 col-lg-6 col-md-6">
+                        <div class="highlights-card">
+                            <div class="content-wrap">
+                                                                    <h3 class="f-num-title">
+                                        Our Mission                                </h3>
+                                                                                                                                    <p class="sub-text white">
+                                        We have always had a pioneering spirit that creates global change. Now more than ever, we need to harness this pioneering spirit and come together to drive action and its strategic importance to all the sectors of the economy. 
+<br><br>
+Given the far-reaching nature of the climate challenge, cross-sector collaboration is necessary to achieve deep, long-term reductions in greenhouse gas emissions, and accelerate progress towards a net zero future. The aerospace industry plays a vital role in the global decarbonisation transformation.                                    </p>
+                                                            </div>
+                        </div>
+                    </div>
+                                    <div class="col-xl-4 col-lg-6 col-md-6">
+                        <div class="highlights-card">
+                            <div class="content-wrap">
+                                                                    <h3 class="f-num-title">
+                                        Our History                                </h3>
+                                                                                                                                    <p class="sub-text white">
+                                        The world-class Farnborough International Airshow has been providing an unrivalled biennial global platform for businesses from across the world of aerospace and defence to share their story, exchange knowledge and develop vital commercial relationships.
+<br><br>
+
+The Aerospace Global Forum (AGF) is a pioneering platform at the heart of the Farnborough International Airshow, established in 2022 to drive transformation by bringing together new ecosystems across the global aerospace, defence, and technology industries.                                    </p>
+                                                            </div>
+                        </div>
+                    </div>
+                 
+                </div>
+            </div>
+        </div>  
+    </div> 
 </section>
 
-<section style="padding: 88px 24px">
-<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #E3E6F0; color: #4A5578; display: flex; align-items: center; justify-content: center; font-size: 15px">Venue photo</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: {{c.ink}}">THE VENUE</p>
-<h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); font-weight: 700; text-transform: uppercase">{{c.venue}}</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #36406A">[Venue description, address and travel information to follow.]</p>
-<a href="#" style="align-self: flex-start; padding: 13px 22px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; color: #22336B; border: 2px solid #22336B">GETTING HERE</a>
-</div>
-</div>
+ 
+
+
+
+
+<section class="mpu-fun bg-white">
+	<div  class="container-fluid big-container">
+		   <div class="row">
+            <div class="col-lg-11 col-md-11 mx-auto">
+				<div class="seprate-line">
+		<div class="row">
+			<div class="col-lg-8 col-md-11 mx-auto">
+				<div class="adv-slider">
+									</div>
+			</div>
+		</div>
+	</div>
+			   </div>
+		</div>
+	</div>
+ </section>
+
+	
+
+
+
+<section class="show-features section-pad bg-white">
+    <div  class="container-fluid big-container">
+                    <h2 class="dark-blue d-blue f-sec-title text-center">Our Summits</h2>
+                <div class="row">
+            <div class="col-lg-11 col-md-11 mx-auto">
+                <div class="row">
+               
+
+			<div class="col-lg-7 show-tab-content">
+ <div id="content" class="tab-content" role="tablist">
+								
+					<div class="card tab-pane carr-wrap-pane fade show active" id="tablinks1" role="tabpanel-1" aria-labelledby="tab1-tab">
+						 						<div class="card-header" role="tab" id="heading-1">
+							
+								<a class="mob-acc" data-bs-toggle="collapse" href="#collapse-1" aria-expanded="true" aria-controls="collapse-1">
+								
+                        <div class="desg-wrap align-self-center">
+                            <p class="tabs-link v-subtitle-w space-blue">FINANCE SUMMIT</p>
+                           
+                        </div>
+								</a>
+							
+						</div>
+						 						<div id="collapse-1" class="carr-tab collapse show" data-bs-parent="#content" role="tabpanel" aria-labelledby="heading-1">
+							<div class="cardbody">
+								<div class="row">
+									<div class="col-md-12 mx-auto">
+                                                                                    <img class="feature-img" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Finance.jpg" alt="FINANCE SUMMIT">
+                                                                                                                            <p class="con-title dark-blue">
+                                                FINANCE SUMMIT                                            </p>
+                                                                                                                            <p class="con-text space-blue">
+                                                The Aerospace Global Forum: Finance Summit is a pioneering new content platform dedicated to connecting the worlds of finance and investment with the aerospace and defence ecosystem. <br><br>
+
+In an era where trade, tariffs, borders, alliances, and economic doctrine are reshaping global power dynamics, the Aerospace Global Forum: Finance Summit will explore how finance drives innovation, growth, and resilience across the aerospace and defence ecosystem. <br><br>
+
+
+The Summit will feature a tailored programme of keynote sessions, panels, roundtables, and networking opportunities designed to connect investors, banks, and consultancies with leading aerospace, defence, security, and space organisations, from global primes to emerging start-ups. <br><br>
+
+
+An opportunity to build meaningful partnerships that bridge finance and industry, driving sustainable growth and competitiveness, the summit provides a gateway to discover new investment opportunities in next-generation aerospace, defence, and space innovation, fostering collaboration between capital and cutting-edge technology. For SMEs and start-ups, the Summit offers a vital opportunity to access funding, elevate visibility, and secure the long-term support needed to scale and thrive in the evolving global market.                                            </p>
+                                                                                <div class="cta-wrap">
+                                                                                    </div>
+                                    </div>
+								</div>	
+							</div>
+						</div>
+					</div>
+
+									
+					<div class="card tab-pane carr-wrap-pane fade  " id="tablinks2" role="tabpanel-2" aria-labelledby="tab2-tab">
+						 						<div class="card-header" role="tab" id="heading-2">
+							
+								<a class="mob-acc" data-bs-toggle="collapse" href="#collapse-2" aria-expanded="true" aria-controls="collapse-2">
+								
+                        <div class="desg-wrap align-self-center">
+                            <p class="tabs-link v-subtitle-w space-blue">AIRLINE LEADERS SUMMIT</p>
+                           
+                        </div>
+								</a>
+							
+						</div>
+						 						<div id="collapse-2" class="carr-tab collapse " data-bs-parent="#content" role="tabpanel" aria-labelledby="heading-2">
+							<div class="cardbody">
+								<div class="row">
+									<div class="col-md-12 mx-auto">
+                                                                                    <img class="feature-img" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Airline-Leaders-summit.jpg" alt="AIRLINE LEADERS SUMMIT">
+                                                                                                                            <p class="con-title dark-blue">
+                                                AIRLINE LEADERS SUMMIT                                            </p>
+                                                                                                                            <p class="con-text space-blue">
+                                                The Aerospace Global Forum: Airline Leaders Summit is a prestigious, invite-only event that welcomes an elite gathering of airline leaders, CEOs, senior airline personnel, regulators and invited media to participate in a dedicated discussion. 
+
+<br><br>
+
+
+The summit first launched at the 2018 Farnborough International Airshow and since the lineup has featured CEOs from AerCap, Air Arabia, Air Canada, Air Lease Corporation, Flybe, Gulf Air, Saudia, SpiceJet, Emirates Airline and the Director General from IATA. 
+
+<br><br>
+
+
+A renowned staple of the Farnborough International Airshow, the Aerospace Global Forum: Airline Leaders Summit brings together an invited audience of 150 senior aviation leaders.                                            </p>
+                                                                                <div class="cta-wrap">
+                                                                                    </div>
+                                    </div>
+								</div>	
+							</div>
+						</div>
+					</div>
+
+									
+					<div class="card tab-pane carr-wrap-pane fade  " id="tablinks3" role="tabpanel-3" aria-labelledby="tab3-tab">
+						 						<div class="card-header" role="tab" id="heading-3">
+							
+								<a class="mob-acc" data-bs-toggle="collapse" href="#collapse-3" aria-expanded="true" aria-controls="collapse-3">
+								
+                        <div class="desg-wrap align-self-center">
+                            <p class="tabs-link v-subtitle-w space-blue">TECHNOLOGY SUMMIT</p>
+                           
+                        </div>
+								</a>
+							
+						</div>
+						 						<div id="collapse-3" class="carr-tab collapse " data-bs-parent="#content" role="tabpanel" aria-labelledby="heading-3">
+							<div class="cardbody">
+								<div class="row">
+									<div class="col-md-12 mx-auto">
+                                                                                    <img class="feature-img" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Technology-Summit.jpg" alt="TECHNOLOGY SUMMIT">
+                                                                                                                            <p class="con-title dark-blue">
+                                                TECHNOLOGY SUMMIT                                            </p>
+                                                                                                                            <p class="con-text space-blue">
+                                                Join Chief Technology Officers (CTOs) from the world’s major aviation manufacturers as they express their commitment towards more sustainable aviation, as part of the Aerospace Global Forum: Technology Summit.
+
+<br><br>
+
+
+They will share bold insights and real-world strategies on how they and their organisations are accelerating the transition to Net Zero through impactful initiatives and innovative technologies.
+
+<br><br>
+
+Now more than ever, we need to prioritise the health of our planet. Join the conversation to accelerate action on climate change in aerospace, defence, technology, energy and finance.                                            </p>
+                                                                                <div class="cta-wrap">
+                                                                                    </div>
+                                    </div>
+								</div>	
+							</div>
+						</div>
+					</div>
+
+									
+					<div class="card tab-pane carr-wrap-pane fade  " id="tablinks4" role="tabpanel-4" aria-labelledby="tab4-tab">
+						 						<div class="card-header" role="tab" id="heading-4">
+							
+								<a class="mob-acc" data-bs-toggle="collapse" href="#collapse-4" aria-expanded="true" aria-controls="collapse-4">
+								
+                        <div class="desg-wrap align-self-center">
+                            <p class="tabs-link v-subtitle-w space-blue">DEFENCE SUMMIT</p>
+                           
+                        </div>
+								</a>
+							
+						</div>
+						 						<div id="collapse-4" class="carr-tab collapse " data-bs-parent="#content" role="tabpanel" aria-labelledby="heading-4">
+							<div class="cardbody">
+								<div class="row">
+									<div class="col-md-12 mx-auto">
+                                                                                    <img class="feature-img" src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/Defence.jpg" alt="DEFENCE SUMMIT">
+                                                                                                                            <p class="con-title dark-blue">
+                                                DEFENCE SUMMIT                                            </p>
+                                                                                                                            <p class="con-text space-blue">
+                                                The Aerospace Global Forum: Defence Summit addresses the agility, interoperability, and partnerships shaping modern defence operations and strengthening international economic security.
+
+<br><br>
+
+
+Connecting global leaders across aerospace, defence, government, and adjacent industries, the Aerospace Global Forum: Defence Summit sessions will harness this convening power to address the agility, interoperability, and partnerships shaping modern defence operations and strengthening international economic security.
+
+<br><br>
+
+
+Key themes will also explore the dual-use potential of integrated digital technologies and artificial intelligence in solving some of the defence sector’s most persistent challenges.                                            </p>
+                                                                                <div class="cta-wrap">
+                                                                                    </div>
+                                    </div>
+								</div>	
+							</div>
+						</div>
+					</div>
+
+					                </div>
+				
+			</div>
+            <div class="col-lg-5">
+				
+				
+
+				<div class="right-tab" id="myTab" role="tablist">
+					<div class="tab-list">
+					
+										
+					<div class="nav-item space-blue active" role="presentation" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tablinks1" role="tab" aria-controls="tab1" aria-selected="true">
+                     FINANCE SUMMIT                    </div>						
+											
+					<div class="nav-item space-blue " role="presentation" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tablinks2" role="tab" aria-controls="tab2" aria-selected="false">
+                     AIRLINE LEADERS SUMMIT                    </div>						
+											
+					<div class="nav-item space-blue " role="presentation" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tablinks3" role="tab" aria-controls="tab3" aria-selected="false">
+                     TECHNOLOGY SUMMIT                    </div>						
+											
+					<div class="nav-item space-blue " role="presentation" id="tab4-tab" data-bs-toggle="tab" data-bs-target="#tablinks4" role="tab" aria-controls="tab4" aria-selected="false">
+                     DEFENCE SUMMIT                    </div>						
+																
+				</div>
+                </div>
+
+			</div>
+                </div>
+            </div>
+        </div>  
+    </div> 
 </section>
 
-<section style="background: {{c.tint}}; padding: 88px 24px">
-<div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
-<h2 style="margin: 0; text-align: center; font-size: clamp(28px, 3vw, 36px); font-weight: 700; text-transform: uppercase">Frequently asked questions</h2>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{faqs}}" as="q" hint-placeholder-count="4">
-<div style="background: #FFFFFF; border-left: 4px solid {{q.bar}}">
-<button type="button" aria-expanded="{{q.open}}" onClick="{{q.toggle}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 600; color: #22336B; text-align: left; cursor: pointer">{{q.q}}<span aria-hidden="true" style="font-size: 24px; line-height: 1; color: {{c.ink}}">{{q.sign}}</span></button>
-<sc-if value="{{q.open}}" hint-placeholder-val="{{false}}">
-<p style="margin: 0; padding: 0 24px 22px; font-size: 16px; line-height: 1.65; color: #36406A">{{q.a}}</p>
-</sc-if>
-</div>
-</sc-for>
-</div>
-</div>
+ 
+
+
+    
+
+
+
+<section class="venue-sec section-pad">
+ <div  class="container-fluid big-container">
+        <div class="row">
+            <div class="col-lg-11 col-md-11 mx-auto">
+                <div class="row">
+                    <div class="col-xl-5 align-self-center">
+                                                    <h2 class="white f-sec-title">THE VENUE</h2>
+                                                                            <div class="main-text"><p><a title="Sustainable Skies World Summit" href="Main.dc.html" target="_blank" rel="noopener">Aerospace Global Forum</a> will take place between at <a href="http://www.farnboroughairshow.com">Farnborough International Airshow</a> on 20-24 July 2026.</p>
+ <p>Farnborough is the established home of aerospace and space business, and global destination for the pioneers of today and tomorrow for the last 78 years. The multi-functional venue is shaped around Farnborough&#8217;s rich history of innovation as the birthplace of British aviation, sitting alongside Europe’s leading business airport, Farnborough Airport and the home of the world-class Farnborough International Airshow.</p>
+ <p>The venue is served by strong national and international travel links, and can be reached in just 35 minutes by train from London Waterloo or by car from the M3. For those travelling by air, Heathrow is only 30 minutes away and Gatwick 50 minutes by car.</p>
+ </div> 
+                                                <div class="cta-wrap">
+                                                            <a class="main-cta" href="https://aerospaceglob.wpenginepowered.com/getting-here/" target="_blank">GETTING HERE</a>
+                                                    </div>
+                    </div>
+                    <div class="col-xl-7 align-self-center">
+                                                    <div class="map-wrap">
+                            <p><iframe style="border: 0;" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2495.8569437624715!2d-0.7616073235445933!3d51.27695232176189!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48742b4f45007719%3A0xbd04b85a4ab3fe1c!2sFarnborough%20International%20Exhibition%20%26%20Conference%20Centre!5e0!3m2!1sen!2sin!4v1719918961043!5m2!1sen!2sin" width="720" height="400" allowfullscreen="allowfullscreen"></iframe></p>
+
+                        </div> 
+                                            </div>
+                </div>
+            </div>
+        </div>  
+    </div> 
 </section>
 
-<section id="signup" aria-labelledby="signup-h" style="background: #131A3F; color: #FFFFFF; padding: 72px 24px">
-<div style="max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<h2 id="signup-h" style="margin: 0; text-align: center; font-size: clamp(26px, 2.6vw, 32px); font-weight: 700; text-transform: uppercase">Sign up for event updates</h2>
-<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
-<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">First name</span><input class="agf-in" type="text" placeholder="FIRST NAME*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
-<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Last name</span><input class="agf-in" type="text" placeholder="LAST NAME*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
-<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</span><input class="agf-in" type="email" placeholder="EMAIL*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
-<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Job title</span><input class="agf-in" type="text" placeholder="JOB TITLE*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
-<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Organisation</span><input class="agf-in" type="text" placeholder="ORGANISATION*" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid {{c.accent}}; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px"></label>
-<label style="display: flex; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Which summit would you like updates on?</span>
-<select style="width: 100%; height: 52px; padding: 0 12px; box-sizing: border-box; border: 1px solid {{c.accent}}; border-left: 6px solid {{c.accent}}; background: #131A3F; color: #FFFFFF; font-family: inherit; font-size: 15px; letter-spacing: 0.06em">
-<option>UPDATES ON: {{c.upperName}}</option><option>UPDATES ON: BOTH SUMMITS</option><option>UPDATES ON: {{c.upperOther}}</option>
-</select>
-</label>
-<label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.6; letter-spacing: 0.04em"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex: none; accent-color: {{c.accent}}">I HAVE READ AND UNDERSTOOD THE PRIVACY POLICY AND OPT-IN TO RECEIVE INFORMATION ABOUT AEROSPACE GLOBAL FORUM.</label>
-<div style="grid-column: 1 / -1; display: flex; justify-content: center"><button type="button" style="padding: 15px 56px; border: 0; background: {{c.accent}}; color: #131A3F; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; cursor: pointer">SUBMIT</button></div>
-</form>
-</div>
-</section>
 
+
+    
+
+<section class="faq-sec" style="background-image:url('')">
+    <div  class="container-fluid big-container">
+        <div class="row">
+            <div class="col-lg-9 col-md-11 mx-auto section-top-pad top-line">
+                                    <h2 class="white f-sec-title text-center">FREQUENTLY ASKED QUESTIONS</h2>
+                                <div class="visit-accor" id="accordionExample">
+																							<div class="accordion-item">
+									<p class="accordion-header">
+										<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"><p class="sub-para-title white"> I would like to get attend Aerospace Global Forum, how do I get a ticket?</p></button>
+									</p>
+									<div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+										<div class="accordion-body"><p>Access to Aerospace Global Forum is included as part of Farnborough International Airshow offering. Book your FIA2026 trade pass <a href="https://www.farnboroughairshow.com/visit/fia-trade-registration/">here</a>.</p>
+ </div>
+									</div>
+								</div>
+																														<div class="accordion-item">
+									<p class="accordion-header">
+										<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2"><p class="sub-para-title white">Is there a contact for media enquiries?</p></button>
+									</p>
+									<div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+										<div class="accordion-body"><p>For all media enquiries, please contact <a href="mailto:georgia@revivemymarketing.com">georgia@revivemymarketing.com</a></p>
+ </div>
+									</div>
+								</div>
+																																			
+						</div>
+				<div class="cta-wrap text-center">
+										<a class="main-cta" href="https://aerospaceglob.wpenginepowered.com/faq/">LOAD MORE</a>
+									</div>
+            </div>
+        </div>
+    </div>
+ </section>
+
+
+
+
+    
+        <dc-import name="SignupForm" hint-size="100%,520px"></dc-import>
+
+</div>
 <dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+<dc-import name="StagingScripts" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":4300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":5660}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { faq: 0 }; }
   renderVals() {
-    const C = {
-      tech: {
-        key: 'tech', seed: 4, accent: '#FF869E', ink: '#C22E56', tint: '#FFF0F3', mark: 'M7 1a6 6 0 1 0 0.01 0Z',
-        fullName: 'AGF Technology Summit', otherName: 'AGF Finance Summit', upperName: 'TECHNOLOGY SUMMIT', upperOther: 'FINANCE SUMMIT', venue: 'Green Park, Reading',
-        bannerTitle: 'Visit the AGF Technology Summit',
-        bannerText: 'Join Chief Technology Officers from the world’s major aviation manufacturers to accelerate technological innovation in a rapidly evolving global market.',
-        aboutTitle: 'Driving change through technology',
-        about: [
-          'Join Chief Technology Officers (CTOs) from the world’s major aviation manufacturers as they discuss accelerating technological innovation whilst maintaining competitiveness in a rapidly evolving global market.',
-          'They will share bold insights and real-world strategies on how they and their organisations are balancing the integration of AI and automation, driving sustainability whilst managing cyber security, regulatory complexity and supply chain resilience.',
-          'Join the conversation to accelerate action and harness the nexus in aerospace, defence, space, technology, energy and finance.'
-        ],
-        facts: [
-          { k: 'DATES', v: 'w/c 24 May 2027 (TBC)' },
-          { k: 'LOCATION', v: 'Green Park, Reading, UK' },
-          { k: 'FORMAT', v: '1-day conference & networking' },
-          { k: 'AUDIENCE', v: 'Chief Technology Officers from many of the world’s major manufacturers and innovators' },
-          { k: 'OBJECTIVE', v: 'Catalysing technological initiatives that accelerate technology, regulation, sustainability and workforce dynamics' }
-        ],
-        why: [
-          { t: 'AI & automation', d: 'How CTOs are integrating AI and automation across design, production and operations.' },
-          { t: 'Sustainability', d: 'Real actions that accelerate the technologies behind a more sustainable industry.' },
-          { t: 'Cyber & regulation', d: 'Managing cyber security and regulatory complexity without slowing innovation.' },
-          { t: 'Supply chain & workforce', d: 'Building supply chain resilience and the skills the next generation needs.' }
-        ]
-      },
-      finance: {
-        key: 'finance', seed: 8, accent: '#FF9A33', ink: '#A85400', tint: '#FFF5E8', mark: 'M1 13L7 1.5L13 13Z',
-        fullName: 'AGF Finance Summit', otherName: 'AGF Technology Summit', upperName: 'FINANCE SUMMIT', upperOther: 'TECHNOLOGY SUMMIT', venue: 'Partner venue, London (TBC)',
-        bannerTitle: 'Visit the AGF Finance Summit',
-        bannerText: 'A pioneering content platform dedicated to connecting the worlds of finance and investment with the aerospace and defence ecosystem.',
-        aboutTitle: 'Connecting capital and industry',
-        about: [
-          'The Aerospace Global Forum: Finance Summit is a pioneering content platform dedicated to connecting the worlds of finance and investment with the aerospace and defence ecosystem.',
-          'In an era where trade, tariffs, borders, alliances and economic doctrine are reshaping global power dynamics, the summit will explore how finance drives innovation, growth and resilience across the aerospace and defence ecosystem.',
-          'For SMEs and start-ups, the summit offers a vital opportunity to learn how to access funding, win business, elevate visibility and secure the long-term support needed to scale and thrive.'
-        ],
-        facts: [
-          { k: 'DATES', v: 'w/c 10 May 2027 (TBC)' },
-          { k: 'LOCATION', v: 'Partner venue, London, UK (TBC)' },
-          { k: 'FORMAT', v: '1-day conference & networking' },
-          { k: 'AUDIENCE', v: 'Global investment and financial organisations, and aerospace, defence, security and space C-suite' },
-          { k: 'OBJECTIVE', v: 'An exclusive opportunity for investors to learn about and do business with aerospace, defence, security and space organisations' }
-        ],
-        why: [
-          { t: 'Investment opportunities', d: 'Discover next-generation aerospace, defence and space innovation ready for investment.' },
-          { t: 'Capital meets industry', d: 'Build meaningful partnerships that bridge finance and industry for sustainable growth.' },
-          { t: 'SME & start-up support', d: 'Learn how to access funding, win business and secure long-term support to scale.' },
-          { t: 'A changing world', d: 'Understand how trade, tariffs and alliances are reshaping the investment landscape.' }
-        ]
-      }
+    const summit = this.props.summit === 'finance' ? 'finance' : 'tech';
+    const L = {
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', contact: 'ContactPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', contact: 'FinanceContact.dc.html' }
     };
-    const c = C[this.props.summit ?? 'tech'] || C.tech;
-    const Q = [
-      { q: 'How do I register for the summit?', a: '[Registration details to follow.]' },
-      { q: 'Who will be attending?', a: c.facts[3].v + '.' },
-      { q: 'How do I get to the venue?', a: '[Travel and venue information to follow.]' },
-      { q: 'Is there a contact for media enquiries?', a: '[Media contact details to follow.]' }
-    ];
-    return {
-      c,
-      faqs: Q.map((q, i) => Object.assign({}, q, {
-        open: this.state.faq === i, sign: this.state.faq === i ? '−' : '+',
-        bar: this.state.faq === i ? c.accent : '#FFFFFF',
-        toggle: () => this.setState({ faq: this.state.faq === i ? -1 : i })
-      }))
-    };
+    return { c: { key: summit }, L: L[summit] };
   }
 }
 </script>

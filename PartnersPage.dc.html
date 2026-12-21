@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Summit partners page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit Partners & Sponsors page</title>
 <script src="assets/js/support.js"></script>
 </head>
 <body>
@@ -10,74 +11,193 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/staging.css">
 <style>body{margin:0}</style>
 </helmet>
-<div style="font-family: 'Outfit', system-ui, sans-serif; color: #22336B; background: #FFFFFF; position: relative; min-width: 0">
+<!-- Cloned from https://aerospaceglob.wpenginepowered.com/sponsors-partners/ by tools/clone-staging-pages.py. Only the theme colours differ per summit. -->
+<div style="font-family: 'Outfit', system-ui, sans-serif; background: #000000 url(https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/home-scaled.webp) 0 0 / cover repeat fixed; position: relative; min-width: 0">
 <dc-import name="Header" summit="{{c.key}}" active="partners" hint-size="100%,200px"></dc-import>
-<div style="position: fixed; right: 0; top: 260px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,420px"></dc-import></div>
-<dc-import name="Banner" summit="{{c.key}}" crumb="Partners" title="2027 Partners" text="{{c.bannerText}}" cta-label="BECOME A PARTNER" cta-href="{{c.involved}}" seed="{{c.seed}}" hint-size="100%,440px"></dc-import>
+<div style="position: fixed; right: 0; top: 50%; margin-top: -170px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,340px"></dc-import></div>
+<div class="stg stg-{{c.key}} wp-singular page-template page-template-template-partners page-template-template-partners-php page page-id-507 wp-theme-SSWS_vj" style="background: transparent">
+<section class="common-banner" style="background-image:url('https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/10/5.png')">
+    <div class="over-lay section-pad">
+    <div class="container-fluid h-100 big-container">
+        <div class="row h-100">
+            <div class="col-lg-11 col-md-11 mx-auto align-self-center">
+                <div class="banner-content-wrap text-center">
+                                            <h1 class="white f-main-title">Aerospace Global Forum Partners</h1>
+                                        					<div class="cta-wrap text-center">
+											</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+ </section>
 
-<section style="padding: 72px 24px 88px">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<div role="tablist" aria-label="Partner type" style="display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid #C9CFE4">
-<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
-<button type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="{{tb.style}}">{{tb.label}}</button>
-</sc-for>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 24px">
-<sc-for list="{{list}}" as="p" hint-placeholder-count="6">
-<div style="display: flex; flex-direction: column; border: 1px solid #C9CFE4; border-top: 4px solid {{c.accent}}">
-<div style="height: 150px; display: flex; align-items: center; justify-content: center; background: #F3F5FA; font-size: 22px; font-weight: 700; letter-spacing: 0.04em; color: #22336B; text-align: center; padding: 0 16px">{{p.logo}}</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: {{c.ink}}">{{p.tier}}</span>
-<span style="font-size: 20px; font-weight: 600">{{p.name}}</span>
-<span style="font-size: 15px; line-height: 1.6; color: #36406A">{{p.text}}</span>
-</div>
-</div>
-</sc-for>
-</div>
-</div>
-</section>
 
-<section style="background: #22336B; color: #FFFFFF; padding: 72px 24px">
-<div style="max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 420px">
-<h2 style="margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 700; text-transform: uppercase">Partner with the {{c.short}}</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4E8F4">Explore speaking, branding and networking opportunities for 2027.</p>
-</div>
-<a href="{{c.involved}}" style="padding: 15px 26px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; background: {{c.accent}}; color: #131A3F">GET INVOLVED</a>
-</div>
-</section>
 
+ <section class="supporter-sec">
+    <div class="container-fluid big-container">
+        <div class="row">
+            <div class="col-lg-11 col-md-11 mx-auto p-0">
+                <div class="top-content-wrap top-line section-pad">
+                    <div class="des-wrap">
+                                                    <h2 class="white f-sec-title f-sec-title-white">2026 PARTNERS</h2>
+                                                                          <p class="para-text">Meet the partners supporting us to deliver Aerospace Global Forum at FIA2026</p>
+                                            </div>
+                    <div class="select-option">
+                                            <select name="sources" id="sources" class="custom-select sources">
+                                                                                                <option value="All">All</option>
+                                                                                                                                <option value="Partners">Partners</option>
+                                                                                                                                <option value="Media Partners">Media Partners</option>
+                                                                                    </select>
+                                        </div>
+                </div>
+                                    <div class="result-wrap expanding-grid" id="All">
+                                                   <p class="sub-para-title white tab-title">All</p>
+                                                <ul class="tab-class links">
+                                                                                                <li class="members-content more supporter-card">
+                                        <a class="target-grid" href="#target3">
+                                            <div class="logo-wrap">
+                                                                                                    <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/FIL-1.png" class="image-explore hover" alt="ADS Group">
+                                                                                                <div class="plus-icon"></div>
+                                            </div>
+                                           
+                                        </a>
+                                    
+                                    </li>
+                                                                                                        <li class="members-content more supporter-card">
+                                        <a class="target-grid" href="#target11">
+                                            <div class="logo-wrap">
+                                                                                                    <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2025/04/Aerospace-Global-News.png" class="image-explore hover" alt="Aerospace Global News">
+                                                                                                <div class="plus-icon"></div>
+                                            </div>
+                                           
+                                        </a>
+                                    
+                                    </li>
+                                                                                                                        </ul>
+                                                                                            
+                                        <div class="expanding-container" id="target3">
+                                            <div class="hide-container">
+                                                                                                    <p class="white sub-para-title">ADS Group</p>
+                                                                                                                                                    <p class="white content-des">ADS is the UK trade association advancing leadership in aerospace, defence, security and space, to enable prosperity and clean, secure growth for our nation.</p>
+                                                                                                
+                                            </div>
+                                        </div>
+                                    
+                                                                                                        
+                                        <div class="expanding-container" id="target11">
+                                            <div class="hide-container">
+                                                                                                    <p class="white sub-para-title">Aerospace Global News</p>
+                                                                                                                                                    <p class="white content-des"></p><p class="white content-des">Aerospace Global News connects you with the leaders and innovators at the forefront of the global aerospace sector.</p>
+
+ <p class="white content-des">We exist to support and connect the international aerospace, defence and space sectors – providing essential news, knowledge and insight to propel industry globally.</p>
+
+ <p class="white content-des">We act as a catalyst of change and believe in the power of connecting people through events and partnerships that inspire the pioneers of today and tomorrow.</p>
+
+ <p class="white content-des">Aerospace Global News is one of the fasting growing media outlets in aerospace and gives voice to the thought leaders, business disruptors and influencers that will manifestly shape our future.</p><p></p>
+                                                                                                
+                                            </div>
+                                        </div>
+                                    
+                                                                                            
+                    </div>
+                                    <div class="result-wrap expanding-grid" id="Partners">
+                                                   <p class="sub-para-title white tab-title">Partners</p>
+                                                <ul class="tab-class links">
+                                                                                                <li class="members-content more supporter-card">
+                                        <a class="target-grid" href="#target117">
+                                            <div class="logo-wrap">
+                                                                                                    <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2024/07/FIL-1.png" class="image-explore hover" alt="ADS Group">
+                                                                                                <div class="plus-icon"></div>
+                                            </div>
+                                           
+                                        </a>
+                                    
+                                    </li>
+                                                                                                                        </ul>
+                                                                                            
+                                        <div class="expanding-container" id="target117">
+                                            <div class="hide-container">
+                                                                                                    <p class="white sub-para-title">ADS Group</p>
+                                                                                                                                                    <p class="white content-des">ADS is the UK trade association advancing leadership in aerospace, defence, security and space, to enable prosperity and clean, secure growth for our nation.</p>
+                                                                                                
+                                            </div>
+                                        </div>
+                                    
+                                                                                            
+                    </div>
+                                    <div class="result-wrap expanding-grid" id="Media Partners">
+                                                   <p class="sub-para-title white tab-title">Media Partners</p>
+                                                <ul class="tab-class links">
+                                                                                                <li class="members-content more supporter-card">
+                                        <a class="target-grid" href="#target111">
+                                            <div class="logo-wrap">
+                                                                                                    <img src="https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2025/04/Aerospace-Global-News.png" class="image-explore hover" alt="Aerospace Global News">
+                                                                                                <div class="plus-icon"></div>
+                                            </div>
+                                           
+                                        </a>
+                                    
+                                    </li>
+                                                                                                                        </ul>
+                                                                                            
+                                        <div class="expanding-container" id="target111">
+                                            <div class="hide-container">
+                                                                                                    <p class="white sub-para-title">Aerospace Global News</p>
+                                                                                                                                                    <p class="white content-des">Aerospace Global News strives to do things differently. We exist to support and connect the international aerospace, defence and space sectors – providing essential news, knowledge and insight to propel industry globally. We act as a catalyst of change and believe in the power of connecting people through events and partnerships that inspire the pioneers of today and tomorrow.</p>
+                                                                                                
+                                            </div>
+                                        </div>
+                                    
+                                                                                            
+                    </div>
+                                
+            </div>
+        </div>
+    </div>
+ </section>
+
+
+
+
+
+
+
+
+
+ <section class="mpu-fun bg-white">
+	<div class="container-fluid big-container">
+		   <div class="row">
+            <div class="col-lg-11 col-md-11 mx-auto">
+				<div class="seprate-line">
+		<div class="row">
+			<div class="col-lg-8 col-md-11 mx-auto">
+				<div class="adv-slider">
+									</div>
+			</div>
+		</div>
+	</div>
+			   </div>
+		</div>
+	</div>
+ </section>
+</div>
 <dc-import name="Footer" summit="{{c.key}}" hint-size="100%,520px"></dc-import>
+<dc-import name="StagingScripts" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":2700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":1750}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { tab: 'all' }; }
   renderVals() {
-    const C = {
-      tech: { key: 'tech', seed: 16, accent: '#FF869E', ink: '#C22E56', short: 'Technology Summit', involved: 'GetInvolvedPage.dc.html', bannerText: 'Meet the partners supporting us to deliver the AGF Technology Summit.' },
-      finance: { key: 'finance', seed: 18, accent: '#FF9A33', ink: '#A85400', short: 'Finance Summit', involved: 'FinanceGetInvolved.dc.html', bannerText: 'Meet the partners supporting us to deliver the AGF Finance Summit.' }
+    const summit = this.props.summit === 'finance' ? 'finance' : 'tech';
+    const L = {
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', contact: 'ContactPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', contact: 'FinanceContact.dc.html' }
     };
-    const c = C[this.props.summit ?? 'tech'] || C.tech;
-    const P = [
-      { t: 'founding', tier: 'FOUNDING PARTNER', logo: 'FARNBOROUGH INTERNATIONAL', name: 'Farnborough International', text: 'The go-to organisation for the pioneers of today and tomorrow, famous for delivering world-class airshows and events.' },
-      { t: 'founding', tier: 'FOUNDING PARTNER', logo: 'ADS', name: 'ADS Group', text: 'The UK trade association advancing leadership in aerospace, defence, security and space.' },
-      { t: 'event', tier: 'EVENT PARTNER', logo: '[Partner logo]', name: '[Partner name]', text: '[Short partner description.]' },
-      { t: 'event', tier: 'EVENT PARTNER', logo: '[Partner logo]', name: '[Partner name]', text: '[Short partner description.]' },
-      { t: 'media', tier: 'MEDIA PARTNER', logo: '[Partner logo]', name: '[Media partner name]', text: '[Short partner description.]' },
-      { t: 'media', tier: 'MEDIA PARTNER', logo: '[Partner logo]', name: '[Media partner name]', text: '[Short partner description.]' }
-    ];
-    const tab = this.state.tab;
-    return {
-      c,
-      list: tab === 'all' ? P : P.filter((p) => p.t === tab),
-      tabs: [['all', 'All partners'], ['founding', 'Founding partners'], ['event', 'Event partners'], ['media', 'Media partners']].map(([id, label]) => ({
-        label, on: tab === id, pick: () => this.setState({ tab: id }),
-        style: `min-height: 48px; padding: 0 20px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 600; color: #22336B; cursor: pointer; border-bottom: 4px solid ${tab === id ? c.accent : 'transparent'}; margin-bottom: -1px`
-      }))
-    };
+    return { c: { key: summit }, L: L[summit] };
   }
 }
 </script>
