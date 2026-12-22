@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<title>Summit Agenda Detail page</title>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/staging.css">
+<style>body{margin:0}.stg-tech .icon-finance,.stg-finance .icon-tech{display:none !important}</style>
+</helmet>
+<!-- Cloned from https://aerospaceglob.wpenginepowered.com/day-1-lunch/ by tools/clone-staging-pages.py. Only the theme colours differ per summit. -->
+<div style="font-family: 'Outfit', system-ui, sans-serif; background: #000000 url(https://aerospaceglob.wpenginepowered.com/wp-content/uploads/2026/03/home-scaled.webp) 0 0 / cover repeat fixed; position: relative; min-width: 0">
+<dc-import name="Header" summit="{{c.key}}" active="agenda" hint-size="100%,200px"></dc-import>
+<div style="position: fixed; right: 0; top: 50%; margin-top: -170px; z-index: 50"><dc-import name="StickyTabs" hint-size="48px,340px"></dc-import></div>
+<div class="stg stg-{{c.key}} wp-singular post-template-default single single-post single-format-standard wp-theme-SSWS_vj" style="background: transparent">
+<section class="agenda-detail bg-white">
+	<div class="container-fluid big-container">
+		<div class="row">
+			<div class="col-lg-11 mx-auto">
+				<div class="top-wrap">
+				<div class="row">
+					<div class="col-xl-8 col-lg-7 align-self-center">
+						<h1 class="dark-blue">{{d.title}}</h1>
+					</div>
+					<div class="col-xl-4 col-lg-4 align-self-center">
+						<div class="side-wrap">
+							<div class="social-share">
+								<div class="links"><a class="in-icon social-icon" target="_blank" href="{{d.linkedin}}" title="Share on LinkedIn"><img src="assets/img/detail/tech/Linkedin-hover-3.svg" class="icon-tech hover" alt="Share on LinkedIn"><img src="assets/img/detail/finance/Linkedin-hover-3.svg" class="icon-finance hover" alt="Share on LinkedIn"></a></div>
+								<div class="links"><a href="{{d.url}}" class="copy-link social-icon" title="Copy link"><img src="assets/img/detail/tech/Link-hover-1-1-1.svg" class="icon-tech hover" alt="Copy link"><img src="assets/img/detail/finance/Link-hover-1-1-1.svg" class="icon-finance hover" alt="Copy link"></a></div>
+							</div>
+							<div class="back-link">
+								<a href="{{L.agenda}}">Back</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				</div>
+				<div class="event-details">
+					<sc-for list="{{d.meta}}" as="m"><span class="events {{m.k}}">{{m.v}}</span>&#8203; </sc-for>
+				</div>
+				{{d.content}}
+				<sc-if value="{{d.speakersTitle}}"><h2 class="d-blue f-sec-title f-sec-title-blue speaker-title text-center">EVENT SPEAKERS</h2></sc-if>
+				<div class="row"></div>
+				<div class="loadmore-cta-wrap mt-4">
+					<div class="cta-wrap text-center">
+						<a class="main-cta" id="load1">LOAD MORE</a>
+					</div>
+				</div>
+				<div class="event-img-wrap"></div>
+			</div>
+		</div>
+	</div>
+</section>
+</div>
+<dc-import name="Footer" summit="parent" hint-size="100%,680px"></dc-import>
+<dc-import name="StagingScripts" hint-size="0px,0px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":1180}}'>
+// Every staging session page's content. The first entry shows when the link names none.
+const ITEMS = [
+  {"slug": "day-1-lunch", "title": "Day 1 Lunch & SAF Networking", "meta": [{"k": "date", "v": "17 March 2026"}, {"k": "time", "v": "12:55 - 13:40"}, {"k": "theatre-name", "v": "Advance"}, {"k": "theme-name", "v": "Sustainable Aviation Fuels (SAF)"}], "body": "<p>Networking Session focused on Sustainable Aviation Fuel (SAF)<\/p>", "speakersTitle": false},
+  {"slug": "passenger-sustainability-burden", "title": "The New Passenger Sustainability Burden: Understanding Ecolabeling & Reporting Rules", "meta": [{"k": "date", "v": "17 March 2026"}, {"k": "time", "v": "14:50 - 15:20"}, {"k": "theatre-name", "v": "Keynote Theatre"}], "body": "<p>Explores the rise of consumer-facing emissions scoring (IASA, EU rules, airlines’ own labels), the operational implications, and risks of misalignment.<\/p>", "speakersTitle": false},
+  {"slug": "next-generation-aircraft-update", "title": "Next-Generation Aircraft Updates", "meta": [{"k": "date", "v": "18 March 2026"}, {"k": "time", "v": "09:25 - 10:10"}, {"k": "theatre-name", "v": "Keynote Theatre"}, {"k": "theme-name", "v": "Future Flight, Zero Emissions"}], "body": "<p>Our experts will provide a transparent view on readiness levels, breakthrough dependencies, and honest timelines for hybrid-electric, hydrogen, ultra-efficient narrowbodies, and more. Realistic pathways vs. wishful thinking. <\/p>", "speakersTitle": true},
+  {"slug": "hydrogen-aviation-resetting-expectations", "title": "Hydrogen Aviation: Resetting Expectations & Reinforcing Commitment", "meta": [{"k": "date", "v": "18 March 2026"}, {"k": "time", "v": "10:10 - 10:55"}, {"k": "theatre-name", "v": "Keynote Theatre"}, {"k": "theme-name", "v": "Zero Emissions"}], "body": "<p>A status update on hydrogen development, certification, airport infrastructure, and national trial programmes. Discussing where hydrogen fits in the overall decarbonisation portfolio and how investment should be prioritised through 2040. <\/p>", "speakersTitle": true},
+  {"slug": "evtols-sustainable-or-distraction", "title": "eVTOLs & Urban Air Mobility: Sustainable Solution or Luxurious Distraction?", "meta": [{"k": "date", "v": "18 March 2026"}, {"k": "time", "v": "10:55 - 11:40"}, {"k": "theatre-name", "v": "Keynote Theatre"}, {"k": "theme-name", "v": "Future Flight"}], "body": "<p>A high-energy debate about eVTOLs and urban air mobility, designed to cut through marketing narratives. Challenging assumptions around lifecycle emissions, grid impacts, public acceptance, and realistic use cases.<\/p>", "speakersTitle": true},
+  {"slug": "technologies-accelerating-decarbonisation", "title": "Innovation Showcase: Disruptive Technologies Accelerating Decarbonisation", "meta": [{"k": "date", "v": "18 March 2026"}, {"k": "time", "v": "11:40 - 12:30"}, {"k": "theatre-name", "v": "Keynote Theatre"}, {"k": "theme-name", "v": "Operational Efficiency, Carbon Removal"}], "body": "<p>Early-stage companies presenting breakthrough solutions in SAF production, hydrogen infrastructure, carbon capture, and operational efficiency. Assessing technology readiness and investment requirements.<\/p>", "speakersTitle": false},
+  {"slug": "saf-mandate", "title": "SAF Mandate: Understanding & Navigating 11 Global Systems", "meta": [{"k": "date", "v": "18 March 2026"}, {"k": "time", "v": "13:30 - 14:30"}, {"k": "theatre-name", "v": "Keynote Theatre"}, {"k": "theme-name", "v": "Sustainable Aviation Fuels (SAF)"}], "body": "<p>A practical guide to the world’s SAF mandates with step-by-step requirements for 2025–2030. Includes compliance timelines, exemptions, certificate systems, and cross-border procurement challenges. <\/p>", "speakersTitle": true}
+];
+const html = (cls, body) => React.createElement('div', { className: cls, dangerouslySetInnerHTML: { __html: body } });
+class Component extends DCLogic {
+  renderVals() {
+    const summit = this.props.summit === 'finance' ? 'finance' : 'tech';
+    const L = {
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', session: 'AgendaDetailPage.dc.html', speaker: 'SpeakerDetailPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', session: 'FinanceAgendaDetail.dc.html', speaker: 'FinanceSpeakerDetail.dc.html' }
+    };
+    const slug = new URLSearchParams(location.search).get('session');
+    const d = Object.assign({}, ITEMS.find((x) => x.slug === slug) || ITEMS[0]);
+    d.url = location.href;
+    d.linkedin = 'https://www.linkedin.com/shareArticle?mini=true&title=' + encodeURIComponent(d.title) + '&url=' + encodeURIComponent(d.url);
+    d.content = html('entry-content', d.body);
+    return { c: { key: summit }, L: L[summit], d };
+  }
+}
+</script>
+</body>
+</html>

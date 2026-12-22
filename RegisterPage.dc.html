@@ -139,8 +139,8 @@ class Component extends DCLogic {
   renderVals() {
     const summit = this.props.summit === 'finance' ? 'finance' : 'tech';
     const L = {
-      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html' },
-      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html' }
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', session: 'AgendaDetailPage.dc.html', speaker: 'SpeakerDetailPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', session: 'FinanceAgendaDetail.dc.html', speaker: 'FinanceSpeakerDetail.dc.html' }
     };
     return { c: { key: summit }, L: L[summit] };
   }

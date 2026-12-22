@@ -25,12 +25,19 @@ Changes made to the staging markup, and nothing else:
   * every page uses the homepage footer and staging's favicon;
   * Contact Us is one common page in the parent AGF theme, shared by both
     summits: How can we help?, Meet the Team, a Summit Venues section
-    (SummitVenues component) and the homepage sign-up form (EventSignup).
+    (SummitVenues component) and the homepage sign-up form (EventSignup);
+  * staging has one page per session and per speaker, all with the same
+    markup. Here each kind is one template holding every page's content, and
+    the link picks the entry: AgendaDetailPage.dc.html?session=day-1-lunch,
+    SpeakerDetailPage.dc.html?speaker=brad-surak (staging's own slugs).
 
 Run:  python tools/clone-staging-pages.py
 """
+import json
 import re
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from html import unescape
 from pathlib import Path
 
 ORIGIN = 'https://aerospaceglob.wpenginepowered.com'
@@ -67,7 +74,11 @@ def lazy_img(m):
     return t
 
 
-def map_link(m):
+# Pages whose remaining staging links are detail pages: page -> URL parameter.
+DETAIL_PARAM = {'agenda': 'session', 'speakers': 'speaker'}
+
+
+def map_link(m, page=None):
     url = m.group(1)
     path = url.replace(ORIGIN, '')
     key = path.strip('/').split('#')[0]
@@ -77,12 +88,15 @@ def map_link(m):
         return 'href="ContactPage.dc.html"'
     if key in LINK_KEYS:
         return 'href="{{L.' + LINK_KEYS[key] + '}}"'
+    if page in DETAIL_PARAM and re.fullmatch(r'/[\w-]+/', path):
+        param = DETAIL_PARAM[page]
+        return 'href="{{L.' + param + '}}?' + param + '=' + key + '"'
     if path.startswith('/'):
         return 'href="' + ORIGIN + path + '"'
     return m.group(0)
 
 
-def clean(html):
+def clean(html, page=None):
     a = html.find('</header>')
     b = html.find('<footer')
     body = html[a + len('</header>'):b]
@@ -98,7 +112,7 @@ def clean(html):
     body = re.sub(r'</p></p>', '</p><p></p>', body)
     # Stray </a> after the privacy-policy link in the CF7 forms is ignored by browsers.
     body = body.replace('FORUM.</a></span>', 'FORUM.</span>')
-    body = re.sub(r'href="((?:' + re.escape(ORIGIN) + r')?/[^"]*|' + re.escape(ORIGIN) + r')"', map_link, body)
+    body = re.sub(r'href="((?:' + re.escape(ORIGIN) + r')?/[^"]*|' + re.escape(ORIGIN) + r')"', lambda m: map_link(m, page), body)
     # Root-relative images and inline background URLs point at staging's uploads.
     body = re.sub(r'(\ssrc=")/(?!/)', r'\1' + ORIGIN + '/', body)
     body = re.sub(r"url\((['\"]?)/(?!/)", r'url(\1' + ORIGIN + '/', body)
@@ -146,8 +160,8 @@ def extract_signup(body):
 
 
 LINKS_JS = """    const L = {
-      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html' },
-      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html' }
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', session: 'AgendaDetailPage.dc.html', speaker: 'SpeakerDetailPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', session: 'FinanceAgendaDetail.dc.html', speaker: 'FinanceSpeakerDetail.dc.html' }
     };"""
 
 HEAD = """<!doctype html>
@@ -255,19 +269,260 @@ def contact_layout(body):
             + body[end:])
 
 
+# --- Agenda and Speakers detail pages -------------------------------------
+
+DETAIL_BODY = 'wp-singular post-template-default single single-post single-format-standard wp-theme-SSWS_vj'
+UPLOADS = '/wp-content/uploads/2025/01/'
+# Round icons (navy disc, white glyph) recoloured per summit: accent disc, navy glyph.
+DETAIL_ICONS = ['Date-1-1', 'Clock-Icon-1-1', 'Defence-Space-Theatre-icon-1-1',
+                'Commercial-Space-Operational-Space-icon-1-1', 'Linkedin-hover-3', 'Link-hover-1-1-1']
+
+
+def detail_icons():
+    for name in DETAIL_ICONS:
+        svg = fetch(ORIGIN + UPLOADS + name + '.svg')
+        assert '#22366A' in svg and '#fff' in svg, name
+        for key, colour in SUMMIT_ACCENT.items():
+            out = ROOT / 'assets' / 'img' / 'detail' / key / (name + '.svg')
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(svg.replace('#fff', '#131A3F').replace('#22366A', colour), encoding='utf-8', newline='\n')
+
+
+def icon_pair(name, attrs):
+    """Both summit versions; the template's CSS shows the one for the page's theme."""
+    return ''.join('<img src="assets/img/detail/%s/%s.svg" %s>' % (key, name, attrs.replace('class="', 'class="icon-' + key + ' '))
+                   for key in SUMMIT_ACCENT)
+
+
+AGENDA_DETAIL = """<section class="agenda-detail bg-white">
+	<div class="container-fluid big-container">
+		<div class="row">
+			<div class="col-lg-11 mx-auto">
+				<div class="top-wrap">
+				<div class="row">
+					<div class="col-xl-8 col-lg-7 align-self-center">
+						<h1 class="dark-blue">{{d.title}}</h1>
+					</div>
+					<div class="col-xl-4 col-lg-4 align-self-center">
+						<div class="side-wrap">
+							<div class="social-share">
+								<div class="links"><a class="in-icon social-icon" target="_blank" href="{{d.linkedin}}" title="Share on LinkedIn">""" + icon_pair('Linkedin-hover-3', 'class="hover" alt="Share on LinkedIn"') + """</a></div>
+								<div class="links"><a href="{{d.url}}" class="copy-link social-icon" title="Copy link">""" + icon_pair('Link-hover-1-1-1', 'class="hover" alt="Copy link"') + """</a></div>
+							</div>
+							<div class="back-link">
+								<a href="{{L.agenda}}">Back</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				</div>
+				<div class="event-details">
+					<sc-for list="{{d.meta}}" as="m"><span class="events {{m.k}}">{{m.v}}</span>&#8203; </sc-for>
+				</div>
+				{{d.content}}
+				<sc-if value="{{d.speakersTitle}}"><h2 class="d-blue f-sec-title f-sec-title-blue speaker-title text-center">EVENT SPEAKERS</h2></sc-if>
+				<div class="row"></div>
+				<div class="loadmore-cta-wrap mt-4">
+					<div class="cta-wrap text-center">
+						<a class="main-cta" id="load1">LOAD MORE</a>
+					</div>
+				</div>
+				<div class="event-img-wrap"></div>
+			</div>
+		</div>
+	</div>
+</section>
+"""
+
+SPEAKER_DETAIL = """<section class="speaker-detail bg-white">
+	<div class="container-fluid big-container">
+		<div class="row">
+			<div class="col-lg-11 mx-auto">
+				<div class="single-speaker-content bg-white">
+					<div class="row">
+						<div class="col-lg-3 col-md-4 align-self-center">
+							{{d.photo}}
+						</div>
+						<div class="col-lg-9 col-md-8 align-self-center">
+							<div class="top-wrap">
+								<h1 class="speaker-name dark-blue sub-para-title">{{d.name}}</h1>
+								<div class="d-flex link-back">
+									<sc-if value="{{d.linkedin}}"><div class="links"><a href="{{d.linkedin}}" target="_blank">""" + icon_pair('Linkedin-hover-3', 'class="img-fluid" alt="LinkedIn" width="100" height="100"') + """</a></div></sc-if>
+									<div class="back">
+										<a href="{{L.speakers}}" class="prev-link">Back</a>
+									</div>
+								</div>
+							</div>
+							<p class="desig sub-text space-blue">{{d.role}}</p>
+							<p class="company sub-text desg"><span class="it-text">{{d.company}}</span></p>
+							<p class="company sub-text desg"><span class="it-text"><sc-if value="{{d.site}}"><a target="_blank" href="{{d.site}}">{{d.site}}</a></sc-if></span></p>
+							{{d.content}}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="speaker-sec meet-team speaker-summary speaker-detail-slide">
+	<div class="container-fluid big-container">
+		<div class="row">
+			<h3 class="hide-title">SPEAKERS</h3>
+			<h2 class="white text-center f-sec-title f-sec-title-white">OTHER SPEAKERS</h2>
+			<div class="col-lg-12 ms-auto spea-wrap">
+				<div class="speaker-slider-wrap">
+					<sc-for list="{{d.others}}" as="o"><div class="speaker-slide">
+						<a href="{{L.speaker}}?speaker={{o.slug}}">
+							<div class="speakers-list speaker-details-wrap text-center">
+								<div class="spea-img-wrap">
+									{{o.photo}}
+								</div>
+								<p class="name white">{{o.name}}</p>
+								<p class="desig white sub-text">{{o.role}}</p>
+								<p class="company white sub-text desg"><span class="it-text">{{o.company}}</span></p>
+								<div class="pl-wrap">
+									<img class="plus" src="ORIGIN/wp-content/uploads/2024/07/Plus-1-1.svg" alt="">
+								</div>
+							</div>
+						</a>
+					</div></sc-for>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+""".replace('ORIGIN', ORIGIN)
+
+AGENDA_JS = """    d.url = location.href;
+    d.linkedin = 'https://www.linkedin.com/shareArticle?mini=true&title=' + encodeURIComponent(d.title) + '&url=' + encodeURIComponent(d.url);
+    d.content = html('entry-content', d.body);"""
+SPEAKER_JS = """    // Built here because a bound <img src> would be fetched unbound first.
+    const photo = (x, size) => React.createElement('img', Object.assign({ className: 'speaker-img', src: x.img, alt: x.name }, size));
+    d.photo = photo(d, { width: 100, height: 100 });
+    // Staging's slider: the first 16 speakers of the Speakers page, without this one.
+    d.others = ITEMS.filter((x) => x.slug !== d.slug).slice(0, 16).map((x) => Object.assign({}, x, { photo: photo(x) }));
+    d.content = html('cont', d.body);"""
+
+DETAIL_SCRIPT = """<script type="text/x-dc" data-dc-script data-props='{"summit":{"editor":"enum","options":["tech","finance"],"default":"tech"},"$preview":{"width":1440,"height":@HEIGHT@}}'>
+// Every staging @PARAM@ page's content. The first entry shows when the link names none.
+const ITEMS = [
+@ITEMS@
+];
+const html = (cls, body) => React.createElement('div', { className: cls, dangerouslySetInnerHTML: { __html: body } });
+class Component extends DCLogic {
+  renderVals() {
+    const summit = this.props.summit === 'finance' ? 'finance' : 'tech';
+@LINKS@
+    const slug = new URLSearchParams(location.search).get('@PARAM@');
+    const d = Object.assign({}, ITEMS.find((x) => x.slug === slug) || ITEMS[0]);
+@EXTRA@
+    return { c: { key: summit }, L: L[summit], d };
+  }
+}
+</script>"""
+
+
+def text(html):
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', html))).strip()
+
+
+def rich(html):
+    """Body copy with only its real formatting: no Word/WordPress spans or attributes."""
+    html = re.sub(r'<(?!/?(?:p|br|a|ul|ol|li|strong|em|b|i|h[2-6])\b)[^>]*>', '', html)
+    def tag(m):
+        href = re.search(r'\shref="([^"]*)"', m.group(2)) if m.group(1) == 'a' else None
+        return '<' + m.group(1) + (' href="' + href.group(1) + '" target="_blank" rel="noopener"' if href else '') + '>'
+    html = re.sub(r'<(\w+)(\s[^>]*)?/?>', lambda m: tag(m) if m.group(2) else '<' + m.group(1) + '>', html)
+    return re.sub(r'\s+', ' ', html).strip()
+
+
+def grab(pattern, page):
+    m = re.search(pattern, page, re.S)
+    return m.group(1) if m else ''
+
+
+def content_of(page):
+    body = page[page.find('</header>'):page.find('<footer')]
+    return re.sub(r'<img\b[^>]*>', lazy_img, re.sub(r'<noscript>.*?</noscript>', '', body, flags=re.S))
+
+
+def session_item(slug, page):
+    page = content_of(page)
+    assert 'speaker-details-wraper' not in page, slug + ': session now lists speakers; add them to AGENDA_DETAIL'
+    details = page[page.index('class="event-details"'):page.index('class="entry-content')]
+    return {'slug': slug, 'title': text(grab(r'<h1[^>]*>(.*?)</h1>', page)),
+            'meta': [{'k': k, 'v': text(v)} for k, v in re.findall(r'<span class="events ([\w-]+)"[^>]*>(.*?)</span>', details, re.S)],
+            'body': rich(grab(r'class="entry-content[^>]*>(.*?)</div>', page)),
+            'speakersTitle': 'EVENT SPEAKERS' in page}
+
+
+def speaker_item(slug, page):
+    page = content_of(page)
+    top = page[:page.index('</section>')]
+    companies = re.findall(r'<p class="company[^>]*>(.*?)</p>', top, re.S)
+    assert len(companies) == 2, slug
+    item = {'slug': slug, 'name': text(grab(r'<h1[^>]*>(.*?)</h1>', top)), 'role': text(grab(r'<p class="desig[^>]*>(.*?)</p>', top)),
+            'company': text(companies[0]), 'site': grab(r'href="([^"]+)"', companies[1]),
+            'linkedin': grab(r'<div class="links">\s*<a href="([^"]+)"', top),
+            'img': grab(r'class="speaker-img"[^>]*?\ssrc="([^"]+)"', top) or grab(r'src="([^"]+)"[^>]*class="speaker-img"', top),
+            'body': rich(grab(r'<div class="cont">(.*?)</div>', top))}
+    return item, re.findall(r'<div class="speaker-slide">\s*<a href="' + re.escape(ORIGIN) + r'/([^/"]+)/"', page)
+
+
+# list page -> (template, Finance wrapper, label, reference page shown by default, markup, extra JS, preview height)
+DETAILS = {
+    'agenda': ('AgendaDetailPage', 'FinanceAgendaDetail', 'Agenda Detail', 'day-1-lunch', AGENDA_DETAIL, AGENDA_JS, 1180),
+    'speakers': ('SpeakerDetailPage', 'FinanceSpeakerDetail', 'Speaker Detail', 'air-cmdre-wendy-rothery', SPEAKER_DETAIL, SPEAKER_JS, 1840),
+}
+
+
+def build_details(path, slugs):
+    tpl, fin, label, ref, markup, extra, height = DETAILS[path]
+    param = DETAIL_PARAM[path]
+    with ThreadPoolExecutor(6) as pool:
+        pages = list(pool.map(lambda s: fetch(ORIGIN + '/' + s + '/'), slugs))
+    if path == 'agenda':
+        items = [session_item(s, p) for s, p in zip(slugs, pages)]
+    else:
+        items = []
+        for s, p in zip(slugs, pages):
+            item, others = speaker_item(s, p)
+            assert others == [x for x in slugs if x != s][:16], s + ': slider no longer follows the Speakers page order'
+            items.append(item)
+    assert items[0]['slug'] == ref, items[0]['slug']
+    rows = ',\n'.join('  ' + json.dumps(i, ensure_ascii=False).replace('</', '<\\/') for i in items)
+    script = DETAIL_SCRIPT
+    for k, v in (('HEIGHT', str(height)), ('PARAM', param), ('LINKS', LINKS_JS), ('EXTRA', extra), ('ITEMS', rows)):
+        script = script.replace('@' + k + '@', v)
+    html = TEMPLATE.format(origin=ORIGIN, path=ref, active=path, body_class=DETAIL_BODY, body=markup, height=height, links='',
+                           title='Summit ' + label + ' page', header_summit='{{c.key}}', stg_theme=' stg-{{c.key}}', after='',
+                           note='Only the theme colours differ per summit.')
+    a, b = html.index('<script type="text/x-dc"'), html.rindex('</script>') + len('</script>')
+    (ROOT / (tpl + '.dc.html')).write_text(html[:a] + script + html[b:], encoding='utf-8', newline='\n')
+    (ROOT / (fin + '.dc.html')).write_text(
+        WRAPPER.format(title='Finance Summit – ' + label, template=tpl, height=height), encoding='utf-8', newline='\n')
+    print(tpl, len(items), param + 's')
+
+
 HEIGHTS = {'get-involved': 5250, 'visit': 5830, 'agenda': 3890, 'speakers': 3670,
            'sponsors-partners': 1920, 'register': 2040, 'contact-us': 4850}
 
 
 def main():
     signup = None
+    detail_icons()
+    with ThreadPoolExecutor(4) as pool:
+        pages = dict(zip(PAGES, pool.map(lambda p: fetch(ORIGIN + '/' + p + '/'), PAGES)))
     for path, (tpl, fin, active, label) in PAGES.items():
-        page = fetch(ORIGIN + '/' + path + '/')
+        page = pages[path]
         body_class = re.search(r'<body class="([^"]*)"', page).group(1)
-        body = clean(page)
+        body = clean(page, path)
         body, form = extract_signup(body)
         signup = signup or form
         theme_icons(body)
+        if path in DETAILS:
+            param = DETAIL_PARAM[path]
+            build_details(path, list(dict.fromkeys(re.findall(r'\?' + param + r'=([\w-]+)"', body))))
         h = HEIGHTS[path]
         if fin:
             vals = dict(title='Summit ' + label + ' page', header_summit='{{c.key}}', stg_theme=' stg-{{c.key}}', after='',

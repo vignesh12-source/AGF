@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <g id="Date" transform="translate(-471 -282)">
+    <rect id="Icon_Button_Frame_Background_" data-name="Icon Button [Frame Background]" width="32" height="32" rx="16" transform="translate(471 282)" fill="#FF869E"/>
+    <g id="Group_24038" data-name="Group 24038" transform="translate(307 81.111)">
+      <g id="Icon_feather-calendar" data-name="Icon feather-calendar" transform="translate(172 208)">
+        <path id="Path_70730" data-name="Path 70730" d="M6.278,6H18.722A1.778,1.778,0,0,1,20.5,7.778V20.222A1.778,1.778,0,0,1,18.722,22H6.278A1.778,1.778,0,0,1,4.5,20.222V7.778A1.778,1.778,0,0,1,6.278,6Z" transform="translate(-4.5 -4.222)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_70731" data-name="Path 70731" d="M24,3V6.556" transform="translate(-12.444 -3)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_70732" data-name="Path 70732" d="M12,3V6.556" transform="translate(-7.556 -3)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_70733" data-name="Path 70733" d="M4.5,15h16" transform="translate(-4.5 -7.889)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+      <g id="Group_18415" data-name="Group 18415" transform="translate(177.333 217.333)">
+        <line id="Line_222" data-name="Line 222" y2="5.333" transform="translate(2.667)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-width="1"/>
+        <line id="Line_223" data-name="Line 223" y2="5.333" transform="translate(5.333 2.667) rotate(90)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

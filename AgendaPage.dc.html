@@ -107,7 +107,7 @@
                     Day 1 Lunch &#038; SAF Networking                </p>
                 <p class="post-content white search-content">
                     Networking Session focused on Sustainable Aviation Fuel                    <span class="link">
-                        <a class="know-more-link" href="https://aerospaceglob.wpenginepowered.com/day-1-lunch/">Read more</a>
+                        <a class="know-more-link" href="{{L.session}}?session=day-1-lunch">Read more</a>
                     </span>
                 </p>
                 
@@ -126,7 +126,7 @@
                     The New Passenger Sustainability Burden: Understanding Ecolabeling &#038; Reporting Rules                </p>
                 <p class="post-content white search-content">
                     Explores the rise of consumer-facing emissions scoring (IASA, EU rules, airlines’ own labels), the operational implications, and risks of                    <span class="link">
-                        <a class="know-more-link" href="https://aerospaceglob.wpenginepowered.com/passenger-sustainability-burden/">Read more</a>
+                        <a class="know-more-link" href="{{L.session}}?session=passenger-sustainability-burden">Read more</a>
                     </span>
                 </p>
                 
@@ -143,7 +143,7 @@
                     Next-Generation Aircraft Updates                </p>
                 <p class="post-content white search-content">
                     Our experts will provide a transparent view on readiness levels, breakthrough dependencies, and honest timelines for hybrid-electric, hydrogen, ultra-efficient narrowbodies, and more. Realistic pathways vs. wishful                    <span class="link">
-                        <a class="know-more-link" href="https://aerospaceglob.wpenginepowered.com/next-generation-aircraft-update/">Read more</a>
+                        <a class="know-more-link" href="{{L.session}}?session=next-generation-aircraft-update">Read more</a>
                     </span>
                 </p>
                 
@@ -163,7 +163,7 @@
                     Hydrogen Aviation: Resetting Expectations &#038; Reinforcing Commitment                </p>
                 <p class="post-content white search-content">
                     A status update on hydrogen development, certification, airport infrastructure, and national trial programmes. Discussing where hydrogen fits in the overall decarbonisation portfolio and how investment should be prioritised through                    <span class="link">
-                        <a class="know-more-link" href="https://aerospaceglob.wpenginepowered.com/hydrogen-aviation-resetting-expectations/">Read more</a>
+                        <a class="know-more-link" href="{{L.session}}?session=hydrogen-aviation-resetting-expectations">Read more</a>
                     </span>
                 </p>
                 
@@ -183,7 +183,7 @@
                     eVTOLs &#038; Urban Air Mobility: Sustainable Solution or Luxurious Distraction?                </p>
                 <p class="post-content white search-content">
                     A high-energy debate about eVTOLs and urban air mobility, designed to cut through marketing narratives. Challenging assumptions around lifecycle emissions, grid impacts, public acceptance, and realistic use                    <span class="link">
-                        <a class="know-more-link" href="https://aerospaceglob.wpenginepowered.com/evtols-sustainable-or-distraction/">Read more</a>
+                        <a class="know-more-link" href="{{L.session}}?session=evtols-sustainable-or-distraction">Read more</a>
                     </span>
                 </p>
                 
@@ -203,7 +203,7 @@
                     Innovation Showcase: Disruptive Technologies Accelerating Decarbonisation                </p>
                 <p class="post-content white search-content">
                     Early-stage companies presenting breakthrough solutions in SAF production, hydrogen infrastructure, carbon capture, and operational efficiency. Assessing technology readiness and investment                    <span class="link">
-                        <a class="know-more-link" href="https://aerospaceglob.wpenginepowered.com/technologies-accelerating-decarbonisation/">Read more</a>
+                        <a class="know-more-link" href="{{L.session}}?session=technologies-accelerating-decarbonisation">Read more</a>
                     </span>
                 </p>
                 
@@ -222,7 +222,7 @@
                     SAF Mandate: Understanding &#038; Navigating 11 Global Systems                </p>
                 <p class="post-content white search-content">
                     A practical guide to the world’s SAF mandates with step-by-step requirements for 2025–2030. Includes compliance timelines, exemptions, certificate systems, and cross-border procurement                    <span class="link">
-                        <a class="know-more-link" href="https://aerospaceglob.wpenginepowered.com/saf-mandate/">Read more</a>
+                        <a class="know-more-link" href="{{L.session}}?session=saf-mandate">Read more</a>
                     </span>
                 </p>
                 
@@ -261,8 +261,8 @@ class Component extends DCLogic {
   renderVals() {
     const summit = this.props.summit === 'finance' ? 'finance' : 'tech';
     const L = {
-      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html' },
-      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html' }
+      tech: { involved: 'GetInvolvedPage.dc.html', visit: 'VisitPage.dc.html', agenda: 'AgendaPage.dc.html', speakers: 'SpeakersPage.dc.html', partners: 'PartnersPage.dc.html', register: 'RegisterPage.dc.html', session: 'AgendaDetailPage.dc.html', speaker: 'SpeakerDetailPage.dc.html' },
+      finance: { involved: 'FinanceGetInvolved.dc.html', visit: 'FinanceVisit.dc.html', agenda: 'FinanceAgenda.dc.html', speakers: 'FinanceSpeakers.dc.html', partners: 'FinancePartners.dc.html', register: 'FinanceRegister.dc.html', session: 'FinanceAgendaDetail.dc.html', speaker: 'FinanceSpeakerDetail.dc.html' }
     };
     return { c: { key: summit }, L: L[summit] };
   }

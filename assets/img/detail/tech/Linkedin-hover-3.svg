@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Icon_Button" data-name="Icon Button" width="32" height="32" viewBox="0 0 32 32">
+  <g id="Icon_Button_Frame_Background_" data-name="Icon Button [Frame Background]" fill="#FF869E" stroke="#FF869E" stroke-width="0.5">
+    <rect width="32" height="32" rx="16" stroke="none"></rect>
+    <rect x="0.25" y="0.25" width="31.5" height="31.5" rx="15.75" fill="none"></rect>
+  </g>
+  <g id="linkedin_24_Outline" data-name="linkedin / 24 / Outline" transform="translate(8.285 8.286)">
+    <rect id="linkedin_24_Outline_Frame_Background_" data-name="linkedin / 24 / Outline [Frame Background]" width="16" height="16" transform="translate(-0.286 -0.286)" fill="none"></rect>
+    <path id="Vector" d="M11.834,0a.932.932,0,0,1,.945.919V11.937a.932.932,0,0,1-.945.919H.945A.932.932,0,0,1,0,11.937V.919A.932.932,0,0,1,.945,0H11.834ZM3.876,4.976H1.948v5.785H3.876Zm-.964-.81a1.009,1.009,0,1,0,0-2.006,1,1,0,1,0,0,2.006Zm7.92,3.266c0-1.781-.932-2.61-2.218-2.61a1.928,1.928,0,0,0-1.742.964V4.969H4.943v5.785H6.872V7.54a1.286,1.286,0,0,1,.064-.469,1.061,1.061,0,0,1,.99-.7c.7,0,.977.508.977,1.286v3.1h1.928Z" transform="translate(1.324 1.286)" fill="#131A3F"></path>
+  </g>
+</svg>

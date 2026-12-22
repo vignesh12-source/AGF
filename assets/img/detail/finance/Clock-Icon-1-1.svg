@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <g id="Clock_Icon" data-name="Clock Icon" transform="translate(-471 -282)">
+    <rect id="Icon_Button_Frame_Background_" data-name="Icon Button [Frame Background]" width="32" height="32" rx="16" transform="translate(471 282)" fill="#FF9A33"/>
+    <g id="clock_1_" data-name="clock (1)" transform="translate(477.182 288.344)">
+      <circle id="Ellipse_331" data-name="Ellipse 331" cx="8" cy="8" r="8" transform="translate(1.818 1.656)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <path id="Path_71378" data-name="Path 71378" d="M12,6v4.318l2.878,1.439" transform="translate(-2.73 0.369)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

@@ -16,13 +16,17 @@ staging's CSS as-is. This script:
      filters and selects behave exactly as on staging. main.js only gets
      guards so code for elements these pages don't have (staging's own menu,
      homepage animations) is skipped instead of throwing console errors, and
-     its form animation is loaded from this site.
+     its form animation is loaded from this site;
+  6. draws the AGF logo watermark of the Partners accordion (staging still
+     has the old SSWS logo there) and adds the summit colours of the Partners
+     and detail pages. Colours only: no size, spacing or position changes.
 
 Run:  python tools/sync-staging.py
 """
 import re
 import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin
 from pathlib import Path
 
@@ -214,6 +218,60 @@ def svg_url(svg):
     return 'url("data:image/svg+xml,' + quote(svg.replace('"', "'"), safe=" =:/'") + '")'
 
 
+CLOSE = ('<svg xmlns="http://www.w3.org/2000/svg" width="17.917" height="17.917" viewBox="0 0 17.917 17.917"><g transform="translate(-6.957 8.611) rotate(-45)">'
+         '<path d="M1,23H-1V0H1Z" transform="translate(10.839 0)" fill="%s"/>'
+         '<path d="M1,22.678H-1V0H1Z" transform="translate(22.678 11.5) rotate(90)" fill="%s"/></g></svg>')
+ROUND_ARROW = ('<svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 45 45"><circle cx="22.5" cy="22.5" r="22.5" fill="#fff"/>'
+               '<path d="M5.37,0,7.222,5.047l3.517,4.1L5.37,8.2,0,9.148l3.517-4.1Z" transform="%s" fill="%s"/></svg>')
+LOGO = '/wp-content/uploads/2026/03/AGF.svg'
+WATERMARKS = {'light': ('#c8cbd0', '.06'), 'navy': (NAVY, '.08')}   # for navy and for pink / orange panels
+
+
+def watermark():
+    """The AGF letters and AEROSPACE GLOBAL FORUM line of staging's header logo,
+    in one flat faint colour, inset in a box of the same shape as the SSWS
+    watermark they replace."""
+    svg = re.sub(r'<mask.*?</mask>', '', fetch(ORIGIN + LOGO), flags=re.S)
+    paths = [d for d in dict.fromkeys(re.findall(r'<path d="([^"]+)"', svg))
+             if d.startswith('M157.87 1.63') or (re.match(r'M[\d.]+ (?:5[5-9]|6[0-3])[\d.]*', d) and float(re.match(r'M([\d.]+)', d).group(1)) < 172)]
+    assert len(paths) == 21, 'AGF.svg changed upstream: %d paths' % len(paths)   # letters + 20 characters
+    for name, (colour, opacity) in WATERMARKS.items():
+        out = ROOT / 'assets' / 'img' / ('agf-watermark-' + name + '.svg')
+        out.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="584" height="392" viewBox="4 -28 181 121.5"><g fill="%s" opacity="%s">' % (colour, opacity)
+                       + ''.join('<path d="%s"/>' % d for d in paths) + '</g></svg>\n', encoding='utf-8', newline='\n')
+        print('wrote', out)
+
+
+def page_colours():
+    """Partners accordion and Agenda / Speakers detail pages."""
+    out = ['/* Partners accordion: AGF logo watermark, in the place and size of the old one */',
+           SCOPE + ' .supporter-sec .hide-container{background-image:url(../img/agf-watermark-light.svg)}',
+           '/* Partners and detail pages: summit colours */']
+    for key in ('tech', 'finance'):
+        t, v = SCOPE + '.stg-' + key + ' ', THEMES[key]
+        p, a, s = t + '.supporter-sec ', t + '.agenda-detail ', t + '.speaker-detail '
+        arrows = t + '.speaker-detail-slide.meet-team .speaker-slider-wrap .slick-arrow'
+        icon = lambda n: 'background-image:url(../img/detail/%s/%s.svg)' % (key, n)
+        out += [
+            p + '.top-line,' + p + '.top-content-wrap,' + p + '.top-content-wrap .select-option .custom-select-trigger{border-color:var(--stg-accent)}',
+            p + '.result-wrap .tab-title{color:var(--stg-accent)}',
+            p + '.result-wrap .plus-icon{background-image:' + svg_url(PLUS % (v['ink'], v['ink'])) + '}',
+            p + '.hide-container{background-color:var(--stg-accent);background-image:url(../img/agf-watermark-navy.svg)}',
+            p + '.hide-container p{color:var(--stg-on-accent)}',
+            p + '.close-button{background-image:' + svg_url(CLOSE % (NAVY, NAVY)) + '}',
+            a + '.top-wrap,' + s + '.single-speaker-content{border-color:var(--stg-accent)}',
+            a + '.entry-content a,' + s + '.cont a,' + s + '.company a,' + s + '.single-speaker-content .company{color:var(--stg-ink)}',
+            a + '.entry-content ul li::marker{color:var(--stg-ink)}',
+            a + '.event-details .events.date:after{' + icon('Date-1-1') + '}',
+            a + '.event-details .events.time:after{' + icon('Clock-Icon-1-1') + '}',
+            a + '.event-details .events.theatre-name:after{' + icon('Defence-Space-Theatre-icon-1-1') + '}',
+            a + '.event-details .events.theme-name:after{' + icon('Commercial-Space-Operational-Space-icon-1-1') + '}',
+            arrows + '.slick-prev:hover{background-image:' + svg_url(ROUND_ARROW % ('translate(16.488 28.049) rotate(-90)', v['ink'])) + '}',
+            arrows + '.slick-next:hover{background-image:' + svg_url(ROUND_ARROW % ('translate(28.512 17.31) rotate(90)', v['ink'])) + '}',
+        ]
+    return '\n'.join(out)
+
+
 def summit_overrides():
     themes = [SCOPE + '.stg-tech', SCOPE + '.stg-finance']
     def rule(sels, body):
@@ -293,18 +351,22 @@ def theme_block():
 def main():
     parts = ['/* Generated by tools/build-staging-css.py from the AGF staging site. Do not edit by hand. */',
              theme_block()]
-    for url in SHEETS:
-        css = strip_comments(fetch(url))
+    with ThreadPoolExecutor(6) as pool:
+        sheets = list(pool.map(fetch, SHEETS))
+        scripts = list(pool.map(fetch, SCRIPTS.values()))
+    for url, sheet in zip(SHEETS, sheets):
+        css = strip_comments(sheet)
         css = fix_urls(css, url)
         parts.append('/* ' + url.split('?')[0].replace(ORIGIN, '') + ' */')
         parts.append(process(css))
     parts.append(summit_overrides())
+    parts.append(page_colours())
+    watermark()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text('\n'.join(parts) + '\n', encoding='utf-8')
     print('wrote', OUT, OUT.stat().st_size, 'bytes')
     JS_DIR.mkdir(parents=True, exist_ok=True)
-    for name, url in SCRIPTS.items():
-        js = fetch(url)
+    for name, js in zip(SCRIPTS, scripts):
         if name == 'main.js':
             # Staging's main.js first wires its own mobile menu toggler; our
             # pages use the shared Header instead, so skip that when absent.

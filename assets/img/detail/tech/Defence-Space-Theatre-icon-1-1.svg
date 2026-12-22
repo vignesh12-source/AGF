@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <g id="Defence_Space_Theatre_icon" data-name="Defence &amp; Space Theatre icon" transform="translate(-471 -282)">
+    <rect id="Icon_Button_Frame_Background_" data-name="Icon Button [Frame Background]" width="32" height="32" rx="16" transform="translate(471 282)" fill="#FF869E"/>
+    <g id="_003-city" data-name="003-city" transform="translate(473.8 286.698)">
+      <path id="Path_91225" data-name="Path 91225" d="M25.713,62.3H16.4" transform="translate(-7.857 -42.546)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="0.8"/>
+      <path id="Path_91226" data-name="Path 91226" d="M25.713,57.5H16.4" transform="translate(-7.857 -39.178)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="0.8"/>
+      <path id="Path_91227" data-name="Path 91227" d="M5.2,24.7V35.924H7.349V26.849h11.7v9.075H21.2V24.7" transform="translate(0 -16.169)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="0.8"/>
+      <path id="Path_91228" data-name="Path 91228" d="M5.2,8.531l7.194-6.567a1.193,1.193,0,0,1,1.612,0L21.2,8.531" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="0.8"/>
+      <path id="Path_91229" data-name="Path 91229" d="M22.812,24.7H9.2" transform="translate(-2.806 -16.169)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="0.8"/>
+      <path id="Path_91230" data-name="Path 91230" d="M7.349,26.849,5.2,24.7" transform="translate(0 -16.169)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="0.8"/>
+      <path id="Path_91231" data-name="Path 91231" d="M51.6,26.849,53.749,24.7" transform="translate(-32.549 -16.169)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="0.8"/>
+      <circle id="Ellipse_701" data-name="Ellipse 701" cx="1.582" cy="1.582" r="1.582" transform="translate(11.618 4.053)" fill="none" stroke="#131A3F" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="0.8"/>
+    </g>
+  </g>
+</svg>
